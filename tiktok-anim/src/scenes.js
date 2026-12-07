@@ -13,6 +13,8 @@ const SCENES = {
   overlay_chill: { w: 1080, h: 1080, dur: 4.0 },
   overlay_wow: { w: 1080, h: 1080, dur: 4.0 },
 };
+// Black placeholder for real product footage, with a dim shot guide. Params: dur, n, of, title, line
+if (SCENE === 'slate') SCENES.slate = { w: 1080, h: 1920, dur: +params.get('dur'), audioAt: 0.25 };
 const S = SCENES[SCENE];
 window.SCENE_INFO = { ...S, fps: FPS, scene: SCENE };
 
@@ -185,7 +187,7 @@ function basket(x, y, sc) {
 }
 
 function fitCaptions() {
-  stage.querySelectorAll('text.cap[data-max]').forEach((el) => {
+  stage.querySelectorAll('text[data-max]').forEach((el) => {
     const max = +el.dataset.max;
     if (el.getComputedTextLength() > max) {
       el.setAttribute('textLength', max);
@@ -198,6 +200,7 @@ window.renderFrame = (t) => {
   let svg;
   if (SCENE === 'hook') svg = hook(t);
   else if (SCENE === 'cta') svg = cta(t);
+  else if (SCENE === 'slate') svg = slate(t);
   else if (SCENE === 'overlay_chill') svg = overlay(t, 'chill');
   else svg = overlay(t, 'wow');
   stage.innerHTML = svg;

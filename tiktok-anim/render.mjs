@@ -2,9 +2,10 @@
 //   node render.mjs                 -> all scenes into out/
 //   node render.mjs hook cta        -> only these
 //   node render.mjs --stills hook   -> PNG stills at a few times into out/stills (for checking)
+//   node render.mjs --full          -> hook + black product slates (voiced, from shots.json) + cta = out/full.mp4
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
-import { readFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -18,12 +19,33 @@ const OUT = path.join(ROOT, 'out');
 const PAGE = 'file://' + path.join(ROOT, 'src', 'index.html');
 const FPS = 30;
 const VOICE = { hook: 'audio/hook.wav', cta: 'audio/cta.wav' };
+const SHOTS = JSON.parse(readFileSync(path.join(ROOT, 'shots.json'), 'utf8')).shots;
+const LEAD = 0.25, TAIL = 0.4; // seconds of breathing room around each product voice line
+function wavDuration(p) {
+  const b = readFileSync(path.join(ROOT, p));
+  let off = 12, rate = 0, ch = 1, bits = 16;
+  while (off < b.length - 8) {
+    const id = b.toString('ascii', off, off + 4), size = b.readUInt32LE(off + 4);
+    if (id === 'fmt ') { ch = b.readUInt16LE(off + 10); rate = b.readUInt32LE(off + 12); bits = b.readUInt16LE(off + 22); }
+    if (id === 'data') return size / (rate * ch * bits / 8);
+    off += 8 + size + (size % 2);
+  }
+  throw new Error('bad wav ' + p);
+}
+SHOTS.forEach((sh, i) => {
+  const name = `slate${i + 1}`;
+  VOICE[name] = sh.audio;
+  sh.name = name;
+  sh.dur = Math.ceil((LEAD + wavDuration(sh.audio) + TAIL) * 10) / 10;
+  sh.query = new URLSearchParams({ scene: 'slate', dur: sh.dur, n: i + 1, of: SHOTS.length, title: sh.title, line: sh.line }).toString();
+});
 
 const args = process.argv.slice(2);
 const stills = args.includes('--stills');
+const full = args.includes('--full');
 const ALL = ['hook', 'cta', 'overlay_chill', 'overlay_wow'];
 const scenes = args.filter((a) => !a.startsWith('--'));
-const todo = scenes.length ? scenes : ALL;
+const todo = full ? ['hook', ...SHOTS.map((s) => s.name), 'cta'] : scenes.length ? scenes : ALL;
 
 // Mouth-open envelope: RMS of the voice per video frame, normalised to 0..1.
 function envelope(wavPath) {
@@ -62,7 +84,8 @@ const browser = await chromium.launch();
 for (const scene of todo) {
   for (const alpha of scene.startsWith('overlay') && !stills ? [false, true] : [false]) {
     const page = await browser.newPage();
-    await page.goto(`${PAGE}?scene=${scene}${alpha ? '&alpha=1' : ''}`);
+    const shot = SHOTS.find((s) => s.name === scene);
+    await page.goto(`${PAGE}?${shot ? shot.query : 'scene=' + scene}${alpha ? '&alpha=1' : ''}`);
     const info = await page.evaluate(() => window.SCENE_INFO);
     await page.setViewportSize({ width: info.w, height: info.h });
     if (VOICE[scene]) await page.evaluate((e) => (window.ENV = e), envelope(VOICE[scene]));
@@ -106,3 +129,23 @@ for (const scene of todo) {
   }
 }
 await browser.close();
+
+if (full) {
+  // join the parts; re-encode so every cut is frame-accurate and audio stays in sync
+  const parts = todo.map((n) => path.join(OUT, `${n}.mp4`));
+  const inputs = parts.flatMap((p) => ['-i', p]);
+  const chain = parts.map((_, i) => `[${i}:v][${i}:a]`).join('') + `concat=n=${parts.length}:v=1:a=1[v][a]`;
+  const ff = ffmpeg([...inputs, '-filter_complex', chain, '-map', '[v]', '-map', '[a]',
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'medium', '-r', String(FPS),
+    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', path.join(OUT, 'full.mp4')]);
+  ff.stdin.end();
+  await ff.done;
+  // timing sheet for filming
+  let t = 0, sheet = '| เวลา | ช่วง | ต้องถ่าย / ภาพ | เสียงพากย์ |\n|---|---|---|---|\n';
+  const row = (d, a, b, c) => { sheet += `| ${t.toFixed(1)}–${(t + d).toFixed(1)} วิ (${d.toFixed(1)} วิ) | ${a} | ${b} | ${c} |\n`; t += d; };
+  row(3.0, 'Hook (อนิเมชัน)', 'ราชาหัวฟักทองโดนแดดเผา', 'ร้อนขนาดนี้ จะย่างกันให้สุกเลยเหรอ!');
+  SHOTS.forEach((s, i) => row(s.dur, `**ช็อต ${i + 1} (จอดำ)**`, s.title, s.line));
+  row(5.0, 'CTA (อนิเมชัน)', 'ราชาใส่แว่น ชี้ตะกร้า', 'ใครร้อนจนจะกลายเป็นหมูแดดเดียว พิกัดอยู่ในตะกร้าเลย!');
+  writeFileSync(path.join(OUT, 'SHOT_LIST.md'), `# Shot list (รวม ${t.toFixed(1)} วิ)\n\nถ่ายช็อตจริงให้ยาวกว่าช่วงจอดำเล็กน้อย แล้วตัดให้พอดีใน CapCut\n\n${sheet}`);
+  console.log('full.mp4', t.toFixed(1), 's');
+}

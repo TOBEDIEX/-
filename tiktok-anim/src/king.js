@@ -284,3 +284,18 @@ function overlay(t, kind) {
   }
   return s;
 }
+
+// Placeholder for real footage: black, with a dim guide (shot number, what to film, the voice line, time bar).
+// Everything is dim grey so it is obviously a placeholder; the real clip laid on top hides it.
+function slate(t) {
+  const esc = (x) => (x || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const n = params.get('n'), of = params.get('of'), title = esc(params.get('title')), line = esc(params.get('line'));
+  const left = Math.max(0, S.dur - t);
+  let s = `<rect width="1080" height="1920" fill="#000"/>`;
+  s += `<text x="60" y="130" font-size="52" fill="#4a4a4a">ช็อต ${n}/${of} · ใส่คลิปสินค้าจริงตรงนี้</text>`;
+  s += `<text class="g" x="540" y="900" font-size="78" fill="#6a6a6a" text-anchor="middle" data-max="960">${title}</text>`;
+  s += `<foreignObject x="90" y="960" width="900" height="400"><div xmlns="http://www.w3.org/1999/xhtml" style="font:500 44px Kanit,sans-serif;color:#4a4a4a;text-align:center;line-height:1.35">เสียงพากย์: “${line}”</div></foreignObject>`;
+  s += `<text x="540" y="1560" font-size="64" fill="#4a4a4a" text-anchor="middle">${left.toFixed(1)} วิ</text>`;
+  s += `<rect x="90" y="1610" width="900" height="10" rx="5" fill="#222"/><rect x="90" y="1610" width="${900 * clamp(t / S.dur)}" height="10" rx="5" fill="#555"/>`;
+  return s;
+}

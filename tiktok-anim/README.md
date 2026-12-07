@@ -26,6 +26,13 @@ node transcribe.mjs audio/hook.wav   # check the model said the line correctly
 node render.mjs                      # or: node render.mjs hook / node render.mjs --stills
 ```
 
-Voice: Gemini `gemini-3.8-flash-tts`, voice Puck. Pass `""` as the style: this model reads style
+Voice: Gemini `gemini-3.8-flash-tts` (hook, cta, shot3) and `gemini-3.8-flash-lite-tts` (shot1, 2, 4), voice Puck.
+Free tier = 10 requests per model per day. All voice files are loudness-normalised to -16 LUFS (ffmpeg loudnorm).
 directions aloud instead of following them. Trim silence after generating (see git history / ffmpeg silenceremove).
 Font: Kanit (SIL Open Font License).
+
+## Full clip
+
+`node render.mjs --full` builds `out/full.mp4`: hook, one black slate per entry in `shots.json`
+(voiced, with a dim guide of what to film), then the CTA. Slate length = voice + 0.65 s.
+It also writes `out/SHOT_LIST.md` with the timings. Lay real footage over each black slate in CapCut.
