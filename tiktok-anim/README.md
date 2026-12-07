@@ -1,0 +1,27 @@
+# Sun mascot clips for TikTok Shop reviews
+
+Code-drawn animation (SVG + Playwright + ffmpeg). Product footage goes between the hook and the CTA.
+
+| File | Size | Use |
+|---|---|---|
+| `out/hook.mp4` | 1080x1920, 3 s, voice | Opening. Ends on a white flash: cut to product footage. |
+| `out/cta.mp4` | 1080x1920, 5 s, voice | Closing. Basket + arrow point bottom-left at TikTok's product link. |
+| `out/overlay_chill.mp4` | 1080x1080 green screen, 4 s loop | Relieved sun in the wind, over fan/cooling demos. |
+| `out/overlay_wow.mp4` | 1080x1080 green screen, 4 s loop | Amazed sun, over "look at this" moments. |
+| `out/*_alpha.mov` | ProRes 4444 with transparency | Same overlays for desktop editors (not committed: ~50 MB each). |
+
+Overlays loop seamlessly: repeat them as long as the demo lasts. In CapCut: Overlay → Remove background → Chroma key on the green.
+
+## Rebuild
+
+```bash
+npm i -g playwright   # only if not installed; this cloud box has it preinstalled
+export NODE_USE_ENV_PROXY=1   # Node's fetch must go through the proxy that adds the API key
+node tts.mjs audio/hook.wav "" "ร้อนขนาดนี้ จะย่างกันให้สุกเลยเหรอ!"
+node transcribe.mjs audio/hook.wav   # check the model said the line correctly
+node render.mjs                      # or: node render.mjs hook / node render.mjs --stills
+```
+
+Voice: Gemini `gemini-3.8-flash-tts`, voice Puck. Pass `""` as the style: this model reads style
+directions aloud instead of following them. Trim silence after generating (see git history / ffmpeg silenceremove).
+Font: Kanit (SIL Open Font License).
