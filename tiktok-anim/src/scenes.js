@@ -1,4 +1,4 @@
-// Sun mascot scenes. Deterministic: renderFrame(t) draws the frame at time t (seconds).
+// Scene engine + sun character (now a supporting cast member). Scenes live in king.js. Deterministic: renderFrame(t) draws the frame at time t (seconds).
 // URL params: scene=hook|cta|overlay_chill|overlay_wow, alpha=1 (transparent bg for overlays)
 // window.ENV (set by render.mjs): mouth-open envelope, one value per frame at FPS, for the scene's voice.
 
@@ -174,46 +174,6 @@ function burst(cx, cy, t, color, n = 16, op = 0.18) {
   return s + '</g>';
 }
 
-// ---------- scenes ----------
-function hook(t) {
-  const heat = prog(t, 0.2, 2.6);
-  let s = DEFS + `<rect width="1080" height="1920" fill="url(#hotBg)"/>` + burst(540, 1000, t, '#FFE066', 18, 0.16);
-  // heat shimmer lines rising
-  for (let i = 0; i < 9; i++) {
-    const y = 1920 - ((t * 260 + i * 230) % 2070);
-    const x = 80 + (i * 131) % 920;
-    s += `<path d="M ${x} ${y} q 20 -30 0 -60 t 0 -60 t 0 -60" fill="none" stroke="#FFF3B0" stroke-width="7" stroke-linecap="round" opacity="0.28"/>`;
-  }
-  // thermometer
-  const lvl = lerp(0.3, 1, easeOutCubic(prog(t, 0.2, 2.5)));
-  const deg = Math.round(lerp(34, 45, easeOutCubic(prog(t, 0.2, 2.5))));
-  const tx = 118, top = 700, bot = 1190;
-  s += `<g transform="translate(${Math.sin(t * 70) * heat * 3} 0)">`;
-  s += `<rect x="${tx - 30}" y="${top - 10}" width="60" height="${bot - top + 20}" rx="30" fill="#fff" stroke="#3a1300" stroke-width="7"/>`;
-  s += `<rect x="${tx - 16}" y="${bot - (bot - top) * lvl}" width="32" height="${(bot - top) * lvl}" rx="16" fill="url(#thermoG)"/>`;
-  s += `<circle cx="${tx}" cy="${bot + 40}" r="52" fill="#D00000" stroke="#3a1300" stroke-width="7"/>`;
-  s += `<text class="cap" x="${tx + 8}" y="${top - 40}" font-size="66" fill="#fff" stroke-width="13">${deg}°</text></g>`;
-  // sun
-  const pop = easeOutBack(prog(t, 0, 0.32));
-  const shake = heat * 7;
-  const sx = 570 + Math.sin(t * 61) * shake, sy = 1010 + Math.cos(t * 53) * shake + Math.sin(t * TAU * 1.5) * 10;
-  const blink = (t > 1.85 && t < 1.97) ? 1 : 0;
-  s += `<g transform="translate(${sx} ${sy}) scale(${1.32 * pop})">` + sun({ t, mood: 'hot', mouth: mouthAt(t), heat, look: [0.15, 0.2], blink, sweat: true, rayWave: 2 }) + '</g>';
-  // steam puffs from the top of the head once it is really hot
-  for (let i = 0; i < 3; i++) {
-    const p = ((t * 0.9 + i / 3) % 1);
-    const op = heat * Math.sin(p * Math.PI) * 0.75;
-    s += `<circle cx="${sx - 90 + i * 90 + Math.sin(p * 6 + i) * 18}" cy="${sy - 420 - p * 160}" r="${26 + p * 34}" fill="#fff" opacity="${op.toFixed(3)}"/>`;
-  }
-  // captions (kept in the upper area, away from TikTok's bottom and right-side UI)
-  s += caption(t, 0.1, 540, 330, 140, 'ร้อนขนาดนี้', '#fff', 940, -8);
-  s += caption(t, 1.0, 540, 480, 104, 'จะย่างกันให้สุกเลยเหรอ!', '#FFE600', 960, 6);
-  // end punch: zoom + white flash, ready to cut to the product
-  const end = prog(t, 2.72, 3.0);
-  const z = 1 + easeInCubic(end) * 0.35;
-  return `<g transform="translate(540 960) scale(${z}) translate(-540 -960)">${s}</g><rect width="1080" height="1920" fill="#fff" opacity="${(easeInCubic(end) * 0.9).toFixed(3)}"/>`;
-}
-
 function basket(x, y, sc) {
   return `<g transform="translate(${x} ${y}) scale(${sc})">
     <path d="M -70 -20 Q -70 -95 0 -95 Q 70 -95 70 -20" fill="none" stroke="#3a1300" stroke-width="16" stroke-linecap="round"/>
@@ -222,70 +182,6 @@ function basket(x, y, sc) {
     <path d="M -50 0 L -42 64 M 0 0 L 0 64 M 50 0 L 42 64 M -88 30 L 88 30" stroke="#B5230B" stroke-width="8" stroke-linecap="round"/>
     <rect x="-112" y="-40" width="224" height="30" rx="15" fill="#FF7B54" stroke="#3a1300" stroke-width="9"/>
   </g>`;
-}
-
-function cta(t) {
-  let s = DEFS + `<rect width="1080" height="1920" fill="url(#coolBg)"/>` + burst(560, 950, t, '#CAF0F8', 18, 0.14);
-  // breeze streaks
-  for (let i = 0; i < 10; i++) {
-    const y = 140 + i * 175;
-    const x = ((t * 900 + i * 377) % 1700) - 400;
-    s += `<path d="M ${x} ${y} q 120 -24 240 0 t 240 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="0.32"/>`;
-  }
-  // sun slides in from the right
-  const inP = easeOutBack(prog(t, 0, 0.4));
-  const sx = lerp(1450, 600, inP), sy = 930 + Math.sin(t * TAU * 0.9) * 14;
-  const point = easeOutCubic(prog(t, 2.05, 2.35));
-  const arm = point > 0 ? [lerp(-120, -255, point), lerp(150, 290, point)] : null;
-  s += `<g transform="translate(${sx} ${sy}) rotate(${Math.sin(t * TAU * 0.9) * 3}) scale(1.22)">` + sun({ t, mood: 'cool', mouth: mouthAt(t), arm, rayWave: 1 }) + '</g>';
-  // captions
-  s += caption(t, 0.25, 540, 300, 100, 'ใครร้อนจนจะกลายเป็น', '#fff', 960, -6);
-  const wob = t > 1.4 ? Math.sin(t * TAU * 2) * 2.5 : 0;
-  s += `<g transform="rotate(${wob} 540 450)">` + caption(t, 1.15, 540, 470, 170, 'หมูแดดเดียว', '#FFE600', 960, 10) + '</g>';
-  // basket + CTA, bottom-left where TikTok shows the product link
-  const bp = prog(t, 2.2, 2.5);
-  if (bp > 0) {
-    const bob = Math.sin(t * TAU * 1.6) * 10;
-    s += basket(250, 1430 + bob, 1.15 * easeOutBack(bp));
-    s += caption(t, 2.3, 640, 1440, 92, 'พิกัดในตะกร้า!', '#fff', 700, -4);
-    // arrow pointing down-left toward the product anchor
-    const ap = prog(t, 2.5, 2.7);
-    if (ap > 0) {
-      const k = Math.abs(Math.sin(t * TAU * 1.8)) * 22;
-      s += `<g transform="translate(${250 - k * 0.7} ${1610 + k}) rotate(135) scale(${easeOutBack(ap)})" >
-        <path d="M -60 -28 L 20 -28 L 20 -62 L 82 0 L 20 62 L 20 28 L -60 28 Z" fill="#FFE600" stroke="#3a1300" stroke-width="10" stroke-linejoin="round"/></g>`;
-    }
-  }
-  return s;
-}
-
-function overlay(t, kind) {
-  let s = DEFS;
-  if (!ALPHA) s += `<rect width="1080" height="1080" fill="#00FF00"/>`;
-  const L = 4; // loop length: every motion below completes whole cycles in L seconds
-  const w = (n) => Math.sin((t / L) * TAU * n);
-  if (kind === 'chill') {
-    // wind gusts from the left (a fan blowing on it)
-    for (let i = 0; i < 5; i++) {
-      const p = ((t / L) * 2 + i / 5) % 1;
-      const x = lerp(-120, 760, p), y = 300 + i * 120;
-      const op = Math.sin(p * Math.PI) * 0.9;
-      s += `<path d="M ${x} ${y} q 70 -22 140 0 t 140 0" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="${op.toFixed(3)}"/>`;
-      s += `<path d="M ${x} ${y} q 70 -22 140 0 t 140 0" fill="none" stroke="#0096C7" stroke-width="5" stroke-linecap="round" opacity="${op.toFixed(3)}"/>`;
-    }
-    s += `<g transform="translate(${560 + w(2) * 10} ${560 + w(4) * 8}) rotate(${w(2) * 5}) scale(1.3)">` + sun({ t, mood: 'relieved', mouth: 0, rayWave: 1.5, rotSpeed: 0 }) + '</g>';
-  } else {
-    // sparkles around a wowed face
-    const pos = [[210, 260], [880, 300], [190, 830], [900, 820], [540, 140]];
-    pos.forEach(([x, y], i) => {
-      const sc = Math.max(0, Math.sin((t / L) * TAU * 2 + i * 1.7)) * 1.3;
-      s += `<path transform="translate(${x} ${y}) rotate(${(t / L) * 360}) scale(${sc.toFixed(3)})" d="M0 -40 L10 -10 L40 0 L10 10 L0 40 L-10 10 L-40 0 L-10 -10 Z" fill="#FFF3A0" stroke="#E36414" stroke-width="5" stroke-linejoin="round"/>`;
-    });
-    const blink = (t > 2.6 && t < 2.72) ? 1 : 0;
-    const bounce = Math.abs(Math.sin((t / L) * TAU * 2)) * -30;
-    s += `<g transform="translate(540 ${580 + bounce}) scale(${1.3 + w(4) * 0.02})">` + sun({ t, mood: 'wow', mouth: 0.3 + 0.2 * Math.max(0, w(2)), look: [0, -0.2], blink, rayWave: 2, rotSpeed: 0 }) + '</g>';
-  }
-  return s;
 }
 
 function fitCaptions() {

@@ -1,13 +1,17 @@
-# Sun mascot clips for TikTok Shop reviews
+# ราชาหัวฟักทอง (Pumpkin Head King) clips for TikTok Shop reviews
 
-Code-drawn animation (SVG + Playwright + ffmpeg). Product footage goes between the hook and the CTA.
+The channel mascot, drawn after the channel profile art: faceted pumpkin head, glowing pixel eyes and
+mouth (lip-synced to the voice), black gloves with orange-gem rings, coat with red buttons, crossed red rope,
+black cloak with gold trim. The smug sun from the first version is now a supporting villain in the hook.
+
+Code-drawn animation (SVG + Playwright + ffmpeg): `src/king.js` (mascot + scenes), `src/scenes.js` (engine, sun, captions). Product footage goes between the hook and the CTA.
 
 | File | Size | Use |
 |---|---|---|
 | `out/hook.mp4` | 1080x1920, 3 s, voice | Opening. Ends on a white flash: cut to product footage. |
 | `out/cta.mp4` | 1080x1920, 5 s, voice | Closing. Basket + arrow point bottom-left at TikTok's product link. |
-| `out/overlay_chill.mp4` | 1080x1080 green screen, 4 s loop | Relieved sun in the wind, over fan/cooling demos. |
-| `out/overlay_wow.mp4` | 1080x1080 green screen, 4 s loop | Amazed sun, over "look at this" moments. |
+| `out/overlay_chill.mp4` | 1080x1080 green screen, 4 s loop | King enjoying the breeze (happy pixel eyes, cloak flapping), over fan/cooling demos. |
+| `out/overlay_wow.mp4` | 1080x1080 green screen, 4 s loop | Amazed king, hands on his head, over "look at this" moments. |
 | `out/*_alpha.mov` | ProRes 4444 with transparency | Same overlays for desktop editors (not committed: ~50 MB each). |
 
 Overlays loop seamlessly: repeat them as long as the demo lasts. In CapCut: Overlay → Remove background → Chroma key on the green.
