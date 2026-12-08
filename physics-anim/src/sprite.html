@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}</style></head>
+<body><svg id="s" xmlns="http://www.w3.org/2000/svg" width="600" height="800"></svg>
+<script>
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, x) => a + (b - a) * x;
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+const TAU = Math.PI * 2;
+</script>
+<script src="../../tiktok-anim/src/king.js"></script>
+<script src="rig.js"></script>
+<script>
+// poses of the king for the Manim inserts (rendered to transparent PNGs by sprites.mjs)
+const POSES = {
+  point: { eyes: 'happy', handN: [330, -900], handF: [-40, -420], headTilt: -4 },
+  think: { eyes: 'round', eyeDY: -14, handN: [150, -880], handF: [60, -600], headTilt: 6 },
+  wow: { eyes: 'wow', handN: [260, -1150], handF: [-160, -1120], hop: 0 },
+  happy: { eyes: 'happy', handN: [40, -420], handF: [-20, -420] },
+};
+window.draw = (name) => {
+  const p = Object.assign({ t: 0, speed: 0, face: 1 }, POSES[name]);
+  RIG.S = 0.6;
+  document.getElementById('s').innerHTML = `<defs>${KING_DEFS}</defs>` + kingR(260, 780, p);
+};
+</script></body></html>

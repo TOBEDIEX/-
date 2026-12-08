@@ -128,7 +128,8 @@ function tauAt(t) { // real time -> physics time for act 6
 }
 const crateC = (t) => (t < T6 ? { x: 0, v: V6, f: -FK, F: 0, net: -FK } : SIM_C.at(Math.min(tauAt(t), 4)));
 const T6_STOP = T6 + slowEndU;
-const T_END_CARD = T6_STOP + 22, T_END = T_END_CARD + 12;
+const T7 = T6_STOP + 22, T8 = T7 + DUR7;          // Act 7 (ice) and Act 8 (seesaw) come from acts78.js
+const T_END_CARD = T8 + DUR8, T_END = T_END_CARD + 14;
 
 // ================= DRAWING KIT =================
 const PPM = 100;      // world px per metre (side and top views)
@@ -801,7 +802,7 @@ function actCliff(t) {
   s += capBar('Friction alone: a = −2 m/s² → stops past the edge', '#ff8787', clamp(pulse(u, 0.4, 1.4) * 3));
   s += capBar('King pulls 20 N: ΣF = −60 N → a = −3 m/s² → stops before the edge', '#8ce99a', clamp(pulse(u, 1.5, slowEndU) * 3));
   // fade out to the end card
-  s += `<rect width="${W}" height="${H}" fill="#000" opacity="${prog(t, T_END_CARD - 1.2, T_END_CARD)}"/>`;
+  s += `<rect width="${W}" height="${H}" fill="#000" opacity="${prog(t, T7 - 1.2, T7)}"/>`;
   return s;
 }
 
@@ -811,22 +812,24 @@ function endCard(t) {
   let s = `<rect width="${W}" height="${H}" fill="#08070f"/>`;
   s += lbl(W / 2, 240, 'The Pumpkin King and the Crate', '#FFE45C', 64, 'middle', prog(u, 0.2, 1));
   s += lbl(W / 2, 310, 'Vectors · Forces · Equilibrium · Motion', '#cdbfe6', 34, 'middle', prog(u, 0.6, 1.4));
-  const lines = ['Distance = scalar (size) · Displacement = vector (size + direction)', 'Add forces tip-to-tail to get the net force ΣF', 'ΣF = 0 → equilibrium: at rest, or moving at constant velocity', 'ΣF ≠ 0 → acceleration a = ΣF / m'];
-  lines.forEach((l, i) => (s += lbl(W / 2, 470 + i * 86, l, '#f4efe6', 38, 'middle', prog(u, 1.6 + i * 1.1, 2.3 + i * 1.1))));
-  if (CREDIT) s += lbl(W / 2, 960, CREDIT, '#9a8fb5', 30, 'middle', prog(u, 6, 7));
-  return s + `<rect width="${W}" height="${H}" fill="#000" opacity="${prog(u, 10.8, 12)}"/>`;
+  const lines = ['Distance = scalar (size) · Displacement = vector (size + direction)', 'Velocity = slope of x–t · Acceleration = slope of v–t', 'Add forces tip-to-tail to get the net force ΣF', 'ΣF = 0 → at rest, or moving at constant velocity', 'ΣF ≠ 0 → acceleration a = ΣF / m', 'Every action has an equal and opposite reaction (on the other object)', 'Moment = F × d · ΣF = 0 and ΣM = 0 → full equilibrium'];
+  lines.forEach((l, i) => (s += lbl(W / 2, 420 + i * 72, l, '#f4efe6', 34, 'middle', prog(u, 1.6 + i * 0.9, 2.3 + i * 0.9))));
+  if (CREDIT) s += lbl(W / 2, 990, CREDIT, '#9a8fb5', 30, 'middle', prog(u, 6, 7));
+  return s + `<rect width="${W}" height="${H}" fill="#000" opacity="${prog(u, 12.8, 14)}"/>`;
 }
 
 // ================= MAIN =================
 window.SCENE_INFO = { w: W, h: H, fps: FPS, dur: T_END };
-window.STORY = { T5, T_CROSS, slowStartU, slowEndU, T_END_CARD, TAU_P, tBreak, tRest, tLetGo, T6, V6, TAU_STOP, X_STOP, EDGE, FRICTION_ONLY_STOP, T6_STOP, T_END };
+window.STORY = { T5, T_CROSS, slowStartU, slowEndU, T_END_CARD, TAU_P, tBreak, tRest, tLetGo, T6, V6, TAU_STOP, X_STOP, EDGE, FRICTION_ONLY_STOP, T6_STOP, T7, T8, ICE, SAW, T_END };
 const stage = document.getElementById('stage');
 window.renderFrame = (t) => {
   window.FX = { k: [], m: [], e: [], cv: 0, strain: 0, slow: 0 };
   let s;
   if (t < T5) s = actSide(t);
   else if (t < T6) s = actTop(t);
-  else if (t < T_END_CARD) s = actCliff(t);
+  else if (t < T7) s = actCliff(t);
+  else if (t < T8) s = actIce(t);
+  else if (t < T_END_CARD) s = actSeesaw(t);
   else s = endCard(t);
   // crossfades between views
   let fade = Math.max(1 - prog(t, 0, 1.2), pulse(t, T5 - 0.5, T5 + 0.5), pulse(t, T6 - 0.4, T6 + 0.4));
