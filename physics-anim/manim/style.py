@@ -66,3 +66,25 @@ def pill(mob, color=INK, pad=0.22):
     box = RoundedRectangle(corner_radius=0.2, width=mob.width + 2 * pad, height=mob.height + 2 * pad,
                            fill_color="#0b0816", fill_opacity=0.75, stroke_color=color, stroke_width=2).move_to(mob)
     return VGroup(box, mob)
+
+
+# ---- sound cues: every play() is logged so manim_sfx.py can score the insert afterwards ----
+CUES = []
+_orig_play = Scene.play
+
+
+def _play(self, *anims, **kw):
+    kinds = [type(a).__name__ for a in anims]
+    has_king = any(isinstance(getattr(a, "mobject", None), ImageMobject) for a in anims)
+    CUES.append({"t": float(self.renderer.time), "kinds": kinds, "king": has_king})
+    return _orig_play(self, *anims, **kw)
+
+
+def _tear_down(self):
+    CUES.append({"t": float(self.renderer.time), "kinds": ["END"], "king": False})
+    (HERE / "cues").mkdir(exist_ok=True)
+    json.dump(CUES, open(HERE / "cues" / f"{type(self).__name__}.json", "w"), indent=0)
+
+
+Scene.play = _play
+Scene.tear_down = _tear_down

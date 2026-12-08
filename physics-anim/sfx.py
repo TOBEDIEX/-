@@ -3,39 +3,11 @@
 #   python3 sfx.py  ->  out/sfx.wav
 import json, math, wave
 import numpy as np
-
-SR = 44100
-rng = np.random.default_rng(7)
+from sfxkit import *
 D = json.load(open('out/fx.json'))
 S, FR, FPS = D['story'], D['frames'], D['fps']
 N = int((D['dur'] + 1) * SR)
 mix = np.zeros(N)
-
-
-def t_(dur):
-    return np.arange(int(dur * SR)) / SR
-
-
-def bandnoise(n, lo, hi):
-    spec = np.fft.rfft(rng.standard_normal(n))
-    f = np.fft.rfftfreq(n, 1 / SR)
-    spec[(f < lo) | (f > hi)] = 0
-    x = np.fft.irfft(spec, n)
-    return x / (np.abs(x).max() + 1e-9)
-
-
-def sweep(f0, f1, dur, shape=np.sin):
-    tt = t_(dur)
-    f = f0 * (f1 / f0) ** (tt / dur)
-    return shape(2 * np.pi * np.cumsum(f) / SR)
-
-
-def env(n, a=0.005, d=None):
-    tt = np.arange(n) / SR
-    e = np.minimum(1, tt / max(a, 1e-4))
-    if d:
-        e *= np.exp(-tt / d)
-    return e
 
 
 def add(at, x, g=1.0):
@@ -44,117 +16,6 @@ def add(at, x, g=1.0):
         return
     x = x[: N - i]
     mix[i:i + len(x)] += x * g
-
-
-# ---------- sound kit ----------
-def step(heavy=True):
-    n = int(0.12 * SR)
-    p = rng.uniform(0.9, 1.1)
-    thump = np.sin(2 * np.pi * 75 * p * t_(0.12)) * env(n, 0.002, 0.03)
-    grit = bandnoise(n, 150, 1400 if heavy else 3500) * env(n, 0.001, 0.018)
-    return (thump * 0.9 + grit * 0.6) if heavy else (grit * 0.8 + thump * 0.3)
-
-
-def pop_bang():  # '!'
-    x = sweep(500, 1300, 0.09) * env(int(0.09 * SR), 0.002, 0.04)
-    d = np.sin(2 * np.pi * 1568 * t_(0.5)) * env(int(0.5 * SR), 0.002, 0.15)
-    return np.pad(x, (0, len(d) - len(x))) * 0.7 + d * 0.5
-
-
-def bloop_q():  # '?'
-    a = sweep(320, 480, 0.12) * env(int(0.12 * SR), 0.005, 0.08)
-    b = sweep(480, 760, 0.16) * env(int(0.16 * SR), 0.005, 0.1)
-    return np.concatenate([a, np.zeros(int(0.04 * SR)), b])
-
-
-def dots():  # '…'
-    out = np.zeros(int(0.9 * SR))
-    for k in range(3):
-        c = np.sin(2 * np.pi * 900 * t_(0.06)) * env(int(0.06 * SR), 0.002, 0.02)
-        i = int(k * 0.28 * SR)
-        out[i:i + len(c)] += c
-    return out * 0.6
-
-
-def whistle():  # '♪' — a short happy tune
-    notes = [(784, .16), (988, .16), (1175, .28), (988, .14), (1319, .36)]
-    out = []
-    for f, d in notes:
-        tt = t_(d)
-        vib = 1 + 0.012 * np.sin(2 * np.pi * 6 * tt)
-        x = np.sin(2 * np.pi * np.cumsum(f * vib) / SR) * np.minimum(1, tt / 0.02) * np.minimum(1, (d - tt) / 0.04)
-        out.append(x + 0.15 * bandnoise(len(x), 2000, 6000) * np.minimum(1, tt / 0.02))
-    return np.concatenate(out) * 0.5
-
-
-def whoosh(dur=0.5, lo=300, hi=3000):
-    n = int(dur * SR)
-    x = bandnoise(n, lo, hi)
-    e = np.sin(np.pi * np.arange(n) / n) ** 2
-    return x * e
-
-
-def boing():
-    tt = t_(0.45)
-    f = 180 + 320 * (1 - np.exp(-tt * 12)) + 25 * np.sin(2 * np.pi * 18 * tt)
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(tt), 0.003, 0.18)
-
-
-def chime(freqs=(1047, 1319, 1568), dur=1.6, stagger=0.06):
-    out = np.zeros(int((dur + stagger * len(freqs)) * SR))
-    for k, f in enumerate(freqs):
-        tt = t_(dur)
-        x = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2.76 * tt)) * env(len(tt), 0.002, dur / 3)
-        i = int(k * stagger * SR)
-        out[i:i + len(x)] += x
-    return out / len(freqs)
-
-
-def thud(f=55, dur=0.45):
-    tt = t_(dur)
-    body = np.sin(2 * np.pi * np.cumsum(f * (1 + 0.6 * np.exp(-tt * 30))) / SR) * env(len(tt), 0.002, 0.12)
-    click = bandnoise(len(tt), 200, 2500) * env(len(tt), 0.001, 0.012)
-    return body + click * 0.4
-
-
-def twang(f=110, dur=0.8):  # Karplus–Strong pluck
-    n = int(dur * SR)
-    p = int(SR / f)
-    buf = rng.uniform(-1, 1, p)
-    out = np.zeros(n)
-    for i in range(n):
-        out[i] = buf[i % p]
-        buf[i % p] = 0.996 * 0.5 * (buf[i % p] + buf[(i + 1) % p])
-    return out * 0.8
-
-
-def sparkle(dur=0.9, k=9):
-    out = np.zeros(int(dur * SR) + SR // 4)
-    for j in range(k):
-        f = rng.uniform(2500, 5200)
-        x = np.sin(2 * np.pi * f * t_(0.2)) * env(int(0.2 * SR), 0.001, 0.05)
-        i = int(rng.uniform(0, dur) * SR)
-        out[i:i + len(x)] += x
-    return out * 0.35
-
-
-def ratchet():
-    n = int(0.05 * SR)
-    return bandnoise(n, 1500, 6000) * env(n, 0.0005, 0.006)
-
-
-def slap():
-    n = int(0.2 * SR)
-    return bandnoise(n, 600, 5000) * env(n, 0.001, 0.025) + 0.5 * np.sin(2 * np.pi * 140 * t_(0.2)) * env(n, 0.001, 0.04)
-
-
-def heartbeat():
-    out = np.zeros(int(0.6 * SR))
-    for at, g in ((0, 1), (0.2, 0.7)):
-        x = np.sin(2 * np.pi * 48 * t_(0.25)) * env(int(0.25 * SR), 0.004, 0.05)
-        i = int(at * SR)
-        out[i:i + len(x)] += x * g
-    return out
 
 
 # ---------- events from the probes ----------
@@ -258,6 +119,39 @@ add(T6S + 0.6, thud(60, 0.4), 0.45)                        # plops down on his b
 add(T6S + 4.7, slap(), 0.45)                               # facepalm
 add(T6S + 9.6, whoosh(0.3, 500, 3000), 0.12)               # turns for home
 add(TEC + 0.2, chime((523, 659, 784, 1047), 2.5, 0.12), 0.3)  # end card
+
+# act 7: ice (Newton's 3rd law)
+T7, T8, ICE = S['T7'], S['T8'], S['ICE']
+add(T7 + 0.5, chime((880, 1109, 1319), 1.4), 0.12)
+add(T7 + 2.6, whoosh(0.3, 600, 4000), 0.2)                   # slips
+add(T7 + 4.6, thud(95, 0.15), 0.25)                           # hands on the crate
+add(T7 + ICE['u0'] - 0.1, sweep(220, 60, 1.0) * env(int(1.0 * SR), 0.01) * np.linspace(1, 0, int(1.0 * SR)), 0.3)  # into slow motion
+add(T7 + ICE['u0'], thud(50, 0.9), 0.5)                       # the shove (slowed: low and long)
+add(T7 + ICE['u0'] + 0.1, whoosh(2.2, 80, 500), 0.25)
+add(T7 + ICE['u1'] - 0.2, sweep(60, 240, 0.6) * env(int(0.6 * SR), 0.05) * np.linspace(1, 0, int(0.6 * SR)), 0.3)  # back to speed
+for a, b in ((ICE['u1'], ICE['uHitC']), (ICE['u1'], ICE['uHitK'])):  # glide hiss on the ice
+    n = int((b - a) * SR)
+    add(T7 + a, bandnoise(n, 2500, 7000) * np.minimum(1, np.arange(n) / (0.3 * SR)) * np.minimum(1, (n - np.arange(n)) / (0.1 * SR)), 0.035)
+for at, f in ((ICE['uHitC'], 75), (ICE['uHitK'], 55)):          # into the snowbanks
+    n = int(0.35 * SR)
+    add(T7 + at, thud(f, 0.5), 0.4); add(T7 + at, bandnoise(n, 150, 1200) * env(n, 0.003, 0.08), 0.35)
+# act 8: seesaw (moments)
+add(T8 + 0.5, chime((880, 1109, 1319), 1.4), 0.12)
+add(T8 + 4.6, boing(), 0.2); add(T8 + 5.2, thud(90, 0.2), 0.3)   # hops on
+add(T8 + 6.3, boing(), 0.3)                                    # minion flies up
+add(T8 + 6.45, thud(48, 0.7), 0.6)                             # his end slams down
+add(T8 + 7.4, thud(130, 0.15), 0.25)                           # minion lands
+add(T8 + 6.9, chime((523, 659), 0.9, 0.12), 0.15)              # weights appear
+add(T8 + 7.3, chime((784, 988), 0.7, 0.06), 0.12)              # moments compared
+k = 0
+while 11.3 + k * 0.42 < 13.7:                                  # shuffles in, bum-scoots
+    n = int(0.12 * SR); add(T8 + 11.3 + k * 0.42, bandnoise(n, 200, 1800) * env(n, 0.01, 0.04), 0.18); k += 1
+add(T8 + 13.9, sweep(140, 95, 1.6) * 0.4 * env(int(1.6 * SR), 0.05, 0.6), 0.15)  # creaks up level
+add(T8 + 16.0, chime((1047, 1319, 1568, 2093), 1.8), 0.22)     # balanced
+add(T8 + 17.1, chime((659, 784), 0.8, 0.08), 0.12)              # pivot force
+add(T8 + 21.9, chime((784, 1047), 0.8, 0.08), 0.12)             # centre of gravity
+for k in range(4):                                             # gentle rocking at the end
+    add(T8 + 26.3 + k * 1.43, sweep(120, 90, 0.5) * 0.3 * env(int(0.5 * SR), 0.05, 0.2), 0.08)
 
 # ---------- ambience: crickets + soft wind, out at the end card ----------
 amb = np.zeros(N)

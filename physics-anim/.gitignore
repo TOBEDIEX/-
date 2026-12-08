@@ -1,3 +1,9 @@
 out/stills/
 out/fx.json
 out/physics.mp4
+out/parts/
+out/inserts/
+out/full.mp4
+manim/media/
+manim/__pycache__/
+__pycache__/

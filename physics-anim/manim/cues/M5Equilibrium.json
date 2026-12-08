@@ -1,0 +1,302 @@
+[
+{
+"t": 0.0,
+"kinds": [
+"FadeIn"
+],
+"king": true
+},
+{
+"t": 0.9999999999999999,
+"kinds": [
+"FadeIn",
+"FadeIn",
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 2.0000000000000027,
+"kinds": [
+"GrowFromEdge",
+"GrowFromEdge"
+],
+"king": false
+},
+{
+"t": 2.999999999999999,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 3.9999999999999956,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 5.199999999999996,
+"kinds": [
+"Create",
+"Create"
+],
+"king": false
+},
+{
+"t": 6.199999999999992,
+"kinds": [
+"FadeOut"
+],
+"king": false
+},
+{
+"t": 7.199999999999989,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 7.699999999999987,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 8.199999999999985,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 8.699999999999983,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 9.199999999999982,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 9.69999999999998,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 10.199999999999978,
+"kinds": [
+"FadeOut",
+"FadeIn"
+],
+"king": true
+},
+{
+"t": 10.399999999999977,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 11.999999999999977,
+"kinds": [
+"FadeOut",
+"FadeOut",
+"FadeOut"
+],
+"king": false
+},
+{
+"t": 12.999999999999973,
+"kinds": [
+"GrowArrow",
+"FadeIn",
+"FadeIn",
+"GrowArrow"
+],
+"king": false
+},
+{
+"t": 13.99999999999997,
+"kinds": [
+"FadeIn",
+"Create"
+],
+"king": false
+},
+{
+"t": 14.999999999999966,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 15.566666666666631,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 16.1333333333333,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 16.699999999999996,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 17.26666666666669,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 17.833333333333385,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 19.833333333333385,
+"kinds": [
+"FadeOut",
+"FadeIn"
+],
+"king": true
+},
+{
+"t": 20.033333333333395,
+"kinds": [
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut"
+],
+"king": false
+},
+{
+"t": 20.633333333333425,
+"kinds": [
+"Transform"
+],
+"king": false
+},
+{
+"t": 21.033333333333445,
+"kinds": [
+"LaggedStart"
+],
+"king": false
+},
+{
+"t": 22.233333333333505,
+"kinds": [
+"ReplacementTransform",
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 23.433333333333564,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 24.433333333333614,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 26.033333333333616,
+"kinds": [
+"_AnimationBuilder"
+],
+"king": false
+},
+{
+"t": 27.033333333333665,
+"kinds": [
+"Rotate"
+],
+"king": false
+},
+{
+"t": 27.833333333333705,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 28.833333333333755,
+"kinds": [
+"FadeOut",
+"FadeIn"
+],
+"king": true
+},
+{
+"t": 29.033333333333765,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 31.233333333333764,
+"kinds": [
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut"
+],
+"king": true
+},
+{
+"t": 32.0333333333338,
+"kinds": [
+"END"
+],
+"king": false
+}
+]

@@ -1,0 +1,268 @@
+[
+{
+"t": 0.0,
+"kinds": [
+"FadeIn"
+],
+"king": true
+},
+{
+"t": 0.9999999999999999,
+"kinds": [
+"FadeIn",
+"Create",
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 2.0000000000000027,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 2.999999999999999,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 3.399999999999999,
+"kinds": [
+"_AnimationBuilder"
+],
+"king": false
+},
+{
+"t": 5.399999999999992,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 5.699999999999992,
+"kinds": [
+"LaggedStart"
+],
+"king": false
+},
+{
+"t": 7.499999999999986,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 8.499999999999982,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 10.099999999999982,
+"kinds": [
+"FadeOut"
+],
+"king": false
+},
+{
+"t": 11.099999999999978,
+"kinds": [
+"FadeOut",
+"FadeIn"
+],
+"king": true
+},
+{
+"t": 11.299999999999978,
+"kinds": [
+"Create",
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 12.299999999999974,
+"kinds": [
+"Create"
+],
+"king": false
+},
+{
+"t": 13.49999999999997,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 14.499999999999966,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 15.699999999999966,
+"kinds": [
+"LaggedStart"
+],
+"king": false
+},
+{
+"t": 17.30000000000003,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 18.30000000000003,
+"kinds": [
+"FadeOut",
+"FadeIn"
+],
+"king": true
+},
+{
+"t": 18.50000000000004,
+"kinds": [
+"FadeOut",
+"FadeOut"
+],
+"king": false
+},
+{
+"t": 19.50000000000009,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 20.10000000000012,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 20.70000000000015,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 21.30000000000018,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 22.300000000000228,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 24.300000000000228,
+"kinds": [
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut"
+],
+"king": false
+},
+{
+"t": 24.900000000000258,
+"kinds": [
+"FadeOut",
+"FadeIn"
+],
+"king": true
+},
+{
+"t": 25.100000000000268,
+"kinds": [
+"FadeIn",
+"FadeIn",
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 26.100000000000318,
+"kinds": [
+"_AnimationBuilder"
+],
+"king": false
+},
+{
+"t": 28.100000000000417,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 29.100000000000467,
+"kinds": [
+"FadeOut",
+"FadeIn"
+],
+"king": true
+},
+{
+"t": 29.300000000000477,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 31.500000000000476,
+"kinds": [
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut",
+"FadeOut"
+],
+"king": true
+},
+{
+"t": 32.30000000000048,
+"kinds": [
+"END"
+],
+"king": false
+}
+]

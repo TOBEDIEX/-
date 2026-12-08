@@ -33,7 +33,7 @@ function snowbank(xm, flip = 1) {
 function actIce(t) {
   const u = t - T7;
   const s0 = iceState(u);
-  FX.cv = Math.abs(s0.vC) + Math.abs(s0.vK); FX.slow = u > ICE.u0 && u < ICE.u1 ? 1 : 0;
+  FX.cv = 0; FX.slow = u > ICE.u0 && u < ICE.u1 ? 1 : 0; // ice: no scrape (sfx.py adds a glide hiss instead)
   const K = s0.xK * PPM, C = s0.xC * PPM;
   // ---- the king ----
   const p = { t, face: 1, d: 0, speed: 0, eyes: 'round', cape: 0.2 };
