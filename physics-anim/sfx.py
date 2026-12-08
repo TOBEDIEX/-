@@ -202,17 +202,26 @@ for at in (0.5, 38.2, 60.2, 82.2, T5 + 0.5, T6 + 0.2):  # act titles
     add(at, chime((880, 1109, 1319), 1.4), 0.12)
 for at in (T5 - 0.5, T6 - 0.4):  # view changes
     add(at, whoosh(0.8, 200, 2500), 0.25)
-add(16.7, whoosh(0.35, 500, 3500), 0.18)                 # turns around
+add(1.0, whoosh(0.9, 200, 1200), 0.12)                    # lifts the flag
+add(2.38, thud(52, 0.6), 0.6); add(2.4, whoosh(0.25, 300, 2000), 0.2)  # slams it into the ground
+for k in range(6):                                          # taps the tape
+    add(12.0 + k * 0.35, ratchet() * 0.7 + 0.3 * thud(180, 0.08)[:int(0.05 * SR)], 0.3)
+add(16.9, whoosh(0.35, 500, 3500), 0.18); add(17.35, thud(90, 0.15), 0.2)  # hops round to face back
+add(32.0, whoosh(0.35, 500, 3500), 0.15); add(32.55, thud(90, 0.15), 0.18)
 add(17.0, chime((1319, 1760), 0.8, 0.04), 0.13)           # displacement arrow appears
 add(S['T_CROSS'], chime((1568, 1319, 1047), 1.0), 0.18)   # passes the flag: sign flips
 add(30.2, sweep(400, 250, 0.4) * env(int(0.4 * SR), 0.01, 0.2), 0.15)  # shrug
-add(39.4, boing(), 0.3)                                    # hops up to the arrow
+add(38.5, sweep(300, 180, 0.7) * env(int(0.7 * SR), 0.05, 0.3), 0.1)  # crouches
+add(39.3, boing(), 0.3); add(39.3, whoosh(0.5, 400, 3000), 0.2)  # jumps for the arrow
+add(40.08, thud(70, 0.3), 0.4)                             # lands
+add(51.6, thud(120, 0.15), 0.3)                            # plants the tail, foot on it
 add(40.0, sparkle(1.0), 0.5)                               # grabs it
 for k in range(32):                                        # rotating: ratchet clicks
     add(42 + k * 0.25, ratchet(), 0.25)
 add(50.5, sweep(300, 900, 3.0) * np.linspace(0.2, 1, int(3 * SR)) * np.linspace(1, 0.3, int(3 * SR)), 0.1)  # stretch 4 -> 6 m
 add(53.5, chime((1047, 1568), 1.0, 0.05), 0.2)
-add(57.6, whoosh(0.6, 400, 4000), 0.35)                    # toss
+add(57.0, whoosh(0.5, 150, 900), 0.15)                     # wind-up
+add(57.55, whoosh(0.6, 400, 4000), 0.4)                    # javelin throw
 add(59.2, sparkle(0.6, 14), 0.6)
 add(62.2, chime((523, 659), 0.9, 0.12), 0.15)              # W and N appear
 tb = S['tBreak']
@@ -221,9 +230,9 @@ add(tb, whoosh(0.3, 200, 1500), 0.25)
 for at in (88.6, 91.0):
     add(at, sweep(200, 320, 0.25) * env(int(0.25 * SR), 0.01, 0.1), 0.12)
 add(S['tRest'], thud(60, 0.3), 0.35)                       # crate stops
-add(101.6, thud(70, 0.25), 0.3)                            # sits down
+add(102.4, thud(70, 0.3), 0.35)                            # sits down
 add(110.0, twang(98), 0.25); add(112.0, twang(131), 0.25)  # ropes go taut
-add(118.5, sparkle(0.8), 0.45); add(121.5, chime((784, 988), 0.6, 0.05), 0.15)  # carries the 40 N arrow
+add(118.3, sparkle(0.8), 0.45); add(121.5, chime((784, 988), 0.6, 0.05), 0.15)  # carries the 40 N arrow
 add(122.2, chime((1047, 1319, 1568, 2093), 1.8), 0.2)      # resultant 50 N
 add(126.5, sweep(300, 200, 0.5) * env(int(0.5 * SR), 0.01, 0.3), 0.15)  # "still not enough"
 add(129.6, thud(60, 0.3), 0.3)                             # king joins the push
@@ -236,15 +245,18 @@ add(T6 + u0 - 0.1, down, 0.45)
 k = 0
 while T6 + u0 + 0.5 + k * 0.85 < T6 + u1 - 0.2:
     add(T6 + u0 + 0.5 + k * 0.85, heartbeat(), 0.5); k += 1
-add(T6 + 0.35, whoosh(0.5, 300, 2500), 0.2)  # lunges
-add(T6 + 1.1, twang(82, 1.2), 0.35)                        # grabs the rope (in slow motion: low)
+add(T6 + 0.05, whoosh(0.3, 300, 2000), 0.15)  # scrambles up
+add(T6 + 0.62, whoosh(1.2, 120, 900), 0.35)   # the dive, in slow motion
+add(T6 + 0.94, twang(82, 1.2), 0.35)           # grabs the rope (in slow motion: low)
 add(T6 + u1 - 0.3, sweep(60, 240, 0.8) * env(int(0.8 * SR), 0.05) * np.linspace(1, 0, int(0.8 * SR)), 0.35)  # back to normal speed
 add(T6S, thud(50, 0.5), 0.5)                               # stops 8 cm short
 add(T6S + 1.4, sweep(1400, 1800, 0.15) * env(int(0.15 * SR), 0.003, 0.08), 0.12)  # zoom-in "tiny gap" ping
 add(T6S + 2.6, sweep(500, 650, 0.5, lambda p: np.sign(np.sin(p))) * 0.15 * env(int(0.5 * SR), 0.01, 0.2), 0.5)  # pumpkin wobbles off
 add(T6S + 3.2, sweep(1800, 380, 1.4) * env(int(1.4 * SR), 0.01) * np.linspace(1, 0.4, int(1.4 * SR)), 0.08)  # falling whistle
 add(T6S + 4.6, thud(45, 0.6), 0.25); add(T6S + 4.6, slap(), 0.1)  # far-away splat
+add(T6S + 0.6, thud(60, 0.4), 0.45)                        # plops down on his backside
 add(T6S + 4.7, slap(), 0.45)                               # facepalm
+add(T6S + 9.6, whoosh(0.3, 500, 3000), 0.12)               # turns for home
 add(TEC + 0.2, chime((523, 659, 784, 1047), 2.5, 0.12), 0.3)  # end card
 
 # ---------- ambience: crickets + soft wind, out at the end card ----------

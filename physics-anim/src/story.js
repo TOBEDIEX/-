@@ -1,11 +1,11 @@
-// "ราชากับกล่องฟักทอง" — a wordless physics short (vectors, forces, equilibrium, motion).
+// "The Pumpkin King and the Crate" — a wordless physics short (vectors, forces, equilibrium, motion).
 // The king discovers the physics by doing things; physics labels react to him. No narration, no text boxes.
 // Deterministic: renderFrame(t). One pumpkin crate throughout: m = 20 kg, g = 10 m/s²,
 // static friction max = 60 N (μs = 0.3), kinetic friction = 40 N (μk = 0.2).
 // Every motion of the crate comes from simulate(): the numbers on screen are the numbers that move it.
 
 const W = 1920, H = 1080, FPS = 30;
-const CREDIT = ''; // e.g. 'จัดทำโดย ชื่อ-นามสกุล ม.4/1 เลขที่ 1' -> shown on the end card
+const CREDIT = ''; // e.g. 'Made by Firstname Lastname, Grade 10/1, No. 1' -> shown on the end card
 
 // ---------- helpers (also used by the shared character files) ----------
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -78,20 +78,21 @@ function simulate(F, t0, t1, x0, v0 = 0, dt = 1 / 600, stopWhen = null) {
 
 // ---- Act 1–2: the king's walk (metres) ----
 // walks 6 m right, turns, walks 9 m left (past the flag to -3 m), then 7 m right to +4 m for Act 2
-const kingWalkX = track([[0, 0], [4.5, 0], [10, 6, 'walk'], [16.5, 6], [18, 6], [25, -3, 'walk'], [32, -3], [36.8, 4, 'walk'], [60, 4], [66, 10.68, 'walk']]);
-const kingFace = track([[0, 1], [16.7, 1], [17.5, -1], [32.1, -1], [32.7, 1]]); // +1 faces right, -1 faces left (Act 1–2)
+// he starts just behind the flag spot, plants the flag, steps onto it and sets off
+const kingWalkX = track([[0, -0.4], [3.3, -0.4], [4.1, 0, 'walk'], [4.6, 0], [10, 6, 'walk'], [16.5, 6], [18, 6], [25, -3, 'walk'], [32, -3], [36.8, 4, 'walk'], [60, 4], [66, 12 - 1.0, 'walk']]); // ends with his hands on the crate (REACH = 1.0)
+const kingFace = (t) => ((t > 17.1 && t < 32.4) ? -1 : 1); // +1 faces right, -1 faces left (Act 1–2)
 const DIST = []; // cumulative distance walked, sampled every 1/60 s up to 38 s
 { let d = 0, px = kingWalkX(0); for (let i = 0; i <= 38 * 60; i++) { const x = kingWalkX(i / 60); d += Math.abs(x - px); px = x; DIST.push(d); } }
 const distAt = (t) => DIST[clamp(Math.round(t * 60), 0, DIST.length - 1)];
 // the walk split into straight legs (one per direction): [startTime, startX]
 const LEGS = [];
-{ let dir = 0, px = kingWalkX(0);
-  for (let i = 1; i <= 38 * 60; i++) { const t = i / 60, x = kingWalkX(t), d = Math.sign(Math.round((x - px) * 1e6));
+{ let dir = 0, px = kingWalkX(4.6);
+  for (let i = 4.6 * 60 + 1; i <= 38 * 60; i++) { const t = i / 60, x = kingWalkX(t), d = Math.sign(Math.round((x - px) * 1e6));
     if (d !== 0 && d !== dir) { LEGS.push([t - 1 / 60, px]); dir = d; } px = x; } }
 const T_CROSS = (() => { for (let t = 18; t < 25; t += 1 / 600) if (kingWalkX(t) < 0) return t; return 22; })(); // passes the flag going left
 
 // ---- Act 3–4: pushing the crate (crate starts at x = 12 m; king's hands reach 1.12 m behind its centre) ----
-const CRATE0 = 12, REACH = 1.32, PULL = 1.7; // hands-to-crate-centre when pushing; rope length when pulling
+const CRATE0 = 12, REACH = 1.0, PULL = 1.55; // hands-to-crate-centre when pushing; rope length when pulling
 const pushF = track([[66, 0], [67.5, 20], [70.5, 20, 'hold'], [72, 40], [74.5, 40, 'hold'], [77.5, 60], [79.5, 60, 'hold'], [80.3, 66, 'io'], [81.3, 40, 'io'],
   [88, 40, 'hold'], [88.6, 55], [90.4, 55, 'hold'], [91, 40], [99.6, 40, 'hold'], [100, 0]]);
 const SIM_A = simulate((t) => pushF(t), 60, 106, CRATE0);
@@ -131,7 +132,6 @@ const T_END_CARD = T6_STOP + 22, T_END = T_END_CARD + 12;
 
 // ================= DRAWING KIT =================
 const PPM = 100;      // world px per metre (side and top views)
-const KSC = 0.178;    // king scale: about 1.8 m tall
 const FN = 2;         // world px per newton for force arrows
 const GROUND_Y = 820; // screen y of the ground line at camera y = 0
 
@@ -155,7 +155,7 @@ function lbl(x, y, text, color = '#f4efe6', size = 30, anchor = 'middle', op = 1
   return `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}" opacity="${op.toFixed(3)}" style="paint-order:stroke;stroke:#0b0816;stroke-width:${size * 0.22}px;stroke-linejoin:round;font-weight:500;letter-spacing:1px">${text}</text>`;
 }
 
-function capBar(text, color, op, y = 1010) {
+function capBar(text, color, op, y = 150) {
   if (op <= 0.01) return '';
   const w = text.length * 19 + 80;
   return `<rect x="${W / 2 - w / 2}" y="${y - 46}" width="${w}" height="64" rx="32" fill="#0b0816" opacity="${(0.72 * op).toFixed(3)}"/>` + lbl(W / 2, y, text, color, 32, 'middle', op);
@@ -176,30 +176,6 @@ function emote(x, y, ch, op) {
   const sc = easeOutBack(clamp(op * 1.4));
   return `<g transform="translate(${x} ${y}) scale(${sc})" opacity="${clamp(op * 2)}"><circle r="30" fill="#fff" stroke="#0b0816" stroke-width="4"/><text y="13" font-size="40" text-anchor="middle" fill="#0b0816" font-weight="800">${ch}</text></g>`;
 }
-
-// boots peek out under the cloak; phase drives the steps
-function boots(phase, walking) {
-  let s = '';
-  for (const side of [-1, 1]) {
-    const ph = phase + (side > 0 ? Math.PI : 0);
-    const dx = walking ? Math.sin(ph) * 70 : 0, lift = walking ? Math.max(0, Math.cos(ph)) * 34 : 0;
-    s += `<g transform="translate(${side * 78 + dx} ${-lift})"><path d="M -48 978 L 30 978 L 34 1000 Q 70 1004 74 1022 L -50 1022 Z" fill="#17101a" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
-      <rect x="-30" y="984" width="34" height="14" rx="3" fill="none" stroke="#D4A017" stroke-width="5"/></g>`;
-  }
-  return s;
-}
-
-// the king in world px: feet at (x, y). st = {lean, crouch, phase, walking, hop, flip, ...king opts}
-function kingW(x, y, st) {
-  const sq = 1 - (st.crouch || 0) * 0.25;
-  const bob = st.walking ? -Math.abs(Math.sin(st.phase || 0)) * 7 : 0;
-  if (window.FX) FX.k.push([st.phase || 0, st.walking ? 1 : 0]); // sound-effect probe
-  return `<g transform="translate(${x} ${y + bob - (st.hop || 0)}) rotate(${st.lean || 0}) scale(${KSC * (st.face !== undefined ? Math.sign(st.face || 1) * Math.max(Math.abs(st.face), 0.3) : st.flip ? -1 : 1)} ${KSC * sq}) translate(0 -1022)">` +
-    boots(st.phase || 0, st.walking) + king(st) + '</g>';
-}
-// local king coords (head centre = 0,0; feet = 1022) -> world px, ignoring lean
-const kingLocalToWorld = (kx, ky, lx, ly, crouch = 0) => [kx + lx * KSC, ky + (ly - 1022) * KSC * (1 - crouch * 0.25)];
-const worldToKingLocal = (kx, ky, wx, wy) => [(wx - kx) / KSC, (wy - ky) / KSC + 1022];
 
 function crateW(x, y, size = 100, wobble = 0) {
   const h = size / 2;
@@ -275,111 +251,209 @@ function hills(camXm, t) {
 }
 
 // ================= ACT 1–4 (side view, world A) =================
+// dust puffs: a burst at progress p (0..1) around (x, y)
+function dust(x, y, p, n = 8, spread = 70, col = '#e9e2d4') {
+  if (p <= 0 || p >= 1) return '';
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI + (i / (n - 1)) * Math.PI, r = easeOutCubic(p) * spread * (0.6 + (i % 3) * 0.25);
+    s += `<circle cx="${x + Math.cos(a) * r * 1.4}" cy="${y + Math.sin(a) * r * 0.45 - p * 10}" r="${(7 + p * 16) * (0.7 + (i % 2) * 0.4)}" fill="${col}" opacity="${((1 - p) * 0.75).toFixed(3)}"/>`;
+  }
+  return s;
+}
+// a continuous trail of puffs while something skids (active = 0..1)
+function skid(x, y, t, active, dir = -1) {
+  if (active <= 0.01) return '';
+  let s = '';
+  for (let k = 0; k < 6; k++) {
+    const age = ((t * 12 + k / 6) % 1), r = 6 + age * 22;
+    s += `<circle cx="${x + dir * age * 60 + Math.sin(k * 7) * 8}" cy="${y - age * 26 - (k % 2) * 6}" r="${r}" fill="#e9e2d4" opacity="${((1 - age) * 0.7 * active).toFixed(3)}"/>`;
+  }
+  return s;
+}
+// head position of a rig in world px (for emotes and gaze lines)
+const headW = (kx, ky, p) => { const [hx, hy] = rigToWorld(kx, ky, p.face || 1, 14 + (p.hipDX || 0), RIG.headY + (p.hipDY || 0), p.lean || 0); return [hx, hy - (p.hop || 0)]; };
+
+// the flag the king plants at the start
+function flagW(x, bottomY, t, op = 1) {
+  const wave = Math.sin(t * 5) * 8, w2 = Math.sin(t * 5 - 1) * 6;
+  return `<g opacity="${op}"><line x1="${x}" y1="${bottomY}" x2="${x}" y2="${bottomY - 130}" stroke="#f4efe6" stroke-width="5" stroke-linecap="round"/>
+    <path d="M ${x} ${bottomY - 130} Q ${x + 26} ${bottomY - 128 + wave} ${x + 52} ${bottomY - 118 + w2} L ${x} ${bottomY - 100} Z" fill="#e63946" stroke="#7a0f1a" stroke-width="2"/></g>`;
+}
+
 function actSide(t) {
   const c = crateA(t);
   FX.cv = c.v; FX.strain = c.v === 0 && t > 66 && t < 100 ? c.F / 60 : 0;
   const pushing = t >= 66 && t < 100.1;
-  // ---- king position ----
-  let kx = t < 66 ? kingWalkX(t) : t < 100.1 ? c.x - REACH : crateA(100.1).x - REACH;
-  const kxPrev = t < 66 ? kingWalkX(t - 1 / 30) : t < 100.1 ? crateA(t - 1 / 30).x - REACH : kx;
-  const speed = (kx - kxPrev) * 30;
-  const walking = Math.abs(speed) > 0.05;
-  const st = { t, eyes: 'happy', mouth: 0, phase: (t < 66 ? (t <= 38 ? distAt(t) : distAt(38) + Math.abs(kx - 4)) : c.x) * TAU * 0.85, walking };
-  st.eyeDX = walking ? Math.sign(speed) * 16 : 0;
-  let em = null; // [char, opacity]
+  // ---- where the king is and how fast he goes ----
+  const xr = crateA(100.1).x - REACH, vr = crateA(100.1).v, tauR = Math.min(t - 100.1, 0.7);
+  const kxAt = (q) => (q < 66 ? kingWalkX(q) : q < 100.1 ? crateA(q).x - REACH : xr + vr * (Math.min(q - 100.1, 0.7) - Math.min(q - 100.1, 0.7) ** 2 / 1.4));
+  const kx = kxAt(t), speed = Math.abs(kxAt(t + 1 / 60) - kxAt(t - 1 / 60)) * 30;
+  const face = t < 40 ? kingFace(t) : 1;
+  const dWalk = t < 38 ? distAt(t) : distAt(38) + Math.abs(kx - 4);
+  const p = { t, face, d: t < 66 ? dWalk : kx + 30, speed, eyes: 'happy', lean: 0, cape: clamp(speed / 3.2) };
+  let em = null, shake = 0;
+  const K = kx * PPM;
+  const L = (wx, wy) => toRig(K, 0, face, wx, wy); // world px -> rig local
 
+  // ---- Act 1: plant the flag (1–3.2 s) ----
+  let flagBottom = 0, flagHeld = false;
+  if (t < 3.3) {
+    const up = easeInOut(prog(t, 1.0, 2.1)), slam = easeInCubic(prog(t, 2.1, 2.4));
+    flagBottom = t < 2.1 ? lerp(-30, -75, up) : lerp(-75, 0, slam);
+    flagHeld = t < 2.9;
+    const hand = L(0, flagBottom - 118);
+    p.handN = hand; p.handF = L(-6, flagBottom - 70);
+    p.squash = t < 2.1 ? 1 + up * 0.06 : 1 - 0.12 * pulse(t, 2.35, 2.8);
+    p.lean = t < 2.1 ? -6 * up : 10 * pulse(t, 2.2, 2.9);
+    p.eyes = t < 2.1 ? 'squint' : 'happy';
+    if (t > 2.9) { p.handN = null; p.handF = null; }
+    shake = 5 * pulse(t, 2.4, 2.6);
+    if (t < 1) { p.eyeDX = Math.sin(t * 3) * 20; }
+  }
   // ---- Act 1 acting ----
-  if (t < 4.5) { st.eyeDX = Math.sin(t * 1.6) * 18; st.eyes = 'happy'; }
-  if (t >= 10 && t < 16.5) {
-    st.eyeDY = 16; st.eyes = 'round';
+  if (t >= 10 && t < 16.5) { // looks down at the tape, crouches and taps it, scratches his head
+    p.eyeDY = 18; p.eyes = 'round';
     em = ['!', pulse(t, 10.2, 11.4)];
     const cr = clamp(prog(t, 11.2, 11.9) - prog(t, 14.2, 14.9));
-    st.crouch = cr; st.lean = cr * 18;
-    if (cr > 0.5) st.armR = [330 + Math.sin(t * 9) * 20, 900, [60, 0]]; // poking the ruler
-    if (t > 14.9) { st.armR = [200, -140, [150, -40]]; st.eyes = 'round'; st.eyesR = 'squint'; em = ['?', pulse(t, 15, 16.5)]; st.eyeDY = 0; }
+    p.hipDY = cr * 230; p.lean = cr * 30; p.feet = cr > 0.05 ? [[120, 0, 0], [-110, 0, 0]] : undefined;
+    if (cr > 0.05) p.handN = [lerp(30, 260, cr) + Math.sin(t * 9) * 20 * cr, lerp(-420, -110, cr) + Math.max(0, Math.sin(t * 18)) * 30 * cr];
+    if (t > 14.9) { p.handN = [70 + Math.sin(t * 14) * 20, -1110]; p.eyes = 'round'; p.eyesR = 'squint'; em = ['?', pulse(t, 15, 16.5)]; p.eyeDY = 0; p.headTilt = -8; }
   }
-  if (t >= 16.6 && t < 17.7) st.hop = pulse(t, 16.7, 17.5) * 26; // turns around with a little hop
+  if (t >= 16.5 && t < 17.8) { // spots the displacement arrow above, hops round to face back
+    const a = pulse(t, 16.55, 16.9), h = pulse(t, 16.9, 17.4);
+    p.squash = 1 - 0.12 * a + 0.1 * h; p.hop = h * 40; p.eyes = 'wow'; p.eyeDY = -16;
+    em = ['!', pulse(t, 16.6, 17.6)];
+  }
   if (t >= 18.5 && t < 25) {
-    st.eyes = 'round'; st.eyeDY = -12; // looks up at the shrinking displacement arrow while walking back
+    p.eyes = 'round'; p.eyeDY = -14; p.headTilt = -6; // watches the shrinking arrow while walking back
     if (t < T_CROSS) em = ['?', pulse(t, 19, 21.5)];
-    else { em = ['!', pulse(t, T_CROSS, T_CROSS + 1.4)]; st.eyes = 'wow'; }
+    else { em = ['!', pulse(t, T_CROSS, T_CROSS + 1.4)]; p.eyes = 'wow'; }
   }
-  if (t >= 27 && t < 32) {
-    st.eyeDY = 18; st.eyes = 'round';
-    if (t > 28.6) { st.eyeDX = 18; st.eyeDY = 4; }
-    if (t > 30.2) { st.armL = [-360, 160, [-40, -60]]; st.armR = [360, 160, [40, -60]]; st.eyes = 'tired'; em = ['?', pulse(t, 30.2, 32.5)]; } // shrug
-  }
-  if (t < 40) { // face the way he walks: eyes are in his local frame, so mirror them when he faces left
-    const f = kingFace(t);
-    st.face = f;
-    if (f < 0) st.eyeDX = -(st.eyeDX || 0);
-    if (walking) st.lean = (st.lean || 0) + Math.sign(speed) * 5;
-  }
-  // ---- Act 2: the vector in his hands ----
-  let held = null; // {cx, cy, len(m), ang(deg), labelOp}
-  if (t >= 36.5 && t < 60) {
-    st.eyeDY = -16; st.eyes = 'round';
-    if (t < 39.5) em = ['!', pulse(t, 37.2, 38.8)];
-    const hopP = pulse(t, 39.4, 40.2);
-    st.hop = hopP * 60;
-    if (t >= 40) {
-      const ang = track([[42, 0], [44.2, 45], [46.2, 90], [48.2, 180], [50.2, 360]])(t);
-      const mag = track([[50.5, 4], [53.5, 6, 'io']])(t);
-      const lift = track([[40, 0], [41, 1]])(t);
-      const [hx, hy] = [kx * PPM, -268];
-      held = { cx: lerp(2 * PPM, hx, lift), cy: lerp(-310, hy, lift), mag, ang, len: lerp(4 * PPM, mag * 34, lift) };
-      st.eyes = t > 54 ? 'happy' : t > 50.5 ? 'wow' : 'round';
-      const ur = (ang * Math.PI) / 180, hl = held.len / 2;
-      const tip = [held.cx + Math.cos(ur) * hl, held.cy - Math.sin(ur) * hl], tail = [held.cx - Math.cos(ur) * hl, held.cy + Math.sin(ur) * hl];
-      const yk = 0;
-      const lr = worldToKingLocal(kx * PPM, yk, tip[0], tip[1]), ll = worldToKingLocal(kx * PPM, yk, tail[0], tail[1]);
-      if (t < 57.5) { st.armR = [lr[0], lr[1], [80, 30]]; st.armL = [ll[0], ll[1], [-80, 30]]; st.handsFront = true; }
-      st.eyeDY = -14;
+  if (t >= 25 && t < 32) {
+    p.eyeDY = 18; p.eyes = 'round'; p.eyeDX = -20; // looks back down at the tape
+    if (t > 28.6) { p.eyeDX = -10; p.eyeDY = -14; }
+    if (t > 30.2) { // shrug
+      const sp = easeOutBack(prog(t, 30.2, 30.6)) * (1 - prog(t, 31.6, 32));
+      p.handN = [lerp(40, 250, sp), lerp(-420, -840, sp)]; p.handF = [lerp(-20, -200, sp), lerp(-420, -830, sp)];
+      p.headTilt = 10 * sp; p.eyes = 'tired'; p.hop = 8 * sp; em = ['?', pulse(t, 30.2, 32.2)];
     }
-    if (t >= 57.5) { // toss
-      st.armR = [240 + 120 * pulse(t, 57.5, 58.2), -380, [60, -40]];
-      st.eyeDX = 18; st.eyeDY = -6;
-      if (t > 58.6) { st.eyes = 'round'; st.eyeDY = 0; }
+  }
+  if (t >= 31.9 && t < 32.7) { const h = pulse(t, 32.0, 32.6); p.hop = h * 36; p.squash = 1 + 0.08 * h; }
+
+  // ---- Act 2: grab the vector, turn it, stretch it, throw it ----
+  const HPM = 22; // px per metre once the vector is small enough to hold
+  let held = null; // { tail:[x,y], ang (deg, world), mag, len(px) }
+  if (t >= 36.8 && t < 60) {
+    p.eyes = 'round'; p.eyeDY = -16;
+    if (t < 38.4) em = ['!', pulse(t, 37.2, 38.6)];
+    // jump: crouch 38.4–39.3, airborne 39.3–40.1, land squash 40.1–40.6
+    const cr = pulse(t, 38.4, 39.4), air = t > 39.3 && t < 40.1 ? Math.sin(Math.PI * (t - 39.3) / 0.8) : 0, land = pulse(t, 40.05, 40.6);
+    p.squash = 1 - cr * 0.16 + air * 0.1 - land * 0.14;
+    p.hipDY = cr * 90 + land * 70;
+    p.hop = air * 150;
+    if (t > 38.4 && t < 39.4) { p.handN = [-120, -380]; p.handF = [-170, -360]; p.lean = 12 * cr; }
+    if (air > 0) { p.handN = [60, -1330]; p.handF = [10, -1300]; p.feet = [[40, -20, 20], [-50, 10, 30]]; p.eyes = 'wow'; p.cape = 0.5; p.capeLift = -260 * air; }
+    if (t >= 39.85) {
+      // the vector shrinks into his hand when he catches it
+      const sh = easeOutCubic(prog(t, 39.85, 40.35));
+      const ang = track([[42, 0], [44.2, 45], [46.2, 90], [48.2, 180], [50.2, 360], [51.0, 450]])(t);
+      let mag = track([[51.8, 4], [53.8, 6, 'io']])(t);
+      const lenP = mag * HPM;
+      const handNow = [K + face * 34, -122 - p.hop]; // wand hand in front of the chest (world)
+      let tail = [lerp(0, handNow[0], sh), lerp(-310, handNow[1], sh)];
+      let len = lerp(400, lenP, sh);
+      let a = ang;
+      if (t >= 51 && t < 51.8) { // plants the tail on the ground in front of his foot, pointing up
+        const q = easeInOut(prog(t, 51, 51.7));
+        tail = [lerp(handNow[0], K + 58, q), lerp(handNow[1], 0, q)];
+        p.hipDY = 160 * pulse(t, 51, 52.2); p.lean = 18 * pulse(t, 51, 52.2);
+      }
+      if (t >= 51.8 && t < 54.2) { tail = [K + 58, 0]; a = 90; }
+      if (t >= 54.2) { // picks it up again, admires it, then javelin
+        const q = easeInOut(prog(t, 54.2, 54.8));
+        tail = [lerp(K + 58, handNow[0] - 30, q), lerp(0, -165, q)]; a = 90 - q * 20;
+      }
+      held = { tail, ang: a, mag, len, labelOp: prog(t, 40.6, 41.2) };
+      // hands follow the vector
+      const ur = (a * Math.PI) / 180;
+      const tip = [tail[0] + Math.cos(ur) * len, tail[1] - Math.sin(ur) * len];
+      if (t < 51) { p.handN = L(tail[0], tail[1] + p.hop); p.lean = 0; }
+      if (t >= 51 && t < 51.8) p.handN = L(tail[0], tail[1]);
+      if (t >= 51.8 && t < 54.2) { // foot on the tail, both hands pull the tip up
+        p.feet = [[L(K + 58, 0)[0] - 30, -40, 0], [-120, 0, 0]];
+        p.handN = L(tip[0], tip[1]); p.handF = L(tip[0] - 6, tip[1] + 14);
+        const str = prog(t, 51.8, 53.8);
+        p.hipDY = lerp(200, 20, str); p.lean = lerp(22, 4, str);
+        p.eyes = t < 53.8 ? 'angry' : 'wow'; p.heat = t < 53.8 ? 0.4 * str : 0;
+        p.hipDX = Math.sin(t * 50) * 6 * (t < 53.8 ? 1 : 0);
+      }
+      if (t >= 54.2 && t < 57) { p.handN = L(tail[0] + 20, tail[1] - len * 0.4); p.eyes = 'happy'; em = ['♪', pulse(t, 54.8, 56.4)]; }
+      p.eyes = t > 54.2 ? 'happy' : t > 53.8 ? 'wow' : t > 51.8 ? p.eyes : 'round';
+      if (t < 51) p.eyeDY = -6;
+    }
+    if (t >= 56.6 && t < 60) { // javelin: wind up 56.6–57.5, throw 57.5–57.9, follow through
+      const w = easeInOut(prog(t, 56.6, 57.5)), th = easeOutCubic(prog(t, 57.5, 57.85));
+      p.lean = -14 * w + 30 * th - 16 * prog(t, 58.2, 59);
+      p.handN = [lerp(lerp(90, -260, w), 320, th), lerp(lerp(-1000, -1080, w), -760, th)];
+      p.handF = [lerp(140, 300, w * (1 - th)), lerp(-720, -800, w)];
+      p.feet = [[lerp(80, 220, th), 0, 0], [lerp(-80, -200, w), 0, 0]];
+      p.eyes = th > 0 ? 'wow' : 'angry'; p.eyeDX = 20; p.eyeDY = -10;
+      const tailW = [K + p.handN[0] * RIG.S, p.handN[1] * RIG.S];
+      if (held) { held.tail = t < 57.8 ? [tailW[0] - held.len * 0.5, tailW[1]] : [K + 53 - held.len * 0.5, -125]; held.ang = 0; }
+      if (t > 58.6) { p.eyes = 'happy'; p.eyeDY = -12; }
     }
   }
   // ---- Act 3–4: pushing ----
-  if (t >= 60 && t < 66) { st.eyes = 'happy'; if (t < 61.5) em = ['!', pulse(t, 60, 61.5)]; }
+  if (t >= 60 && t < 66) { p.eyes = 'happy'; if (t < 61.5) em = ['!', pulse(t, 60, 61.5)]; }
   if (pushing) {
+    const on = easeOutCubic(prog(t, 66, 66.5));
     const strain = clamp((c.F - 20) / 40);
-    st.armL = [400, 330, [60, -20]]; st.armR = [460, 360, [60, -20]];
-    st.lean = 6 + strain * 8 + (c.v > 0 ? 6 : 0);
-    st.eyes = strain > 0.6 && c.v === 0 ? 'angry' : c.v === 0 ? 'squint' : 'happy';
-    st.heat = c.v === 0 ? strain * 0.5 : 0;
-    st.walking = c.v > 0.02;
-    if (c.v === 0) st.tilt = Math.sin(t * 40) * strain * 2;
-    if (t > tBreak && t < tBreak + 0.7) { st.lean = 20; st.eyes = 'wow'; em = ['!', pulse(t, tBreak, tBreak + 1.2)]; }
-    if (t > 88 && t < 91) { st.eyes = 'angry'; st.lean = 16; }
-    if (t > 91 && t < 95) { st.eyes = 'wow'; em = ['!', pulse(t, 91.3, 93)]; }
-    if (t > 96.5) { st.eyes = 'tired'; }
+    const static_ = c.v === 0;
+    const hN = L(c.x * PPM - 48, -78), hF = L(c.x * PPM - 50, -62);
+    p.handN = [lerp(60, hN[0], on), lerp(-420, hN[1], on)]; p.handF = [lerp(-20, hF[0], on), lerp(-420, hF[1], on)];
+    p.lean = lerp(0, 20 + strain * 8 + (c.v > 0 ? 4 : 0), on);
+    p.eyes = strain > 0.6 && static_ ? 'angry' : static_ ? 'squint' : 'happy';
+    p.heat = static_ ? strain * 0.55 : 0;
+    if (static_) { // feet braced, body trembling, sinking a little as he strains
+      p.feet = [[70, 0, 0], [lerp(-150, -330, strain), 0, lerp(0, 22, strain)]];
+      p.hipDY = 40 + strain * 70; p.hipDX = Math.sin(t * 47) * strain * 7; p.squash = 1 - strain * 0.05;
+      p.speed = 0;
+    }
+    if (t > tBreak && t < tBreak + 0.8) { const k = pulse(t, tBreak, tBreak + 0.8); p.lean += 14 * k; p.eyes = 'wow'; em = ['!', pulse(t, tBreak, tBreak + 1.2)]; }
+    if (t > 88.4 && t < 91) { p.eyes = 'angry'; p.lean += 8; p.heat = 0.3; }
+    if (t > 91 && t < 95) { p.eyes = 'wow'; em = ['!', pulse(t, 91.3, 93)]; }
+    if (t > 96.5) { p.eyes = 'tired'; }
+    shake = Math.max(shake, 4 * pulse(t, tBreak - 0.05, tBreak + 0.25));
   }
-  if (t >= 100.1) {
-    const sit = prog(t, 101.6, 102.4);
-    st.eyes = 'tired'; st.crouch = sit * 1.6; st.lean = -sit * 6;
-    st.armL = [-300, 700, [-60, 0]]; st.armR = [300, 700, [60, 0]];
+  if (t >= 100.1) { // lets go, runs out of steps, hands on knees, then sits down and whistles
+    const sit = easeInOut(prog(t, 101.8, 102.6));
+    p.eyes = 'tired';
+    const knees = easeOutCubic(prog(t, 100.6, 101.1)) * (1 - sit);
+    p.lean = 30 * knees - 8 * sit; p.hipDY = 60 * knees + 250 * sit;
+    p.handN = [lerp(lerp(40, 150, knees), 160, sit), lerp(lerp(-420, -330, knees), -190, sit)];
+    p.handF = [lerp(lerp(-20, 100, knees), -150, sit), lerp(lerp(-420, -330, knees), -150, sit)];
+    if (sit > 0) p.feet = [[lerp(60, 300, sit), 0, -10 * sit], [lerp(-60, 240, sit), 0, -10 * sit]];
     if (t > 102.6) em = ['…', pulse(t, 102.6, 104)];
-    if (t > 104) { em = ['♪', pulse(t, 104, 106)]; st.eyes = 'happy'; st.mouthShape = ['.#.', '#.#', '.#.']; }
+    if (t > 104) { em = ['♪', pulse(t, 104, 106)]; p.eyes = 'happy'; p.mouthShape = ['.#.', '#.#', '.#.']; p.headTilt = Math.sin(t * 4) * 6; }
   }
 
   // ---- camera ----
-  const camX = track([[0, 2], [4.5, 2.5], [10.5, 4.8], [11.5, 5.6], [14.5, 5.6], [16.5, 4.6], [19, 3.4], [25, 0.2], [28, 1.2], [32, 1.2], [36.8, 4.2], [40, 4], [57, 4], [60, 6.5], [64, 10.2], [67, 11.2]])(t);
-  const camZ = track([[0, 1.25], [10.4, 1.15], [11.8, 1.9], [14.4, 1.9], [16.5, 1.05], [25, 1.0], [27, 0.72], [32, 0.72], [36.8, 1.15], [39.5, 1.55], [56, 1.55], [58.5, 1.05], [62.5, 0.62], [65.5, 0.62], [67.5, 1.1], [80, 1.1], [82, 1.0]])(t);
+  const camX = track([[0, -0.2], [3.4, -0.2], [4.6, 0.8], [10.5, 5.2], [14.5, 5.8], [16.5, 4.4], [19, 3.4], [25, 0.2], [27, 1.4], [32, 1.4], [36.8, 3.4], [40, 3.0], [50, 3.2], [56, 3.6], [57.6, 4.6], [60, 6.5], [64, 10.2], [67, 11.6]])(t);
+  const camZ = track([[0, 1.9], [3.4, 1.9], [4.6, 1.9], [10.4, 1.8], [11.8, 2.3], [14.4, 2.3], [16.5, 1.4], [25, 1.3], [27, 1.15], [32, 1.15], [36.8, 1.45], [39.2, 1.45], [40.6, 2.0], [56, 2.0], [57.6, 1.25], [60, 1.0], [62.5, 0.72], [65.5, 0.72], [67.5, 1.35], [80, 1.35], [82, 1.25]])(t);
   const follow = prog(t, 66, 68);
-  const cam = { x: lerp(camX, c.x + 1.6, follow), z: camZ, y: track([[0, 0], [11.4, 0], [11.8, -120], [14.4, -120], [16, 0], [39.5, 0], [40.5, 160], [56, 160], [58, 0]])(t) };
-  if (t >= 100.1) { cam.x = lerp(c.x + 1.6, kx, prog(t, 101, 103)); cam.z = lerp(1.0, 1.6, prog(t, 101, 103.5)); cam.y = lerp(0, 120, prog(t, 101, 103.5)); }
+  const cam = { x: lerp(camX, c.x + 0.9, follow), z: camZ, y: track([[0, 120], [3.4, 120], [4.6, 40], [11.4, 40], [11.8, -60], [14.4, -60], [16, 40], [25, 40], [27, 0], [36.8, 0], [39.2, 60], [40.6, 150], [56, 150], [57.6, 0]])(t) };
+  if (t >= 100.1) { cam.x = lerp(c.x + 0.9, kx + 0.6, prog(t, 100.8, 103)); cam.z = lerp(1.25, 1.9, prog(t, 101, 103.5)); cam.y = lerp(0, 150, prog(t, 101, 103.5)); }
+  cam.x += (Math.sin(t * 91) * shake) / PPM; cam.y += Math.cos(t * 83) * shake;
 
   // ---- world ----
-  let w = sideGround(-30, 70);
-  for (let m = -14; m <= 70; m += 7) w += lantern(m + 0.5);
-  // start flag
-  w += `<line x1="0" y1="0" x2="0" y2="-120" stroke="#f4efe6" stroke-width="4"/><path d="M 0 -120 L 46 -106 L 0 -92 Z" fill="#e63946"/>`;
-  w += lbl(-12, -100, 'จุดเริ่มต้น', '#f4efe6', 24, 'end', prog(t, 4.5, 5.5) * (1 - prog(t, 58, 60)));
+  let w = sideGround(-30, 130);
+  for (let m = -14; m <= 130; m += 7) w += lantern(m + 0.5);
+  if (!flagHeld) w += flagW(0, flagBottom, t, 1 - prog(t, 58, 60));
+  w += dust(0, 0, prog(t, 2.4, 3.2), 9, 80);
+  w += lbl(-14, -96, 'START', '#f4efe6', 22, 'end', prog(t, 2.7, 3.4) * (1 - prog(t, 58, 60)));
 
-  // distance (Act 1): every leg of the walk is laid out under the ground, one row per leg, so going back adds a new row
+  // distance: every leg of the walk is laid out under the ground, one row per leg, so going back adds a new row
   const rOp = prog(t, 4.6, 5.4) * (1 - prog(t, 58, 60));
   if (rOp > 0 && t < 60) {
     const tt = Math.min(t, 38);
@@ -388,105 +462,110 @@ function actSide(t) {
     const ink = '#1a1426';
     let r = `<g opacity="${rOp.toFixed(3)}">`, lo = 0, hi = 0;
     legs.forEach(([x0, x1], i) => {
-      const y = 26 + i * 26, a = x0 * PPM, b = x1 * PPM, dir = Math.sign(x1 - x0) || 1;
+      const y = 24 + i * 22, a = x0 * PPM, b = x1 * PPM, dir = Math.sign(x1 - x0) || 1;
       lo = Math.min(lo, a, b); hi = Math.max(hi, a, b);
-      r += `<line x1="${a}" y1="${y - 10}" x2="${a}" y2="${y + 10}" stroke="${ink}" stroke-width="4"/>`;
-      if (Math.abs(b - a) > 30) r += vec(a, y, b, y, ink, 1, 5);
-      for (let m = 1; m < Math.abs(x1 - x0); m++) r += `<line x1="${a + dir * m * PPM}" y1="${y - 7}" x2="${a + dir * m * PPM}" y2="${y + 7}" stroke="${ink}" stroke-width="3"/>`;
+      r += `<line x1="${a}" y1="${y - 8}" x2="${a}" y2="${y + 8}" stroke="${ink}" stroke-width="3"/>`;
+      if (Math.abs(b - a) > 30) r += vec(a, y, b, y, ink, 1, 4);
+      for (let m = 1; m < Math.abs(x1 - x0); m++) r += `<line x1="${a + dir * m * PPM}" y1="${y - 6}" x2="${a + dir * m * PPM}" y2="${y + 6}" stroke="${ink}" stroke-width="2.5"/>`;
     });
     r += '</g>';
     const parts = legs.map(([x0, x1]) => Math.abs(x1 - x0));
-    const d = parts.reduce((p, q) => p + q, 0);
-    const bigR = t > 27 && t < 33 ? 1.45 : 1;
-    const txt = parts.length > 1 ? `ระยะทาง  ${parts.map((q) => (Math.abs(q - Math.round(q)) < 0.05 ? q.toFixed(0) : q.toFixed(1))).join(' + ')} = ${fmt(d)} m` : `ระยะทาง  ${fmt(d)} m`;
-    const ly = 26 + legs.length * 26 + 40 * bigR;
-    w += r + lbl((lo + hi) / 2, ly, txt, ink, 30 * bigR, 'middle', rOp).replace('stroke:#0b0816', 'stroke:#cfc8bb');
-    w += lbl((lo + hi) / 2, ly + 44 * bigR, 'สเกลาร์ · มีแต่ขนาด · เดินไปทางไหนก็บวกเพิ่ม', '#5a4f6e', 26 * bigR, 'middle', rOp * prog(t, 30.2, 31)).replace('stroke:#0b0816', 'stroke:#cfc8bb');
+    const d = parts.reduce((q, z) => q + z, 0);
+    const bigR = t > 26 && t < 33 ? 1.5 : 1;
+    const txt = parts.length > 1 ? `distance  ${parts.map((q) => (Math.abs(q - Math.round(q)) < 0.05 ? q.toFixed(0) : q.toFixed(1))).join(' + ')} = ${fmt(d)} m` : `distance  ${fmt(d)} m`;
+    const ly = 24 + legs.length * 22 + 30 * bigR;
+    const lx = clamp((lo + hi) / 2, K - 260, K + 260);
+    w += r + lbl(lx, ly, txt, ink, 22 * bigR, 'middle', rOp).replace('stroke:#0b0816', 'stroke:#cfc8bb');
+    w += lbl(lx, ly + 32 * bigR, 'scalar: size only, every step adds up', '#5a4f6e', 19 * bigR, 'middle', rOp * prog(t, 30.2, 31)).replace('stroke:#0b0816', 'stroke:#cfc8bb');
   }
-  // displacement arrow above (Act 1) -> lifted into his hands (Act 2): from the flag straight to where he is now
-  const dOp = prog(t, 16.6, 17.4);
-  if (dOp > 0 && !held && t < 40) {
+  // displacement arrow above (Act 1): from the flag straight to where he is now
+  const dOp = prog(t, 16.6, 17.2);
+  if (dOp > 0 && t < 39.85) {
     const disp = kingWalkX(t), x = disp * PPM, y = -310;
     const col = disp < -0.05 ? '#ff9ec7' : '#7fe3d6';
-    if (Math.abs(x) > 3) w += vec(0, y, x, y, col, dOp, 7);
-    else w += `<circle cx="0" cy="${y}" r="9" fill="${col}" opacity="${dOp}"/>`;
-    w += `<line x1="0" y1="${y - 20}" x2="0" y2="${y + 20}" stroke="${col}" stroke-width="4" opacity="${dOp}"/>`;
-    const big = t > 27 && t < 33 ? 1.45 : 1;
+    const pop = 1 + 0.25 * pulse(t, 16.6, 17.2) + 0.3 * pulse(t, T_CROSS - 0.05, T_CROSS + 0.4);
+    if (Math.abs(x) > 3) w += vec(0, y, x, y, col, dOp, 7 * pop);
+    else w += `<circle cx="0" cy="${y}" r="${9 * pop}" fill="${col}" opacity="${dOp}"/>`;
+    w += `<line x1="0" y1="${y - 18}" x2="0" y2="${y + 18}" stroke="${col}" stroke-width="4" opacity="${dOp}"/>`;
+    w += `<line x1="0" y1="${y + 18}" x2="0" y2="-130" stroke="${col}" stroke-width="2" stroke-dasharray="4 8" opacity="${dOp * 0.6}"/>`;
+    const big = t > 26 && t < 33 ? 1.5 : 1;
     const sign = disp >= 0.05 ? '+' : disp <= -0.05 ? '−' : '';
-    const dirTxt = disp >= 0.05 ? ' (ขวา)' : disp <= -0.05 ? ' (ซ้าย)' : '';
-    w += lbl(x / 2, y - 30, `การกระจัด  ${sign}${fmt(Math.abs(disp))} m${dirTxt}`, col, 30 * big, 'middle', dOp);
-    w += lbl(x / 2, y - 30 - 44 * big, 'เวกเตอร์ · มีขนาดและทิศทาง', '#a8efe6', 26 * big, 'middle', dOp * prog(t, 30.6, 31.4));
+    w += lbl(x / 2, y - 26, `displacement  ${sign}${fmt(Math.abs(disp))} m`, col, 24 * big * pop, 'middle', dOp);
+    w += lbl(x / 2, y - 26 - 34 * big, 'vector: size + direction', '#a8efe6', 19 * big, 'middle', dOp * prog(t, 30.6, 31.4));
   }
   if (held) {
-    const ur = (held.ang * Math.PI) / 180, hl = held.len / 2;
-    const tip = [held.cx + Math.cos(ur) * hl, held.cy - Math.sin(ur) * hl], tail = [held.cx - Math.cos(ur) * hl, held.cy + Math.sin(ur) * hl];
-    let a = vec(tail[0], tail[1], tip[0], tip[1], '#7fe3d6', 1, 8);
-    let thr = ((held.ang % 360) + 360) % 360;
-    const lop = prog(t, 41.5, 42.2);
+    const ur = (held.ang * Math.PI) / 180;
+    const tip = [held.tail[0] + Math.cos(ur) * held.len, held.tail[1] - Math.sin(ur) * held.len];
+    let a = vec(held.tail[0], held.tail[1], tip[0], tip[1], '#7fe3d6', 1, lerp(7, 5, prog(t, 39.85, 40.35)));
     let fly = '';
     if (t >= 57.8) { // thrown: flies up-right, spins, bursts
-      const p = prog(t, 57.8, 59.2);
-      const fx = held.cx + p * 420, fy = held.cy - p * 380 + p * p * 160;
-      a = p < 1 ? `<g transform="translate(${fx - held.cx} ${fy - held.cy}) rotate(${p * 540} ${held.cx} ${held.cy})" opacity="${1 - p * 0.3}">${a}</g>` : '';
-      fly = sparkles(held.cx + 420, held.cy - 220, prog(t, 59.2, 60), 12, '#7fe3d6');
+      const q = prog(t, 57.8, 59.2);
+      const cx = (held.tail[0] + tip[0]) / 2, cy = (held.tail[1] + tip[1]) / 2;
+      const fx = cx + q * 520, fy = cy - q * 300 + q * q * 140;
+      a = q < 1 ? `<g transform="translate(${fx - cx} ${fy - cy}) rotate(${-q * 40} ${cx} ${cy})">${a}</g>` + `<path d="M ${fx - 80} ${fy + 10} l -60 8 M ${fx - 70} ${fy - 8} l -70 4" stroke="#a8efe6" stroke-width="3" opacity="${1 - q}"/>` : '';
+      fly = sparkles(cx + 520, cy - 160, prog(t, 59.2, 60), 14, '#7fe3d6');
     }
-    w += a + fly;
+    w += fly;
     if (t < 57.8) {
-      w += lbl(held.cx, held.cy - 110, `ขนาด ${fmt(held.mag)} m`, '#7fe3d6', 30, 'middle', lop);
-      w += lbl(held.cx, held.cy - 72, `ทิศ ${Math.round(thr)}°`, '#a8efe6', 28, 'middle', lop);
+      const thr = ((held.ang % 360) + 360) % 360;
+      const lx = (held.tail[0] + tip[0]) / 2 + (thr > 45 && thr < 135 ? 52 : 0), ly = Math.min(held.tail[1], tip[1]) - 38;
+      w += lbl(lx, ly - 26, `size ${fmt(held.mag)} m`, '#7fe3d6', 19, 'middle', held.labelOp * (1 - prog(t, 56.4, 56.8)));
+      w += lbl(lx, ly, `direction ${Math.round(thr)}°`, '#a8efe6', 17, 'middle', held.labelOp * (1 - prog(t, 56.4, 56.8)));
     }
+    held.svg = a;
   }
   // the crate
   const wob = t > tBreak && t < tBreak + 0.6 ? Math.sin((t - tBreak) * 30) * 3 * (1 - prog(t, tBreak, tBreak + 0.6)) : 0;
   w += crateW(c.x * PPM, 0, 100, wob);
+  if (t > tBreak && t < tBreak + 0.7) w += dust(c.x * PPM - 40, 0, prog(t, tBreak, tBreak + 0.7), 7, 60);
+  if (c.v > 0.3) w += skid(c.x * PPM - 50, 0, t, clamp(c.v / 3) * 0.6);
   // vertical forces while the camera is wide (Act 3 opening)
   const vOp = pulse(t, 62.2, 67.6) > 0 ? clamp(pulse(t, 62.2, 67.6) * 2.2) : 0;
   if (vOp > 0) {
     const cx = c.x * PPM;
-    w += vec(cx + 14, -50, cx + 14, -50 + 200 * FN, '#c77dff', vOp, 7) + lbl(cx + 40, 300, 'น้ำหนัก W = mg = 200 N', '#c77dff', 46, 'start', vOp);
-    w += vec(cx - 14, -50, cx - 14, -50 - 200 * FN, '#74c0fc', vOp, 7) + lbl(cx - 40, -400, 'แรงปฏิกิริยา N = 200 N', '#74c0fc', 46, 'end', vOp);
-    w += lbl(cx, -520, 'แนวดิ่ง: N = W  →  ΣF = 0', '#f4efe6', 50, 'middle', vOp * prog(t, 64, 64.8));
+    w += vec(cx + 14, -50, cx + 14, -50 + 200 * FN, '#c77dff', vOp, 7) + lbl(cx + 40, 300, 'weight W = mg = 200 N', '#c77dff', 44, 'start', vOp);
+    w += vec(cx - 14, -50, cx - 14, -50 - 200 * FN, '#74c0fc', vOp, 7) + lbl(cx - 40, -400, 'normal force N = 200 N', '#74c0fc', 44, 'end', vOp);
+    w += lbl(cx, -520, 'vertical: N = W  →  ΣF = 0', '#f4efe6', 48, 'middle', vOp * prog(t, 64, 64.8));
   }
   // horizontal forces on the crate
   if (t >= 66.5 && t < 103) {
     const cx = c.x * PPM, op = prog(t, 66.5, 67.2) * (1 - prog(t, 102, 103));
-    if (c.F > 0.5) w += vec(cx, -55, cx + c.F * FN, -55, '#ff9f43', op) + lbl(cx + c.F * FN + 12, -70, `แรงผลัก ${Math.round(c.F)} N`, '#ff9f43', 28, 'start', op);
+    if (c.F > 0.5) w += vec(cx, -55, cx + c.F * FN, -55, '#ff9f43', op) + lbl(cx + c.F * FN + 12, -66, `push ${Math.round(c.F)} N`, '#ff9f43', 22, 'start', op);
     const fl = Math.abs(c.f);
     if (fl > 0.5) {
-      const name = c.v === 0 ? (fl >= 59.5 ? 'แรงเสียดทานสถิตสูงสุด' : 'แรงเสียดทานสถิต') : 'แรงเสียดทานจลน์';
-      w += vec(cx, -8, cx - fl * FN, -8, '#ff6b6b', op) + lbl(cx - fl * FN - 12, 50, `${name} ${Math.round(fl)} N`, '#ff6b6b', 28, 'end', op).replace('stroke:#0b0816', 'stroke:#cfc8bb').replace('fill="#ff6b6b"', 'fill="#c92a2a"');
+      const name = c.v === 0 ? (fl >= 59.5 ? 'MAX static friction' : 'static friction') : 'kinetic friction';
+      w += vec(cx, -10, cx - fl * FN, -10, '#ff6b6b', op) + lbl(cx - fl * FN * 0.5, 40, `${name} ${Math.round(fl)} N`, '#ff6b6b', 22, 'middle', op).replace('stroke:#0b0816', 'stroke:#cfc8bb').replace('fill="#ff6b6b"', 'fill="#c92a2a"');
     }
     const net = c.net;
-    let netTxt = Math.abs(net) < 0.5 ? 'ΣF = 0' : `ΣF = ${net > 0 ? '+' : '−'}${Math.round(Math.abs(net))} N`;
-    w += lbl(cx, -250, netTxt, Math.abs(net) < 0.5 ? '#8ce99a' : '#ffd43b', 34, 'middle', op);
-    if (Math.abs(net) >= 0.5) w += vec(cx, -215, cx + net * FN * 1.2, -215, '#ffd43b', op, 6);
-    // velocity
-    if (c.v > 0.01 || t > tBreak) {
-      w += vec(cx, -300, cx + c.v * 120, -300, '#4dd4ff', op, 6) + lbl(cx, -330, `v = ${fmt(c.v)} m/s`, '#4dd4ff', 30, 'middle', op);
-    }
-    // one-line discoveries
-    w += lbl(cx, -420, 'ผลักแรงขึ้น แรงเสียดทานก็โตตาม · กล่องยังนิ่ง', '#f4efe6', 28, 'middle', clamp(pulse(t, 70.5, 77) * 2.5));
-    w += lbl(cx, -420, 'แรงผลัก = แรงเสียดทาน → ΣF = 0 → ความเร็วคงที่', '#f4efe6', 28, 'middle', clamp(pulse(t, 83.5, 88) * 2.5));
-    w += lbl(cx, -420, 'ΣF ≠ 0 → ความเร็วเพิ่มขึ้น', '#f4efe6', 28, 'middle', clamp(pulse(t, 88.7, 91) * 3));
-    w += lbl(cx, -420, 'กลับมา ΣF = 0 → ความเร็วไม่ลด คงที่ที่ค่าใหม่ (กฎข้อ 1 ของนิวตัน)', '#f4efe6', 28, 'middle', clamp(pulse(t, 91.6, 97.5) * 2.5));
-    w += lbl(cx, -420, 'ปล่อยมือ: เหลือแรงเสียดทาน → ΣF ≠ 0 → ช้าลงจนหยุด', '#f4efe6', 28, 'middle', clamp(pulse(t, 100, 103) * 2.5));
+    const netTxt = Math.abs(net) < 0.5 ? 'ΣF = 0' : `ΣF = ${net > 0 ? '+' : '−'}${Math.round(Math.abs(net))} N`;
+    w += lbl(cx, -232, netTxt, Math.abs(net) < 0.5 ? '#8ce99a' : '#ffd43b', 28, 'middle', op);
+    if (Math.abs(net) >= 0.5) w += vec(cx, -205, cx + net * FN * 1.2, -205, '#ffd43b', op, 6);
+    if (c.v > 0.01 || t > tBreak) w += vec(cx, -290, cx + c.v * 110, -290, '#4dd4ff', op, 6) + lbl(cx, -316, `v = ${fmt(c.v)} m/s`, '#4dd4ff', 24, 'middle', op);
   }
-  // the king
-  const kY = 0;
-  w += kingW(kx * PPM, kY, st);
-  const [ex, ey] = kingLocalToWorld(kx * PPM, kY, 0, -300, st.crouch || 0);
-  if (em) w += emote(ex + 60, ey - 10 - (st.hop || 0), em[0], em[1]);
-  if (st.heat > 0.3) w += sparkles(kx * PPM + 40, ey + 40, (t * 1.5) % 1, 5, '#74c0fc');
+  // the king (and the vector he holds, drawn between his arms)
+  w += kingR(K, 0, p);
+  if (held && held.svg) w += held.svg;
+  if (flagHeld) w += flagW(0, flagBottom, t);
+  const [hx, hy] = headW(K, 0, p);
+  if (em) w += emote(hx + 70 * face, hy - 70, em[0], em[1]);
+  if (p.heat > 0.3) w += sparkles(hx + 40 * face, hy - 20, (t * 1.5) % 1, 5, '#74c0fc');
+  if (pushing && c.v === 0) w += skid(K - 40, 0, t, clamp((c.F - 30) / 30) * 0.5);
 
   // ---- compose ----
   let s = sky(t, cam.x * PPM) + hills(cam.x, t) + sideCam(cam, w);
-  // act titles: tiny, elegant
-  const cards = [[0.5, 'ระยะทาง กับ การกระจัด'], [38.2, 'เวกเตอร์'], [60.2, 'แรง และ สมดุล'], [82.2, 'แรงลัพธ์ กับ การเคลื่อนที่']];
+  const cards = [[0.5, 'DISTANCE vs DISPLACEMENT'], [38.2, 'VECTORS'], [60.2, 'FORCE & EQUILIBRIUM'], [82.2, 'NET FORCE & MOTION']];
   for (const [at, txt] of cards) s += lbl(60, 70, txt, '#cdbfe6', 30, 'start', clamp(pulse(t, at, at + 4.5) * 3));
-  s += capBar('การกระจัด = วัดจากจุดเริ่มต้นถึงตัวราชา · ขวา = บวก', '#a8efe6', clamp(pulse(t, 17.2, 19.2) * 3));
-  s += capBar('เดินกลับทางซ้าย: ระยะทางเพิ่ม แต่การกระจัดลดลง (ยังอยู่ขวาของธง)', '#f4efe6', clamp(pulse(t, 19.4, T_CROSS - 0.1) * 3));
-  s += capBar('เลยธงไปทางซ้าย → การกระจัดติดลบ', '#ff9ec7', clamp(pulse(t, T_CROSS + 0.1, 26.5) * 3));
-  s += capBar('เวกเตอร์ = ขนาด + ทิศทาง', '#a8efe6', clamp(pulse(t, 54, 58) * 3));
+  s += capBar('Displacement: straight from START to the king. Right = +', '#a8efe6', clamp(pulse(t, 17.2, 19.2) * 3));
+  s += capBar('Walking back: distance grows, displacement shrinks', '#f4efe6', clamp(pulse(t, 19.4, T_CROSS - 0.1) * 3));
+  s += capBar('Past the flag → displacement turns negative', '#ff9ec7', clamp(pulse(t, T_CROSS + 0.1, 26.5) * 3));
+  s += capBar('Same arrow, new direction', '#a8efe6', clamp(pulse(t, 42.5, 49.8) * 3));
+  s += capBar('Same direction, new size', '#a8efe6', clamp(pulse(t, 52, 54.2) * 3));
+  s += capBar('Vector = magnitude + direction', '#a8efe6', clamp(pulse(t, 54.4, 56.4) * 3));
+  s += capBar('Push harder, friction pushes back harder: still no motion', '#f4efe6', clamp(pulse(t, 70.5, 77) * 3));
+  s += capBar('Push = friction → ΣF = 0 → constant velocity', '#8ce99a', clamp(pulse(t, 83.5, 88.2) * 3));
+  s += capBar('ΣF ≠ 0 → it speeds up', '#ffd43b', clamp(pulse(t, 88.6, 91) * 3));
+  s += capBar('Back to ΣF = 0 → it keeps the new speed (Newton\'s 1st law)', '#8ce99a', clamp(pulse(t, 91.4, 97.5) * 3));
+  s += capBar('Let go: only friction left → ΣF ≠ 0 → slows to a stop', '#ff8787', clamp(pulse(t, 100, 103) * 3));
   return s;
 }
 
@@ -528,20 +607,22 @@ function actTop(t) {
   if (bMoved > 0 && t < tLetGo + 0.5) {
     const ox = cp[0] + lerp(0, 30 * K, bMoved), oy = cp[1] + Math.sin(bMoved * Math.PI) * -60;
     carried = [ox, oy];
-    w += vec(ox, oy, ox, oy - 40 * K, '#ffd166', opF) + lbl(ox + 50, oy - 20 * K, '40 N', '#ffd166', 30, 'start', opF * prog(t, 121.5, 122));
+    w += vec(ox, oy, ox, oy - 40 * K, '#ffd166', opF) + lbl(ox, oy - 40 * K - 22, '40 N', '#ffd166', 30, 'middle', opF * prog(t, 121.5, 122));
   }
   const rOp = prog(t, 122.2, 123) * opF;
   if (rOp > 0) {
     w += vec(cp[0], cp[1], cp[0] + 30 * K, cp[1] - 40 * K, '#69db7c', rOp, 8);
-    w += lbl(cp[0] + 15 * K - 70, cp[1] - 20 * K - 20, 'แรงลัพธ์ 50 N', '#69db7c', 32, 'end', rOp);
+    w += lbl(cp[0] + 15 * K - 70, cp[1] - 20 * K - 20, 'resultant 50 N', '#69db7c', 32, 'end', rOp * (1 - prog(t, 127.6, 128.3)));
     w += `<path d="M ${cp[0] + 70} ${cp[1]} A 70 70 0 0 0 ${cp[0] + 70 * 0.6} ${cp[1] - 70 * 0.8}" fill="none" stroke="#69db7c" stroke-width="4" opacity="${rOp}"/>` + lbl(cp[0] + 100, cp[1] - 30, '53°', '#69db7c', 26, 'start', rOp);
   }
   // friction (opposes the applied total while static)
   const frL = Math.hypot(fr[0], fr[1]);
   if (frL > 0.5) w += vec(cp[0], cp[1], cp[0] + fr[0] * K, cp[1] - fr[1] * K, '#ff6b6b', opF) +
-    lbl(cp[0] + fr[0] * K - 20, cp[1] - fr[1] * K + 50, `แรงเสียดทาน ${Math.round(frL)} N`, '#ff6b6b', 28, 'end', opF);
-  if (kp > 0.5) w += vec(cp[0] - U[0] * 150, cp[1] + U[1] * 150, cp[0] - U[0] * 150 + kp * U[0] * K, cp[1] + U[1] * 150 - kp * U[1] * K, '#ff9f43', opF) +
-    lbl(cp[0] - U[0] * 150 + kp * U[0] * K + 30, cp[1] + U[1] * 150 - kp * U[1] * K + 10, `ราชาผลัก ${Math.round(kp)} N`, '#ff9f43', 28, 'start', opF);
+    lbl(cp[0] + fr[0] * K - 20, cp[1] - fr[1] * K + 50, `friction ${Math.round(frL)} N`, '#ff6b6b', 28, 'end', opF);
+  if (kp > 0.5) { // drawn ending at the king's hands, along the resultant
+    const hx = cp[0] - 34, hy = cp[1] - 46;
+    w += vec(hx - kp * U[0] * K, hy + kp * U[1] * K, hx, hy, '#ff9f43', opF) + lbl(cp[0] - 120, cp[1] + 84, `king pushes ${Math.round(kp)} N`, '#ff9f43', 28, 'middle', opF);
+  }
   if (c.v > 0.01) w += vec(cp[0] + 80, cp[1] - 140, cp[0] + 80 + c.v * U[0] * 60, cp[1] - 140 - c.v * U[1] * 60, '#4dd4ff', 1, 6) + lbl(cp[0] + 140, cp[1] - 170, `v = ${fmt(c.v)} m/s`, '#4dd4ff', 28, 'start');
   // the helpers (drawn as seen from above: just their bodies)
   const strain = pullA || pullB ? Math.sin(t * 30) * 3 : 0;
@@ -549,34 +630,52 @@ function actTop(t) {
   w += minion(B[0], B[1], 0.9, { walking: bIn < 1, phase: t * 12, lean: letGo ? -70 * trip : 0, eyes: letGo ? 'x' : pullB ? '>' : 'o' });
   // the king walks in, carries the 40 N vector, then pushes along the resultant
   const kStart = [cp[0] - 700, cp[1] + 380];
-  const kAtArrow = [cp[0] - 40, cp[1] + 60];
-  const kCarry = [cp[0] + 30 * K - 60, cp[1] - 20 * K + 80];
-  const kPush = [cp[0] - U[0] * 150 - 40, cp[1] + U[1] * 150 + 90];
-  const kp5 = track([[115, kStart], [118, kAtArrow, 'walk'], [121.5, kCarry, 'walk'], [126, kCarry], [129, kPush, 'walk']])(t);
-  const ks = { t, eyes: 'happy', phase: t * 7, walking: (t > 115 && t < 118) || (t > 118.5 && t < 121.5) || (t > 126 && t < 129) };
+  // the top view is drawn like a 3/4 overhead game: a character is in front of whatever sits north of his feet
+  const kAtArrow = [cp[0] - 20, cp[1] + 80];
+  const kCarry = [cp[0] + 30 * K + 44, cp[1] + 80];
+  const kPush = [cp[0] - 120, cp[1] + 40];
+  const kpT = track([[115, kStart], [118, kAtArrow, 'walk'], [121.5, kCarry, 'walk'], [126, kCarry], [129, kPush, 'walk']]);
+  const kp5 = kpT(t);
+  let dd = 0;
+  { let pr = kpT(113); for (let q = 113; q <= Math.min(t, 129); q += 1 / 30) { const c2 = kpT(q); dd += Math.hypot(c2[0] - pr[0], c2[1] - pr[1]); pr = c2; } }
+  const nx = kpT(t + 1 / 60), pv = kpT(t - 1 / 60), spd = (Math.hypot(nx[0] - pv[0], nx[1] - pv[1]) * 30) / PPM;
+  const kf = t > 126.2 && t < 128.8 ? -1 : 1;
+  const ks = { t, face: kf, d: dd / PPM, speed: t < 129 ? spd : 0, eyes: 'happy' };
   let em = null;
-  if (t > 118 && t < 118.6) em = ['?', 1];
   if (t > 115.5 && t < 118) { ks.eyes = 'round'; em = ['?', pulse(t, 116, 118.4)]; }
-  if (t > 118.5 && t < 121.5) { ks.armR = [200, -330, [60, -40]]; ks.armL = [-200, -330, [-60, -40]]; ks.eyeDY = -12; }
+  if (t > 118 && t < 118.6) { const k = pulse(t, 118, 118.6); ks.hipDY = 120 * k; ks.handN = [150, lerp(-420, -150, k)]; ks.handF = [100, lerp(-420, -150, k)]; } // bends to pick it up
+  if (t > 118.6 && t < 121.5) { ks.handN = [-120, -1240]; ks.handF = [-200, -1220]; ks.eyeDY = -14; ks.eyeDX = -20; ks.lean = -4; }
+  if (t > 121.5 && t < 122.2) { const k = pulse(t, 121.5, 122.2); ks.hop = 30 * k; ks.squash = 1 - 0.1 * k; }
   if (t > 123 && t < 126) { ks.eyes = 'round'; em = ['!', pulse(t, 125, 126.5)]; }
-  if (t > 129 && !letGo) { ks.armL = [330, 300, [60, -20]]; ks.armR = [400, 340, [60, -20]]; ks.lean = 22; ks.eyes = c.v > 0 ? 'happy' : 'angry'; ks.walking = c.v > 0.05; ks.phase = c.x * TAU; }
+  if (t > 126 && t < 126.6) { const k = pulse(t, 126, 126.6); ks.hop = 24 * k; }
+  if (t > 128.8 && t < 129.3) { const k = pulse(t, 128.8, 129.3); ks.hop = 24 * k; }
+  if (t > 129 && !letGo) {
+    const on = easeOutCubic(prog(t, 129.2, 129.7));
+    ks.handN = [lerp(40, 520, on), lerp(-420, -540, on)]; ks.handF = [lerp(-20, 480, on), lerp(-420, -500, on)];
+    ks.lean = 28 * on; ks.eyes = c.v > 0 ? 'happy' : 'angry'; ks.heat = c.v > 0 ? 0 : 0.4 * on;
+    ks.d = dd / PPM + c.x; ks.speed = c.v;
+    if (c.v === 0) { ks.feet = [[90, 0, 0], [-260, 0, 18]]; ks.hipDY = 50; ks.hipDX = Math.sin(t * 47) * 5 * on; }
+  }
   let kx = kp5[0], ky = kp5[1];
   if (t > 129) { kx = kPush[0]; ky = kPush[1]; } // rides along behind the crate
-  if (letGo) { // stays where he lost his grip, falling flat
+  if (letGo) { // stays where he lost his grip and falls flat on his face
     const xl = crateT(tLetGo).x;
-    kx = xl * U[0] * PPM - U[0] * 150 - 40; ky = -xl * U[1] * PPM + U[1] * 150 + 90;
-    ks.lean = 80 * trip; ks.eyes = 'round'; ks.walking = false;
+    kx = xl * U[0] * PPM - 120; ky = -xl * U[1] * PPM + 40;
+    ks.rot = 84 * easeInCubic(trip); ks.eyes = 'wow'; ks.speed = 0; ks.feet = [[60, 0, 0], [-90, 0, 0]];
+    ks.handN = [320, -700]; ks.handF = [280, -900];
   }
   if (t >= 113) {
-    w += kingW(kx, ky, ks);
-    if (em) w += emote(kx + 60, ky - 230, em[0], em[1]);
+    w += kingR(kx, ky, ks);
+    const [hx, hy] = headW(kx, ky, ks);
+    if (em) w += emote(hx + 70, hy - 70, em[0], em[1]);
+    if (letGo) w += dust(kx + 120, ky, prog(t, tLetGo + 0.35, tLetGo + 1.0), 7, 60);
   }
   s += `<g transform="translate(${W / 2} ${H / 2}) scale(${cam.z}) translate(${-cam.x} ${-cam.y})">${w}</g>`;
   s += compassMini(1780, 130);
-  s += lbl(60, 70, 'มองจากด้านบน · การรวมเวกเตอร์ของแรง', '#cdbfe6', 30, 'start', clamp(pulse(t, 106.5, 111) * 3));
-  s += capBar('หางต่อหัว: แรงลัพธ์ = √(30² + 40²) = 50 N', '#69db7c', clamp(pulse(t, 122.5, 126.5) * 3));
-  s += capBar('แต่ 50 N < 60 N (แรงเสียดทานสถิตสูงสุด) → ยังไม่ขยับ', '#f4efe6', clamp(pulse(t, 126.5, 129.5) * 3));
-  s += capBar('รวม 80 N > 60 N → ขยับ! ΣF = 80 − 40 = 40 N → a = ΣF/m = 2 m/s²', '#ffd43b', clamp(pulse(t, 130, tLetGo + 0.3) * 3));
+  s += lbl(60, 70, 'TOP VIEW · ADDING FORCE VECTORS', '#cdbfe6', 30, 'start', clamp(pulse(t, 106.5, 111) * 3));
+  s += capBar('Tip-to-tail: resultant = √(30² + 40²) = 50 N', '#69db7c', clamp(pulse(t, 122.5, 126.5) * 3));
+  s += capBar('But 50 N < 60 N (max static friction) → it won\'t budge', '#f4efe6', clamp(pulse(t, 126.5, 129.5) * 3));
+  s += capBar('80 N > 60 N → it moves! ΣF = 80 − 40 = 40 N → a = ΣF/m = 2 m/s²', '#ffd43b', clamp(pulse(t, 130, tLetGo + 0.3) * 3));
   return s;
 }
 function compassMini(x, y) {
@@ -608,8 +707,8 @@ function actCliff(t) {
     const col = over ? '#ff6b6b' : '#8ce99a';
     w += `<rect x="${pred * PPM - 50}" y="-100" width="100" height="100" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="10 8" opacity="0.9"/>`;
     w += `<line x1="${c.x * PPM}" y1="-50" x2="${pred * PPM - 50}" y2="-50" stroke="${col}" stroke-width="3" stroke-dasharray="6 8" opacity="0.7"/>`;
-    w += lbl(pred * PPM, -130, over ? 'จุดหยุด: ตกหน้าผา!' : 'จุดหยุดใหม่', col, 28);
-    w += lbl(pred * PPM, -165, `s = v²/2a = ${fmt(pred - c.x, 2)} m`, col, 24);
+    w += lbl(pred * PPM, -152, over ? 'stops here: OFF THE EDGE!' : 'new stopping point', col, 28);
+    w += lbl(pred * PPM, -186, `s = v²/2a = ${fmt(pred - c.x, 2)} m`, col, 24);
   }
   // crate + forces
   const fallP = prog(u2, 3.2, 4.6); // one pumpkin rolls off the top and falls
@@ -617,11 +716,11 @@ function actCliff(t) {
   if (!stopped || u2 < 9) {
     const op = 1 - prog(u2, 1, 1.5);
     const k = cx * PPM;
-    w += vec(k, -8, k - FK * FN, -8, '#ff6b6b', op * (c.v > 0.01 ? 1 : 0)) + lbl(k - FK * FN - 10, 50, 'แรงเสียดทาน 40 N', '#c92a2a', 26, 'end', op * (c.v > 0.01 ? 1 : 0)).replace('stroke:#0b0816', 'stroke:#cfc8bb');
-    if (Math.abs(c.F) > 0.5) w += vec(k, -55, k + c.F * FN, -55, '#ff9f43', op) + lbl(k - 20, -140, `ราชาดึงรั้ง ${Math.round(Math.abs(c.F))} N`, '#ff9f43', 26, 'end', op);
+    w += vec(k, -8, k - FK * FN, -8, '#ff6b6b', op * (c.v > 0.01 ? 1 : 0)) + lbl(k - FK * FN - 10, 50, 'friction 40 N', '#c92a2a', 26, 'end', op * (c.v > 0.01 ? 1 : 0)).replace('stroke:#0b0816', 'stroke:#cfc8bb');
+    if (Math.abs(c.F) > 0.5) w += vec(k, -55, k + c.F * FN, -55, '#ff9f43', op) + lbl(k - 60, 90, `king pulls ${Math.round(Math.abs(c.F))} N`, '#c25e00', 26, 'end', op).replace('stroke:#0b0816', 'stroke:#cfc8bb');
     if (c.v > 0.01) {
-      w += vec(k, -300, k + c.v * 120, -300, '#4dd4ff', op, 6) + lbl(k, -330, `v = ${fmt(c.v)} m/s`, '#4dd4ff', 28, 'middle', op);
-      w += lbl(k, -240, `ΣF = −${Math.round(FK + Math.abs(c.F))} N   a = −${fmt((FK + Math.abs(c.F)) / M)} m/s²`, '#ffd43b', 28, 'middle', op);
+      w += vec(k, -330, k + c.v * 120, -330, '#4dd4ff', op, 6) + lbl(k, -360, `v = ${fmt(c.v)} m/s`, '#4dd4ff', 28, 'middle', op);
+      w += lbl(k, -276, `ΣF = −${Math.round(FK + Math.abs(c.F))} N   a = −${fmt((FK + Math.abs(c.F)) / M)} m/s²`, '#ffd43b', 28, 'middle', op);
     }
   }
   // the gap ruler at the edge
@@ -638,42 +737,69 @@ function actCliff(t) {
     if (u2 > 3.2) { const q = Math.min(u2 - 3.2, 1.2); px = (X_STOP + 0.52 + q * 1.0) * PPM; py = -114 + 0.5 * G * q * q * PPM; }
     if (u2 < 4.6) w += `<g transform="translate(${px} ${py}) rotate(${(u2 - 2.6) * 300})"><ellipse rx="20" ry="16" fill="#F7892A" stroke="#1d0d00" stroke-width="3"/><rect x="-3" y="-24" width="6" height="10" fill="#6B8E23"/></g>`;
   }
-  // the king: trips, gets up, lunges for the crate's rope, digs in and pulls back, then hauls it home
-  const crateAtP = SIM_C.at(TAU_P).x;
-  let kx, st = { t, eyes: 'round', phase: 0, walking: false };
-  let em = null, holding = false;
-  if (u < 0.35) { kx = -2.6; st.lean = -70 + u * 200; }
-  else if (u < 1.1) { const p = easeInOut(prog(u, 0.35, 1.1)); kx = lerp(-2.6, crateAtP - PULL, p); st.walking = true; st.phase = u * 40; st.lean = 25; st.eyes = 'angry'; }
-  else { kx = cx - PULL; holding = true; }
-  if (u >= 1.1 && !stopped) { st.lean = -24; st.eyes = 'angry'; st.heat = 0.4; st.armL = [380, 560, [40, -40]]; st.armR = [430, 600, [40, -40]]; } // heels dug in, skidding
-  if (u > 0.45 && u < 1.6) em = ['!', pulse(u, 0.45, 1.6)];
-  if (stopped) {
-    st.eyes = 'tired'; st.lean = -8; st.armL = [380, 560, [40, -40]]; st.armR = [430, 600, [40, -40]];
+  // the king: scrambles up, dives for the crate's rope, digs in and pulls back (all in physics time τ, so slow motion slows him too)
+  const crateAtP = SIM_C.at(TAU_P).x, kGrab = crateAtP - PULL;
+  const kxTau = (q) => (q < 0.14 ? -0.9 : q < 0.46 ? lerp(-0.9, kGrab, easeInCubic(prog(q, 0.14, 0.46)) * 0.6 + prog(q, 0.14, 0.46) * 0.4) : q < TAU_P ? kGrab : SIM_C.at(Math.min(q, 4)).x - PULL);
+  const p = { t: T6 + tau, face: 1, eyes: 'round', speed: 0, d: 0 };
+  let kx, em = null, holding = false;
+  if (!stopped) {
+    kx = kxTau(tau);
+    const sp = Math.abs(kxTau(tau + 0.01) - kxTau(tau - 0.01)) / 0.02;
+    if (tau < 0.14) { const g = easeOutCubic(prog(tau, 0, 0.14)); p.rot = 84 * (1 - g); p.handN = [lerp(320, 120, g), lerp(-700, -500, g)]; p.handF = [lerp(280, 60, g), lerp(-900, -480, g)]; p.eyes = 'wow'; }
+    else if (tau < 0.46) { // sprint, then a flat-out dive at the rope end
+      p.d = kx; p.speed = sp; p.eyes = 'angry'; p.cape = 1;
+      const dv = prog(tau, 0.38, 0.46);
+      if (dv > 0) { p.lean = 15 + 40 * dv; p.handN = [lerp(200, 420, dv), lerp(-700, -260, dv)]; p.handF = [lerp(120, 380, dv), lerp(-700, -240, dv)]; p.hipDY = 120 * dv; p.feet = [[120, 0, 0], [-300 * dv - 60, -40 * dv, 30]]; }
+    } else { // heels dug in, being dragged, pulling back
+      holding = true;
+      const k = easeOutCubic(prog(tau, 0.46, TAU_P + 0.06));
+      p.lean = lerp(40, -26, k); p.hipDY = lerp(120, 70, k); p.eyes = 'angry'; p.heat = 0.45 * k;
+      p.handN = [lerp(420, 300, k), lerp(-260, -560, k)]; p.handF = [lerp(380, 250, k), lerp(-240, -600, k)];
+      p.feet = [[lerp(120, 300, k), 0, -22 * k], [lerp(-120, 90, k), 0, -10 * k]];
+      p.hipDX = Math.sin(tau * 300) * 5 * k;
+    }
+    if (u > 0.45 && u < 1.8) em = ['!', pulse(u, 0.45, 1.8)];
+  } else {
+    kx = cx - PULL; holding = true;
+    // the tension goes out of the rope: he plops down on his backside
+    const sit = easeOutCubic(prog(u2, 0.3, 0.7)) * (1 - easeInOut(prog(u2, 7.5, 8.3)));
+    p.eyes = 'tired'; p.lean = lerp(-20, -8, prog(u2, 0, 0.4));
+    p.hipDY = lerp(70, 300, sit); p.feet = [[lerp(300, 330, sit), 0, -18 * sit], [lerp(90, 260, sit), 0, -10 * sit]];
+    p.handN = [300 - 40 * sit, lerp(-560, -330, sit)]; p.handF = [250 - 40 * sit, lerp(-600, -300, sit)];
     if (u2 > 0.6 && u2 < 2.4) em = ['…', pulse(u2, 0.6, 2.4)];
-    if (u2 > 2.6) { st.eyes = 'round'; st.eyeDY = -10; st.eyeDX = 16; }
-    if (u2 > 4.6) { st.eyes = 'sad'; st.armR = [60, -60, [60, 60]]; st.eyeDY = 0; st.eyeDX = 0; } // facepalm
-    if (u2 > 7.5) { st.eyes = 'happy'; st.armR = [430, 600, [40, -40]]; }
-    if (u2 > 9.5) { st.armL = [380, 560, [40, -40]]; st.armR = [430, 600, [40, -40]]; st.lean = -14; st.eyeDX = -16; st.walking = home > 0.01; st.phase = home * TAU * 0.85; }
+    if (u2 > 2.6) { p.eyes = 'round'; p.eyeDY = -10; p.eyeDX = 16; }
+    if (u2 > 3.4) { p.eyeDY = 16; }
+    if (u2 > 4.6) { p.eyes = 'sad'; p.handF = [140, -990]; p.headTilt = 8; p.eyeDY = 0; p.eyeDX = 0; } // facepalm
+    if (u2 > 7.5) { p.eyes = 'happy'; p.headTilt = 0; }
+    if (u2 > 9.4) { // turns for home, rope over the shoulder, walks it back
+      p.face = u2 > 9.8 ? -1 : 1; p.hop = 26 * pulse(u2, 9.5, 10.1);
+      kx = cx - PULL * (p.face < 0 ? 1.0 : 1);
+      p.handN = [-30, -800]; p.handF = [-80, -790]; p.lean = 14; p.d = home; p.speed = home > 0.01 ? 1 : 0; p.feet = undefined; p.hipDY = 0;
+    }
   }
   // the crate's rope: lies on the ground behind it, then runs from his hands
+  const K = kx * PPM;
   const ropeEnd = [cx * PPM - 50, -45];
   if (holding) {
-    // hand position: local (405, 580) relative to the feet pivot, rotated by the lean
-    const lx = 405 * KSC, ly = (580 - 1022) * KSC, r = ((st.lean || 0) * Math.PI) / 180;
-    w += rope(kx * PPM + lx * Math.cos(r) - ly * Math.sin(r), lx * Math.sin(r) + ly * Math.cos(r), ropeEnd[0], ropeEnd[1], 6);
+    const hN = p.handN || [0, -420];
+    const hx = K + hN[0] * RIG.S * p.face, hy = hN[1] * RIG.S - (p.hop || 0);
+    w += rope(hx, hy, ropeEnd[0], ropeEnd[1], p.face < 0 ? 4 : 6);
   } else {
-    w += `<path d="M ${ropeEnd[0]} ${ropeEnd[1]} q -40 40 -90 42 t -80 0" fill="none" stroke="#c9a27a" stroke-width="5"/>`;
+    w += `<path d="M ${ropeEnd[0]} ${ropeEnd[1]} q -40 40 -70 45 L ${ropeEnd[0] - PULL * PPM} 0" fill="none" stroke="#c9a27a" stroke-width="5"/>`;
   }
-  w += kingW(kx * PPM, 0, st);
-  if (em) w += emote(kx * PPM + 60, -300, em[0], em[1]);
+  w += kingR(K, 0, p);
+  if (holding && !stopped) w += skid(K + 40, 0, T6 + tau, clamp(c.v / 2), 1);
+  if (stopped) w += dust(K - 10, 0, prog(u2, 0.6, 1.3), 6, 50);
+  const [hx6, hy6] = headW(K, 0, p);
+  if (em) w += emote(hx6 + 70 * p.face, hy6 - 70, em[0], em[1]);
   let s = sky(t, cam.x * PPM) + hills(cam.x, t) + sideCam(cam, w);
   if (slow) {
     const sp = Math.min(prog(u, slowStartU, slowStartU + 0.4), 1 - prog(u, slowEndU - 0.4, slowEndU));
-    s += `<rect width="${W}" height="${H}" fill="url(#vign)" opacity="${sp}"/>` + lbl(W - 60, 80, 'สโลว์โมชัน ×0.25', '#f4efe6', 32, 'end', sp);
+    s += `<rect width="${W}" height="${H}" fill="url(#vign)" opacity="${sp}"/>` + lbl(W - 60, 80, 'SLOW MOTION ×0.25', '#f4efe6', 32, 'end', sp);
   }
-  s += lbl(60, 70, 'เกือบไปแล้ว', '#cdbfe6', 30, 'start', clamp(pulse(t, T6 + 0.2, T6 + 4) * 3));
-  s += capBar('ไม่มีราชา: แรงเสียดทานอย่างเดียว a = −2 m/s² → หยุดเลยขอบผา', '#ff8787', clamp(pulse(u, 0.4, 1.4) * 3));
-  s += capBar('ราชาดึงรั้ง 20 N: ΣF = −60 N → a = −3 m/s² → หยุดก่อนถึงขอบ', '#8ce99a', clamp(pulse(u, 1.5, slowEndU) * 3));
+  s += lbl(60, 70, 'CLOSE CALL', '#cdbfe6', 30, 'start', clamp(pulse(t, T6 + 0.2, T6 + 4) * 3));
+  s += capBar('Friction alone: a = −2 m/s² → stops past the edge', '#ff8787', clamp(pulse(u, 0.4, 1.4) * 3));
+  s += capBar('King pulls 20 N: ΣF = −60 N → a = −3 m/s² → stops before the edge', '#8ce99a', clamp(pulse(u, 1.5, slowEndU) * 3));
   // fade out to the end card
   s += `<rect width="${W}" height="${H}" fill="#000" opacity="${prog(t, T_END_CARD - 1.2, T_END_CARD)}"/>`;
   return s;
@@ -683,9 +809,9 @@ function actCliff(t) {
 function endCard(t) {
   const u = t - T_END_CARD;
   let s = `<rect width="${W}" height="${H}" fill="#08070f"/>`;
-  s += lbl(W / 2, 240, 'ราชากับกล่องฟักทอง', '#FFE45C', 64, 'middle', prog(u, 0.2, 1));
-  s += lbl(W / 2, 310, 'เวกเตอร์ · แรง · สมดุล · การเคลื่อนที่', '#cdbfe6', 34, 'middle', prog(u, 0.6, 1.4));
-  const lines = ['ระยะทาง = สเกลาร์ (ขนาด) · การกระจัด = เวกเตอร์ (ขนาด + ทิศทาง)', 'รวมแรงแบบหางต่อหัว ได้แรงลัพธ์ ΣF', 'ΣF = 0 → สมดุล: อยู่นิ่ง หรือ เคลื่อนที่ด้วยความเร็วคงที่', 'ΣF ≠ 0 → มีความเร่ง a = ΣF / m'];
+  s += lbl(W / 2, 240, 'The Pumpkin King and the Crate', '#FFE45C', 64, 'middle', prog(u, 0.2, 1));
+  s += lbl(W / 2, 310, 'Vectors · Forces · Equilibrium · Motion', '#cdbfe6', 34, 'middle', prog(u, 0.6, 1.4));
+  const lines = ['Distance = scalar (size) · Displacement = vector (size + direction)', 'Add forces tip-to-tail to get the net force ΣF', 'ΣF = 0 → equilibrium: at rest, or moving at constant velocity', 'ΣF ≠ 0 → acceleration a = ΣF / m'];
   lines.forEach((l, i) => (s += lbl(W / 2, 470 + i * 86, l, '#f4efe6', 38, 'middle', prog(u, 1.6 + i * 1.1, 2.3 + i * 1.1))));
   if (CREDIT) s += lbl(W / 2, 960, CREDIT, '#9a8fb5', 30, 'middle', prog(u, 6, 7));
   return s + `<rect width="${W}" height="${H}" fill="#000" opacity="${prog(u, 10.8, 12)}"/>`;
