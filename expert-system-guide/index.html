@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>คู่มือระบบผู้เชี่ยวชาญ</title>
-<meta name="claude:search" content="คู่มือประกอบการเรียนเรื่องระบบผู้เชี่ยวชาญ (Expert System) ภาษาไทย ครบตั้งแต่ความหมาย ประวัติ องค์ประกอบ การแทนความรู้ การอนุมานแบบเดินหน้าและย้อนกลับ ค่าความเชื่อมั่น ขั้นตอนพัฒนา เครื่องมือ และแบบทดสอบท้ายบท หน้าตาเหมือนหนังสือเรียนภาพประกอบสีสด มีไอคอนและสีประจำแต่ละองค์ประกอบ แผนภาพสถาปัตยกรรม ตัวอย่างเดินทีละขั้น เครื่องคิดค่า CF และแบบทดสอบให้กดตอบ">
+<meta name="claude:search" content="คู่มือประกอบการเรียนเรื่องระบบผู้เชี่ยวชาญ (Expert System) ภาษาไทย ครบตั้งแต่ความหมาย ประวัติ องค์ประกอบ การแทนความรู้ การอนุมานแบบเดินหน้าและย้อนกลับ ค่าความเชื่อมั่น ขั้นตอนพัฒนา เครื่องมือ และคำศัพท์ หน้าตาเหมือนหนังสือเรียนภาพประกอบสีสด มีไอคอนและสีประจำแต่ละองค์ประกอบ แผนภาพสถาปัตยกรรม ตัวอย่างเดินทีละขั้น และเครื่องคิดค่า CF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning: an illustrated textbook chapter, lively but orderly
-   IDEA a colour-coded school textbook: each part of the system owns a colour and an icon, used from the cover to the quiz
+   IDEA a colour-coded school textbook: each part of the system owns a colour and an icon, used from the cover to the glossary
    PICTURE cover illustration of facts flowing through the inference engine into a conclusion; architecture board below
    COLOUR vermilion #ff4a1c leads; espresso ink #1b1512 for dark bands; butter, mint, sky, lilac, peach as component tints
    TYPE Prompt display + IBM Plex Sans Thai text, Plex Mono for rules
@@ -204,34 +204,18 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .gl div{background:var(--card);border-radius:14px;padding:14px 16px;border-left:5px solid var(--acc)}
 .gl dt{font-family:Prompt,sans-serif;font-weight:500;font-size:16.5px}
 .gl dd{margin:2px 0 0;color:var(--mute);font-size:15px;line-height:1.55}
-/* quiz */
-.quiz{background:light-dark(#fff3c9,#2a2210)}
-.q{border-radius:16px;padding:18px 20px;margin-bottom:14px;background:var(--card);box-shadow:0 2px 0 var(--line)}
-.q h3{font-size:17px;font-family:"IBM Plex Sans Thai",sans-serif;font-weight:600}
-.q h3 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px Prompt,sans-serif;margin-right:8px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:8px;margin-top:12px}
-.opts button{font:inherit;font-size:15px;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}
-.opts button:hover{border-color:var(--acc)}
-.opts button.right{border-color:var(--ok);background:var(--okBg)}
-.opts button.wrong{border-color:var(--bad);background:var(--badBg)}
-.why{margin:10px 0 0;font-size:15px;color:var(--mute)}
-.score{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:-6px 0 20px}
-.score b{font-family:Prompt,sans-serif;font-size:30px;color:var(--accInk)}
 footer{padding:28px max(5vw,16px);font-size:14px;color:#bcaea5;background:var(--dark)}
-.printkey{display:none}
 @media print{
 :root{color-scheme:light}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-nav,.seg,#bReset,#bNext,#qReset,.score{display:none!important}
+nav,.seg,#bReset,#bNext{display:none!important}
 .band{padding:22px 14mm}
-.dia,.box,.card,.q,.rule,tr,.tl div,.note,pre,.demo,.calc,.path li,.task,.pc,.gl div,.ch{break-inside:avoid}
+.dia,.box,.card,.rule,tr,.tl div,.note,pre,.demo,.calc,.path li,.task,.pc,.gl div,.ch{break-inside:avoid}
 h2,h3,.ch{break-after:avoid}
-#arch,#s6,#quiz{break-before:page}
-.printkey{display:block;margin-top:18px}
+#arch,#s6,#glossary{break-before:page}
 .cover{min-height:1380px;display:grid;align-content:center}
 .cover .wrap{grid-template-columns:minmax(0,1fr);max-width:820px}
 .cover h1{font-size:84px}
-.printkey ol{columns:2;margin:0;padding-left:22px}
 .flow{animation:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rule{transition:none}}
@@ -268,7 +252,7 @@ h2,h3,.ch{break-after:avoid}
       <span class="pill">คู่มือประกอบการเรียน · ปัญญาประดิษฐ์</span>
       <h1>ระบบผู้เชี่ยวชาญ<small>Expert System</small></h1>
       <p>โปรแกรมที่เก็บ “ความรู้และประสบการณ์” ของผู้เชี่ยวชาญไว้เป็นกฎ แล้วใช้กลไกอนุมานคิดหาคำตอบ ให้คำแนะนำ และอธิบายเหตุผลได้เหมือนปรึกษาผู้เชี่ยวชาญตัวจริง</p>
-      <div class="stats"><span><b>11</b>บทเรียน</span><span><b>6</b>องค์ประกอบ</span><span><b>12</b>ข้อทดสอบ</span></div>
+      <div class="stats"><span><b>11</b>บทเรียน</span><span><b>6</b>องค์ประกอบ</span></div>
     </div>
     <svg class="hero" viewBox="0 0 560 380" role="img" aria-label="ภาพข้อเท็จจริงไหลเข้ากลไกอนุมาน ใช้กฎจากฐานความรู้ แล้วได้ข้อสรุปว่าเป็นเสือ">
       <defs>
@@ -314,7 +298,7 @@ h2,h3,.ch{break-after:avoid}
 </header>
 
 <nav aria-label="สารบัญ"><div class="scroll">
-  <a href="#arch">ภาพรวม</a><a href="#s1"><b>1</b>ความหมาย</a><a href="#s2"><b>2</b>ประวัติ</a><a href="#s3"><b>3</b>องค์ประกอบ</a><a href="#s4"><b>4</b>ผู้เกี่ยวข้อง</a><a href="#s5"><b>5</b>การแทนความรู้</a><a href="#s6"><b>6</b>การอนุมาน</a><a href="#s7"><b>7</b>ความไม่แน่นอน</a><a href="#s8"><b>8</b>การพัฒนา</a><a href="#s9"><b>9</b>เครื่องมือ</a><a href="#s10"><b>10</b>การประยุกต์</a><a href="#s11"><b>11</b>ข้อดี–ข้อจำกัด</a><a href="#glossary">คำศัพท์</a><a href="#quiz">แบบทดสอบ</a>
+  <a href="#arch">ภาพรวม</a><a href="#s1"><b>1</b>ความหมาย</a><a href="#s2"><b>2</b>ประวัติ</a><a href="#s3"><b>3</b>องค์ประกอบ</a><a href="#s4"><b>4</b>ผู้เกี่ยวข้อง</a><a href="#s5"><b>5</b>การแทนความรู้</a><a href="#s6"><b>6</b>การอนุมาน</a><a href="#s7"><b>7</b>ความไม่แน่นอน</a><a href="#s8"><b>8</b>การพัฒนา</a><a href="#s9"><b>9</b>เครื่องมือ</a><a href="#s10"><b>10</b>การประยุกต์</a><a href="#s11"><b>11</b>ข้อดี–ข้อจำกัด</a><a href="#glossary">คำศัพท์</a>
 </div></nav>
 
 <section class="band cream" id="arch"><div class="wrap">
@@ -592,13 +576,6 @@ has_hair(tiger).  eats_meat(tiger).
   </dl>
 </div></section>
 
-<section class="band quiz" id="quiz"><div class="wrap">
-  <div class="ch"><span class="num">?</span><div><span class="kick">วัดผล</span><h2>แบบทดสอบท้ายบท</h2></div></div>
-  <div class="score"><span>คะแนนของคุณ</span><b id="score">0 / 12</b><button class="btn" id="qReset">ทำใหม่</button></div>
-  <div id="qList"></div>
-  <div class="printkey card"><h3>เฉลย</h3><ol id="qKey"></ol></div>
-</div></section>
-
 <footer>คู่มือประกอบการเรียนเรื่องระบบผู้เชี่ยวชาญ · ตัวอย่างกฎสัตว์และโรคในหน้านี้เขียนขึ้นเพื่อการสอน ไม่ใช่ความรู้ทางการแพทย์</footer>
 
 <script>
@@ -670,30 +647,6 @@ const cf=()=>{
 };
 $('cf1').addEventListener('input',cf);$('cf2').addEventListener('input',cf);cf();
 
-const Q=[
-  ['องค์ประกอบใดทำหน้าที่เป็น “สมอง” ที่หาข้อสรุปจากความรู้',['ฐานความรู้','กลไกอนุมาน','ส่วนติดต่อผู้ใช้','ส่วนจัดหาความรู้'],1,'กลไกอนุมานนำกฎมาจับคู่กับข้อเท็จจริงเพื่อหาข้อสรุป'],
-  ['ระบบผู้เชี่ยวชาญระบบแรกที่ได้รับการยอมรับคือ',['MYCIN','XCON','DENDRAL','PROSPECTOR'],2,'DENDRAL เริ่มปี 1965 ที่สแตนฟอร์ด'],
-  ['ผู้ทำหน้าที่ดึงความรู้จากผู้เชี่ยวชาญมาแปลงเป็นกฎคือ',['ผู้ใช้','วิศวกรความรู้','ผู้ดูแลฐานข้อมูล','นักวิเคราะห์ธุรกิจ'],1,'Knowledge Engineer เป็นตัวกลางระหว่างผู้เชี่ยวชาญกับระบบ'],
-  ['การอนุมานที่เริ่มจากสมมติฐานแล้วตรวจเงื่อนไขย้อนกลับคือ',['Forward Chaining','Backward Chaining','Fuzzy Logic','Conflict Resolution'],1,'Backward chaining เป็นแบบ goal-driven'],
-  ['งานแบบใดเหมาะกับการอนุมานแบบเดินหน้ามากที่สุด',['วินิจฉัยโรคจากสมมติฐาน','ตรวจติดตามเครื่องจักรแบบเรียลไทม์','พิสูจน์ทฤษฎีบทเดียว','ตอบว่าใช่หรือไม่ของเป้าหมายเดียว'],1,'ข้อมูลเข้ามาเรื่อย ๆ แล้วระบบสรุปสิ่งที่ตามมา จึงเป็น data-driven'],
-  ['ส่วนใดตอบคำถาม “ทำไมระบบถามข้อนี้”',['ส่วนอธิบายเหตุผล','หน่วยความจำใช้งาน','ฐานความรู้','ส่วนจัดหาความรู้'],0,'Explanation Facility ตอบคำถาม Why และ How'],
-  ['กฎมี CF 0.9 เงื่อนไข A (0.7) AND B (0.5) CF ของผลสรุปคือ',['0.63','0.45','0.35','0.90'],1,'AND ใช้ค่าต่ำสุด 0.5 แล้วคูณ 0.9 ได้ 0.45'],
-  ['รวมหลักฐาน CF1 = 0.5 และ CF2 = 0.5 ได้ CF รวมเท่าใด',['1.00','0.50','0.75','0.25'],2,'0.5 + 0.5 × (1 − 0.5) = 0.75'],
-  ['การแทนความรู้ที่มีช่อง (slot) และค่า (filler) คล้ายแบบฟอร์มคือ',['กฎการผลิต','เฟรม','ข่ายความหมาย','ตรรกะเพรดิเคต'],1,'เฟรมเก็บคุณสมบัติของวัตถุเป็นช่อง ๆ'],
-  ['Expert System Shell คืออะไร',['ระบบที่มีฐานความรู้ครบแล้ว','เครื่องมือที่มีกลไกอนุมานพร้อม แต่ฐานความรู้ว่าง','ภาษาเครื่อง','ฐานข้อมูลเชิงสัมพันธ์'],1,'เช่น CLIPS, Jess ผู้พัฒนาใส่แค่ความรู้'],
-  ['ข้อใดเป็นข้อจำกัดของระบบผู้เชี่ยวชาญ',['ทำงานได้ 24 ชั่วโมง','ตัดสินใจคงเส้นคงวา','ไม่มีสามัญสำนึกเมื่อเจอปัญหานอกขอบเขต','อธิบายเหตุผลได้'],2,'เรียกว่า brittleness ระบบรู้แค่ที่ถูกสอน'],
-  ['XCON ถูกใช้ทำงานประเภทใด',['การวินิจฉัย','การออกแบบ/จัดองค์ประกอบ','การทำนาย','การสอน'],1,'XCON จัดชุดอุปกรณ์คอมพิวเตอร์ VAX ตามคำสั่งซื้อ']
-];
-let ans={};
-const qRender=()=>{
-  $('qList').innerHTML=Q.map((q,i)=>`<div class="q"><h3><span>${i+1}</span>${q[0]}</h3><div class="opts">${q[1].map((o,j)=>{const a=ans[i];let c='';if(a!==undefined){if(j===q[2])c='right';else if(j===a)c='wrong'}return `<button data-q="${i}" data-o="${j}" class="${c}" ${a!==undefined?'aria-disabled="true"':''}>${'กขคง'[j]}. ${o}</button>`}).join('')}</div>${ans[i]!==undefined?`<p class="why">${ans[i]===q[2]?'✓ ถูกต้อง':'✕ ยังไม่ถูก คำตอบคือข้อ '+'กขคง'[q[2]]} · ${q[3]}</p>`:''}</div>`).join('');
-  const sc=Object.keys(ans).filter(k=>ans[k]===Q[k][2]).length;
-  $('score').textContent=`${sc} / ${Q.length}`;
-};
-$('qList').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;qRender()});
-$('qReset').addEventListener('click',()=>{ans={};qRender()});
-qRender();
-$('qKey').innerHTML=Q.map(q=>`<li>ข้อ ${'กขคง'[q[2]]} · ${q[3]}</li>`).join('');
 }
 </script>
 </body>
