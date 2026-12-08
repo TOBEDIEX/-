@@ -4,7 +4,7 @@ from style import *
 
 class M2Vectors(Scene):
     def construct(self):
-        self.add(card("REPLAY · BREAKING A VECTOR APART"))
+        self.add(card("REPLAY · VECTOR COMPONENTS"))
         kg = king("point", 1.6).to_corner(DR, buff=0.2)
         self.play(FadeIn(kg, shift=UP * 0.3))
 
@@ -35,7 +35,7 @@ class M2Vectors(Scene):
         ayl = M(r"A_y", 34, PINK).next_to(Ay, RIGHT, buff=0.12)
         self.play(FadeIn(axl), FadeIn(ayl))
 
-        p1 = panel(T("Split it into two arrows", 26, INK, bold=True),
+        p1 = panel(T("แตกเป็น 2 component", 26, INK, bold=True),
                    M(r"A_x = A\cos\theta", 40, ORANGE), M(r"= 6\cos 37^\circ = 4.8\ \mathrm{m}", 36, ORANGE),
                    M(r"A_y = A\sin\theta", 40, PINK), M(r"= 6\sin 37^\circ = 3.6\ \mathrm{m}", 36, PINK), buff=0.2)
         for m in p1:
@@ -43,7 +43,7 @@ class M2Vectors(Scene):
         self.play(Transform(axl, M(r"4.8", 34, ORANGE).next_to(Ax, DOWN, buff=0.12)),
                   Transform(ayl, M(r"3.6", 34, PINK).next_to(Ay, RIGHT, buff=0.12)))
         self.wait(1.2)
-        back = panel(T("…and back again:", 24, MUTED), M(r"A=\sqrt{4.8^2+3.6^2}=6\ \mathrm{m}", 38, CYAN),
+        back = panel(T("รวมกลับ:", 24, MUTED), M(r"A=\sqrt{4.8^2+3.6^2}=6\ \mathrm{m}", 38, CYAN),
                      M(r"\tan\theta=\frac{3.6}{4.8}\Rightarrow\theta=37^\circ", 36, YELLOW), top=-0.6)
         self.play(FadeIn(back, shift=UP * 0.2))
         self.wait(2.2)
@@ -63,7 +63,7 @@ class M2Vectors(Scene):
         la = M(r"\vec A = 4\ \mathrm{m\ east}", 32, CYAN).next_to(VA, UP, buff=0.15).shift(RIGHT * 0.3)
         lb = M(r"\vec B = 3\ \mathrm{m\ north}", 32, PINK).next_to(VB, RIGHT, buff=0.15)
         self.play(GrowArrow(VA), FadeIn(la), GrowArrow(VB), FadeIn(lb), run_time=1)
-        p2 = panel(M(r"\vec A-\vec B = \ ?", 46, INK), T("Subtracting = adding the opposite", 24, MUTED),
+        p2 = panel(M(r"\vec A-\vec B = \ ?", 46, INK), T("ลบเวกเตอร์ = บวกเวกเตอร์ทิศตรงข้าม", 24, MUTED),
                    M(r"\vec A-\vec B=\vec A+(-\vec B)", 42, YELLOW), buff=0.25)
         self.play(FadeIn(p2[0])); self.wait(0.6)
         self.play(FadeIn(p2[1]), FadeIn(p2[2]))
@@ -83,7 +83,7 @@ class M2Vectors(Scene):
         self.play(Create(arc2), FadeIn(p3, shift=UP * 0.2))
         kg = swap_king(self, kg, "wow")
         self.wait(1.4)
-        tip_txt = panel(T("Useful: change in velocity", 22, MUTED), M(r"\Delta\vec v=\vec v_2-\vec v_1", 38, ORANGE), top=-1.4)
+        tip_txt = panel(T("ใช้หาการเปลี่ยน velocity:", 22, MUTED), M(r"\Delta\vec v=\vec v_2-\vec v_1", 38, ORANGE), top=-1.4)
         self.play(FadeIn(tip_txt))
         self.wait(2.2)
         self.play(*[FadeOut(m) for m in self.mobjects], run_time=0.8)

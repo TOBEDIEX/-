@@ -11,7 +11,7 @@ def pumpkin(r=0.22):
 
 class M4FreeFall(Scene):
     def construct(self):
-        self.add(card("WHAT IF IT HAD FALLEN? · FREE FALL"))
+        self.add(card("FREE FALL"))
         kg = king("wow", 1.6).to_corner(DR, buff=0.2)
         self.play(FadeIn(kg, shift=UP * 0.3))
 
@@ -28,7 +28,7 @@ class M4FreeFall(Scene):
             ruler.add(Line([x0 + 1.32, y_of(h), 0], [x0 + 1.48, y_of(h), 0], color=MUTED, stroke_width=2))
             ruler.add(T(f"{20 - h} m", 18, MUTED).next_to([x0 + 1.5, y_of(h), 0], RIGHT, buff=0.08))
         self.play(FadeIn(cliff), Create(ground), FadeIn(ruler))
-        lbl = T("distance fallen", 18, MUTED).next_to(ruler, UP, buff=0.1)
+        lbl = T("ระยะที่ตก", 18, MUTED).next_to(ruler, UP, buff=0.1)
         self.play(FadeIn(lbl))
 
         # ---- the drop, with a strobe every 0.2 s ----
@@ -40,7 +40,7 @@ class M4FreeFall(Scene):
         self.wait(0.3)
         strobe = VGroup(*[pumpkin().set_opacity(0.55).move_to([x0 + 0.6, y_of(H0 - 0.5 * G * (k * 0.2) ** 2) + 0.22, 0]) for k in range(11)])
         self.play(LaggedStart(*[FadeIn(s) for s in strobe], lag_ratio=0.15), run_time=1.8)
-        gaps = panel(T("Snapshots every 0.2 s:", 24, INK), T("the gaps keep growing", 24, ORANGE), T("→ it speeds up the whole way", 24, ORANGE))
+        gaps = panel(T("ถ่ายภาพทุก 0.2 s:", 24, INK), T("ช่องห่างขึ้นเรื่อยๆ", 24, ORANGE), T("→ เร็วขึ้นตลอดทาง", 24, ORANGE))
         self.play(FadeIn(gaps, shift=RIGHT * 0.2)); self.wait(1.6)
         self.play(FadeOut(gaps))
 
@@ -54,13 +54,13 @@ class M4FreeFall(Scene):
         self.play(FadeIn(gl)); self.wait(1.2)
 
         # ---- the free-fall equations (the 4 equations with u = 0, a = g) ----
-        eqs = VGroup(T("Start from rest, a = g:", 24, INK, bold=True), M(r"v = gt", 42, INK), M(r"h = \tfrac12 g t^2", 42, INK), M(r"v^2 = 2gh", 42, INK)).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
+        eqs = VGroup(T("เริ่มจากหยุดนิ่ง, a = g:", 24, INK, bold=True), M(r"v = gt", 42, INK), M(r"h = \tfrac12 g t^2", 42, INK), M(r"v^2 = 2gh", 42, INK)).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
         eqs.move_to([PANEL_X + eqs.width / 2 - 0.2, -2.0, 0])
         self.play(LaggedStart(*[FadeIn(e, shift=RIGHT * 0.2) for e in eqs], lag_ratio=0.3), run_time=1.6)
         self.wait(1)
         kg = swap_king(self, kg, "point")
         self.play(FadeOut(eqs), FadeOut(gl))
-        sol = VGroup(T("A 20 m cliff:", 24, INK, bold=True),
+        sol = VGroup(T("หน้าผาสูง 20 m:", 24, INK, bold=True),
                      M(r"20 = \tfrac12 (10) t^2 \Rightarrow t = 2\ \mathrm{s}", 36, CYAN),
                      M(r"v = 10 \times 2 = 20\ \mathrm{m/s}", 36, PINK)).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
         sol.move_to([PANEL_X + sol.width / 2 - 0.2, -1.8, 0])
@@ -75,11 +75,9 @@ class M4FreeFall(Scene):
         tt.set_value(0)
         small = always_redraw(lambda: pumpkin(0.16).move_to([x0 + 0.45, y_of(H0 - 0.5 * G * tt.get_value() ** 2) + 0.16, 0]))
         big = always_redraw(lambda: pumpkin(0.42).move_to([x0 + 0.95, y_of(H0 - 0.5 * G * tt.get_value() ** 2) + 0.42, 0]))
-        mm = panel(T("Big or small:", 26, INK, bold=True), T("same g, same fall time", 26, GREEN), T("(if we ignore air resistance)", 22, MUTED), top=1.6)
+        mm = panel(T("ลูกใหญ่หรือเล็ก:", 26, INK, bold=True), T("g เท่ากัน → ตกถึงพื้นพร้อมกัน", 26, GREEN), T("(ไม่คิด air resistance)", 22, MUTED), top=1.6)
         self.play(FadeIn(small), FadeIn(big), FadeIn(mm))
         self.play(tt.animate.set_value(2.0), run_time=2.0, rate_func=linear)
-        thud = T("2 s · both at once", 24, GREEN).next_to([x0 + 0.7, y_of(0), 0], DOWN, buff=0.15)
-        self.play(FadeIn(thud))
         kg = swap_king(self, kg, "happy")
         self.wait(2.2)
         self.play(*[FadeOut(m) for m in self.mobjects], run_time=0.8)

@@ -27,7 +27,7 @@ class M1Velocity(Scene):
         dot = always_redraw(lambda: Dot(ax1.c2p(t.get_value(), x_of(t.get_value())), color=YELLOW, radius=0.07))
         self.add(dot)
         self.play(Create(xg), t.animate.set_value(T_END), run_time=4.5, rate_func=linear)
-        note = panel(T("This is Act 1:", 24, MUTED), T("out 6 m, back 9 m, out 7 m", 24, INK))
+        note = panel(T("ฉากแรก:", 24, MUTED), T("ไป 6 m · กลับ 9 m · ไปอีก 7 m", 24, INK))
         self.play(FadeIn(note))
         self.wait(0.8)
 
@@ -38,7 +38,7 @@ class M1Velocity(Scene):
             ax1.c2p(t.get_value() - 2.2, x_of(t.get_value()) - 2.2 * v_of(t.get_value())),
             ax1.c2p(t.get_value() + 2.2, x_of(t.get_value()) + 2.2 * v_of(t.get_value())),
             color=YELLOW, stroke_width=3))
-        slope_lbl = panel(T("slope of x–t = velocity", 26, YELLOW))
+        slope_lbl = panel(T("ความชันกราฟ x–t = velocity", 26, YELLOW))
         vnum = always_redraw(lambda: VGroup(
             M("v =", 34, YELLOW),
             DecimalNumber(v_of(t.get_value()), num_decimal_places=2, include_sign=True, font_size=34,
@@ -49,7 +49,7 @@ class M1Velocity(Scene):
         self.add(vg)
         self.play(t.animate.set_value(T_END - 0.01), run_time=7, rate_func=linear)
         vg.clear_updaters(); tan.clear_updaters()
-        back = T("walking back → v is negative", 22, PINK).next_to(ax2.c2p(16.9, -1.6), DOWN, buff=0.08)
+        back = T("เดินกลับ → v ติดลบ", 22, PINK).next_to(ax2.c2p(16.9, -1.6), DOWN, buff=0.08)
         self.play(FadeIn(back), FadeOut(tan))
         self.wait(1.0)
 
@@ -58,9 +58,9 @@ class M1Velocity(Scene):
         tags = VGroup(M("+6", 30, CYAN).move_to(ax2.c2p(2.7, 0.55)), M("-9", 30, PINK).move_to(ax2.c2p(16.9, -0.6)), M("+7", 30, CYAN).move_to(ax2.c2p(29.8, 0.55)))
         self.play(FadeOut(back), FadeOut(slope_lbl), FadeOut(vnum), LaggedStart(*[FadeIn(a) for a in areas], lag_ratio=0.4), LaggedStart(*[Write(x) for x in tags], lag_ratio=0.4), run_time=2)
         right = panel(
-            T("Area under v–t", 28, INK, bold=True),
-            T("with signs:", 22, MUTED), M(r"+6-9+7=+4\ \mathrm{m}", 38, CYAN), T("= displacement", 24, CYAN),
-            T("all positive:", 22, MUTED), M(r"6+9+7=22\ \mathrm{m}", 38, INK), T("= distance", 24, INK), buff=0.16)
+            T("พื้นที่ใต้กราฟ v–t", 28, INK, bold=True),
+            T("คิดเครื่องหมาย:", 22, MUTED), M(r"+6-9+7=+4\ \mathrm{m}", 38, CYAN), T("= displacement", 24, CYAN),
+            T("คิดเป็นบวกหมด:", 22, MUTED), M(r"6+9+7=22\ \mathrm{m}", 38, INK), T("= distance", 24, INK), buff=0.16)
         for m in right:
             self.play(FadeIn(m, shift=RIGHT * 0.2), run_time=0.6)
         self.wait(1.5)
@@ -79,7 +79,7 @@ class M1Velocity(Scene):
         self.play(FadeOut(avg), FadeOut(areas), FadeOut(tags))
         ramp = Line(ax2.c2p(0.0, 0), ax2.c2p(0.8, v_of(0.8)), color=ORANGE, stroke_width=7)
         ramp2 = Line(ax2.c2p(4.6, v_of(4.6)), ax2.c2p(5.4, 0), color=ORANGE, stroke_width=7)
-        acc = panel(T("Speeding up or slowing down:", 24, ORANGE), M(r"a=\frac{\Delta v}{\Delta t}", 52, ORANGE), T("= slope of the v–t graph", 24, ORANGE), top=1.2)
+        acc = panel(T("เร็วขึ้นหรือช้าลง:", 24, ORANGE), M(r"a=\frac{\Delta v}{\Delta t}", 52, ORANGE), T("= ความชันกราฟ v–t", 24, ORANGE), top=1.2)
         self.play(Create(ramp), Create(ramp2), FadeIn(acc, shift=UP * 0.2), run_time=1.2)
         self.wait(2.5)
         self.play(*[FadeOut(m) for m in self.mobjects], run_time=0.8)

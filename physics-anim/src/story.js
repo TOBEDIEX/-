@@ -158,7 +158,7 @@ function lbl(x, y, text, color = '#f4efe6', size = 30, anchor = 'middle', op = 1
 
 function capBar(text, color, op, y = 150) {
   if (op <= 0.01) return '';
-  const w = text.length * 19 + 80;
+  const w = [...text].filter((c) => !/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/.test(c)).length * 19 + 80; // Thai vowel/tone marks take no width
   return `<rect x="${W / 2 - w / 2}" y="${y - 46}" width="${w}" height="64" rx="32" fill="#0b0816" opacity="${(0.72 * op).toFixed(3)}"/>` + lbl(W / 2, y, text, color, 32, 'middle', op);
 }
 
@@ -477,7 +477,7 @@ function actSide(t) {
     const ly = 24 + legs.length * 22 + 30 * bigR;
     const lx = clamp((lo + hi) / 2, K - 260, K + 260);
     w += r + lbl(lx, ly, txt, ink, 22 * bigR, 'middle', rOp).replace('stroke:#0b0816', 'stroke:#cfc8bb');
-    w += lbl(lx, ly + 32 * bigR, 'scalar: size only, every step adds up', '#5a4f6e', 19 * bigR, 'middle', rOp * prog(t, 30.2, 31)).replace('stroke:#0b0816', 'stroke:#cfc8bb');
+    w += lbl(lx, ly + 32 * bigR, 'scalar: บอกแค่ขนาด ทุกก้าวบวกเพิ่ม', '#5a4f6e', 19 * bigR, 'middle', rOp * prog(t, 30.2, 31)).replace('stroke:#0b0816', 'stroke:#cfc8bb');
   }
   // displacement arrow above (Act 1): from the flag straight to where he is now
   const dOp = prog(t, 16.6, 17.2);
@@ -492,7 +492,7 @@ function actSide(t) {
     const big = t > 26 && t < 33 ? 1.5 : 1;
     const sign = disp >= 0.05 ? '+' : disp <= -0.05 ? '−' : '';
     w += lbl(x / 2, y - 26, `displacement  ${sign}${fmt(Math.abs(disp))} m`, col, 24 * big * pop, 'middle', dOp);
-    w += lbl(x / 2, y - 26 - 34 * big, 'vector: size + direction', '#a8efe6', 19 * big, 'middle', dOp * prog(t, 30.6, 31.4));
+    w += lbl(x / 2, y - 26 - 34 * big, 'vector: มีทั้งขนาดและทิศทาง', '#a8efe6', 19 * big, 'middle', dOp * prog(t, 30.6, 31.4));
   }
   if (held) {
     const ur = (held.ang * Math.PI) / 180;
@@ -556,17 +556,8 @@ function actSide(t) {
   let s = sky(t, cam.x * PPM) + hills(cam.x, t) + sideCam(cam, w);
   const cards = [[0.5, 'DISTANCE vs DISPLACEMENT'], [38.2, 'VECTORS'], [60.2, 'FORCE & EQUILIBRIUM'], [82.2, 'NET FORCE & MOTION']];
   for (const [at, txt] of cards) s += lbl(60, 70, txt, '#cdbfe6', 30, 'start', clamp(pulse(t, at, at + 4.5) * 3));
-  s += capBar('Displacement: straight from START to the king. Right = +', '#a8efe6', clamp(pulse(t, 17.2, 19.2) * 3));
-  s += capBar('Walking back: distance grows, displacement shrinks', '#f4efe6', clamp(pulse(t, 19.4, T_CROSS - 0.1) * 3));
-  s += capBar('Past the flag → displacement turns negative', '#ff9ec7', clamp(pulse(t, T_CROSS + 0.1, 26.5) * 3));
-  s += capBar('Same arrow, new direction', '#a8efe6', clamp(pulse(t, 42.5, 49.8) * 3));
-  s += capBar('Same direction, new size', '#a8efe6', clamp(pulse(t, 52, 54.2) * 3));
-  s += capBar('Vector = magnitude + direction', '#a8efe6', clamp(pulse(t, 54.4, 56.4) * 3));
-  s += capBar('Push harder, friction pushes back harder: still no motion', '#f4efe6', clamp(pulse(t, 70.5, 77) * 3));
-  s += capBar('Push = friction → ΣF = 0 → constant velocity', '#8ce99a', clamp(pulse(t, 83.5, 88.2) * 3));
-  s += capBar('ΣF ≠ 0 → it speeds up', '#ffd43b', clamp(pulse(t, 88.6, 91) * 3));
-  s += capBar('Back to ΣF = 0 → it keeps the new speed (Newton\'s 1st law)', '#8ce99a', clamp(pulse(t, 91.4, 97.5) * 3));
-  s += capBar('Let go: only friction left → ΣF ≠ 0 → slows to a stop', '#ff8787', clamp(pulse(t, 100, 103) * 3));
+  s += capBar('ΣF = 0 แต่ลังยังไถลต่อ → constant velocity', '#8ce99a', clamp(pulse(t, 83.5, 88.2) * 3));
+  s += capBar('ΣF = 0 อีกครั้ง → ความเร็วคงที่ (Newton\'s 1st law)', '#8ce99a', clamp(pulse(t, 91.4, 97.5) * 3));
   return s;
 }
 
@@ -674,9 +665,8 @@ function actTop(t) {
   s += `<g transform="translate(${W / 2} ${H / 2}) scale(${cam.z}) translate(${-cam.x} ${-cam.y})">${w}</g>`;
   s += compassMini(1780, 130);
   s += lbl(60, 70, 'TOP VIEW · ADDING FORCE VECTORS', '#cdbfe6', 30, 'start', clamp(pulse(t, 106.5, 111) * 3));
-  s += capBar('Tip-to-tail: resultant = √(30² + 40²) = 50 N', '#69db7c', clamp(pulse(t, 122.5, 126.5) * 3));
-  s += capBar('But 50 N < 60 N (max static friction) → it won\'t budge', '#f4efe6', clamp(pulse(t, 126.5, 129.5) * 3));
-  s += capBar('80 N > 60 N → it moves! ΣF = 80 − 40 = 40 N → a = ΣF/m = 2 m/s²', '#ffd43b', clamp(pulse(t, 130, tLetGo + 0.3) * 3));
+  s += capBar('50 N ยังน้อยกว่า max static friction 60 N → ลังไม่ขยับ', '#f4efe6', clamp(pulse(t, 126.5, 129.5) * 3));
+  s += capBar('ราชาช่วยดัน: 80 N > 60 N → ลังเคลื่อนที่  a = ΣF/m = 2 m/s²', '#ffd43b', clamp(pulse(t, 130, tLetGo + 0.3) * 3));
   return s;
 }
 function compassMini(x, y) {
@@ -708,8 +698,8 @@ function actCliff(t) {
     const col = over ? '#ff6b6b' : '#8ce99a';
     w += `<rect x="${pred * PPM - 50}" y="-100" width="100" height="100" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="10 8" opacity="0.9"/>`;
     w += `<line x1="${c.x * PPM}" y1="-50" x2="${pred * PPM - 50}" y2="-50" stroke="${col}" stroke-width="3" stroke-dasharray="6 8" opacity="0.7"/>`;
-    w += lbl(pred * PPM, -152, over ? 'stops here: OFF THE EDGE!' : 'new stopping point', col, 28);
-    w += lbl(pred * PPM, -186, `s = v²/2a = ${fmt(pred - c.x, 2)} m`, col, 24);
+    w += lbl(pred * PPM, -152, over ? 'หยุดตรงนี้ = ตกหน้าผา!' : 'จุดหยุดใหม่', col, 28);
+    w += lbl(pred * PPM, -196, `s = v²/2a = ${fmt(pred - c.x, 2)} m`, col, 24);
   }
   // crate + forces
   const fallP = prog(u2, 3.2, 4.6); // one pumpkin rolls off the top and falls
@@ -799,8 +789,6 @@ function actCliff(t) {
     s += `<rect width="${W}" height="${H}" fill="url(#vign)" opacity="${sp}"/>` + lbl(W - 60, 80, 'SLOW MOTION ×0.25', '#f4efe6', 32, 'end', sp);
   }
   s += lbl(60, 70, 'CLOSE CALL', '#cdbfe6', 30, 'start', clamp(pulse(t, T6 + 0.2, T6 + 4) * 3));
-  s += capBar('Friction alone: a = −2 m/s² → stops past the edge', '#ff8787', clamp(pulse(u, 0.4, 1.4) * 3));
-  s += capBar('King pulls 20 N: ΣF = −60 N → a = −3 m/s² → stops before the edge', '#8ce99a', clamp(pulse(u, 1.5, slowEndU) * 3));
   // fade out to the end card
   s += `<rect width="${W}" height="${H}" fill="#000" opacity="${prog(t, T7 - 1.2, T7)}"/>`;
   return s;
@@ -812,7 +800,7 @@ function endCard(t) {
   let s = `<rect width="${W}" height="${H}" fill="#08070f"/>`;
   s += lbl(W / 2, 240, 'The Pumpkin King and the Crate', '#FFE45C', 64, 'middle', prog(u, 0.2, 1));
   s += lbl(W / 2, 310, 'Vectors · Forces · Equilibrium · Motion', '#cdbfe6', 34, 'middle', prog(u, 0.6, 1.4));
-  const lines = ['Distance = scalar (size) · Displacement = vector (size + direction)', 'Velocity = slope of x–t · Acceleration = slope of v–t', 'Add forces tip-to-tail to get the net force ΣF', 'ΣF = 0 → at rest, or moving at constant velocity', 'ΣF ≠ 0 → acceleration a = ΣF / m', 'Every action has an equal and opposite reaction (on the other object)', 'Moment = F × d · ΣF = 0 and ΣM = 0 → full equilibrium'];
+  const lines = ['Distance เป็น scalar (ขนาด) · Displacement เป็น vector (ขนาด + ทิศทาง)', 'Velocity = ความชันกราฟ x–t · Acceleration = ความชันกราฟ v–t', 'รวมแรงแบบต่อหัวต่อหาง ได้แรงลัพธ์ ΣF', 'ΣF = 0 → อยู่นิ่ง หรือเคลื่อนที่ด้วย constant velocity', 'ΣF ≠ 0 → มีความเร่ง a = ΣF / m', 'Action–reaction: แรงเท่ากัน ทิศตรงข้าม กระทำกับวัตถุคนละก้อน', 'Moment = F × d · สมดุลสมบูรณ์เมื่อ ΣF = 0 และ ΣM = 0'];
   lines.forEach((l, i) => (s += lbl(W / 2, 420 + i * 72, l, '#f4efe6', 34, 'middle', prog(u, 1.6 + i * 0.9, 2.3 + i * 0.9))));
   if (CREDIT) s += lbl(W / 2, 990, CREDIT, '#9a8fb5', 30, 'middle', prog(u, 6, 7));
   return s + `<rect width="${W}" height="${H}" fill="#000" opacity="${prog(u, 12.8, 14)}"/>`;

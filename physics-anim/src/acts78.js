@@ -105,10 +105,7 @@ function actIce(t) {
     s += `<rect width="${W}" height="${H}" fill="url(#vign)" opacity="${sp}"/>` + lbl(W - 60, 80, 'SLOW MOTION ×0.2', '#f4efe6', 32, 'end', sp);
   }
   s += lbl(60, 70, "ACTION & REACTION · NEWTON'S 3RD LAW", '#cdbfe6', 30, 'start', clamp(pulse(u, 0.3, 4.8) * 3));
-  s += capBar('A frozen pond: almost no friction', '#bfe3f2', clamp(pulse(u, 1.2, 4.4) * 3));
-  s += capBar('Equal size, opposite direction, on DIFFERENT objects', '#f4efe6', clamp(pulse(u, ICE.u0 + 0.3, ICE.u1 + 2.6) * 3));
-  s += capBar('Same 60 N, different mass: a = F/m → crate 3 m/s², king 1 m/s²', '#4dd4ff', clamp(pulse(u, ICE.u1 + 2.8, ICE.u1 + 6.6) * 3));
-  s += capBar('No friction → ΣF = 0 → each keeps sliding at constant velocity', '#8ce99a', clamp(pulse(u, ICE.u1 + 6.8, Math.min(ICE.uHitC, ICE.uHitK) + 0.6) * 3));
+  s += capBar('แรงขนาดเท่ากัน ทิศตรงข้าม แต่กระทำกับวัตถุคนละก้อน', '#f4efe6', clamp(pulse(u, ICE.u0 + 0.3, ICE.u1 + 2.6) * 3));
   s += `<rect width="${W}" height="${H}" fill="#000" opacity="${Math.max(1 - prog(u, 0, 1), prog(u, DUR7 - 1.2, DUR7))}"/>`;
   return s;
 }
@@ -192,19 +189,15 @@ function actSeesaw(t) {
   // pivot support and the plank's own weight at its centre (shown once it is balanced)
   const bOp = clamp(prog(u, 17, 17.6)) * (1 - prog(u, 25.5, 26.2));
   if (bOp > 0) {
-    w += vec(70, pivY + 900 * 0.18, 70, pivY + 4, '#74c0fc', bOp, 8) + lbl(90, pivY + 900 * 0.18, 'pivot pushes up 900 N', '#74c0fc', 24, 'start', bOp);
+    w += vec(70, pivY + 900 * 0.18, 70, pivY + 4, '#74c0fc', bOp, 8) + lbl(90, pivY + 900 * 0.18, 'จุดหมุนดันขึ้น 900 N', '#74c0fc', 24, 'start', bOp);
     w += `<circle cx="0" cy="${pivY - 6}" r="10" fill="#ffd43b" stroke="#0b0816" stroke-width="3" opacity="${bOp}"/>` + vec(0, pivY - 6, 0, pivY - 6 + 100 * 0.18 + 30, '#c77dff', bOp, 6);
-    w += `<line x1="8" y1="${pivY - 14}" x2="40" y2="${pivY - 120}" stroke="#c77dff" stroke-width="3" opacity="${bOp}"/>` + lbl(46, pivY - 126, 'plank 100 N at its centre of gravity', '#c77dff', 24, 'start', bOp);
+    w += `<line x1="8" y1="${pivY - 14}" x2="40" y2="${pivY - 120}" stroke="#c77dff" stroke-width="3" opacity="${bOp}"/>` + lbl(46, pivY - 126, 'น้ำหนักกระดาน 100 N ที่ centre of gravity', '#c77dff', 24, 'start', bOp);
   }
   const [hx, hy] = headW(K, KY, p);
   if (em) w += emote(hx + 70, hy - 70, em[0], em[1]);
   let s = sky(t, cam.x * PPM) + hills(cam.x, t) + sideCam(cam, w);
   s += lbl(60, 70, 'TURNING EFFECT · MOMENTS', '#cdbfe6', 30, 'start', clamp(pulse(u, 0.3, 4.8) * 3));
-  s += capBar('Moment (turning effect) = force × perpendicular distance from the pivot', '#ffd43b', clamp(pulse(u, 7.2, 11) * 3));
-  s += capBar('Bigger moment on the left → the seesaw turns', '#ff9f43', clamp(pulse(u, 11, 13.8) * 3));
-  s += capBar('600 × 1 = 200 × 3 → ΣM = 0 → no turning (rotational equilibrium)', '#8ce99a', clamp(pulse(u, 14.2, 17.2) * 3));
-  s += capBar('And ΣF = 0: 900 N up = 600 + 200 + 100 N down → full equilibrium', '#74c0fc', clamp(pulse(u, 17.4, 21.6) * 3));
-  s += capBar('Uniform plank: weight acts at its middle (centre of gravity) → over the pivot → no moment', '#c77dff', clamp(pulse(u, 21.8, 25.8) * 3));
+  s += capBar('600×1 = 200×3 → ΣM = 0 → กระดานไม่หมุน (rotational equilibrium)', '#8ce99a', clamp(pulse(u, 14.2, 17.2) * 3));
   s += `<rect width="${W}" height="${H}" fill="#000" opacity="${Math.max(1 - prog(u, 0, 1), prog(u, DUR8 - 1.2, DUR8))}"/>`;
   return s;
 }

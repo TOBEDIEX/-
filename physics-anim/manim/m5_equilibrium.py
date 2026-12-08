@@ -26,7 +26,7 @@ class M5Equilibrium(Scene):
         wL = weight(-1, 600, ORANGE, "600 N")
         wR = weight(3, 200, CYAN, "200 N")
         self.play(GrowFromEdge(wL, UP), GrowFromEdge(wR, UP))
-        p = panel(T("Moment = turning effect", 26, INK, bold=True), M(r"M = F \times d", 52, YELLOW), T("d = perpendicular distance from the pivot", 20, MUTED))
+        p = panel(T("Moment = ผลของการหมุน", 26, INK, bold=True), M(r"M = F \times d", 52, YELLOW), T("d = ระยะตั้งฉากจากจุดหมุน", 20, MUTED))
         self.play(FadeIn(p, shift=RIGHT * 0.2)); self.wait(1.2)
 
         # ---- anticlockwise vs clockwise ----
@@ -35,7 +35,7 @@ class M5Equilibrium(Scene):
         self.play(Create(acw), Create(cw))
         p2 = panel(T("anticlockwise", 24, ORANGE), M(r"600 \times 1 = 600\ \mathrm{N\,m}", 38, ORANGE),
                    T("clockwise", 24, CYAN), M(r"200 \times 3 = 600\ \mathrm{N\,m}", 38, CYAN),
-                   M(r"\Sigma M_{\text{acw}} = \Sigma M_{\text{cw}}", 42, GREEN), T("→ no turning", 24, GREEN))
+                   M(r"\Sigma M_{\text{acw}} = \Sigma M_{\text{cw}}", 42, GREEN), T("→ ไม่หมุน", 24, GREEN))
         self.play(FadeOut(p))
         for m in p2:
             self.play(FadeIn(m, shift=RIGHT * 0.2), run_time=0.5)
@@ -49,12 +49,12 @@ class M5Equilibrium(Scene):
         cg = Dot(piv + UP * 0.08, color=YELLOW, radius=0.09)
         wP = Arrow(piv + UP * 0.08, piv + DOWN * 0.45, buff=0, color=PURPLE, stroke_width=6, max_tip_length_to_length_ratio=0.3)
         self.play(GrowArrow(up), FadeIn(upl), FadeIn(cg), GrowArrow(wP))
-        wPl = T("plank 100 N at its centre of gravity", 18, PURPLE).move_to(piv + RIGHT * 2.3 + DOWN * 1.7)
+        wPl = T("น้ำหนักกระดาน 100 N ที่ centre of gravity", 18, PURPLE).move_to(piv + RIGHT * 2.3 + DOWN * 1.7)
         lead = Line(cg.get_center(), wPl.get_top(), color=PURPLE, stroke_width=2)
         self.play(FadeIn(wPl), Create(lead))
-        conds = panel(T("Full equilibrium needs BOTH:", 26, INK, bold=True),
-                      M(r"1)\ \Sigma F = 0", 44, BLUE), T("900 up = 600 + 200 + 100 down", 22, BLUE),
-                      M(r"2)\ \Sigma M = 0", 44, GREEN), T("about any point", 22, GREEN), buff=0.2)
+        conds = panel(T("สมดุลสมบูรณ์ต้องครบ 2 ข้อ:", 26, INK, bold=True),
+                      M(r"1)\ \Sigma F = 0", 44, BLUE), T("ขึ้น 900 = ลง 600 + 200 + 100", 22, BLUE),
+                      M(r"2)\ \Sigma M = 0", 44, GREEN), T("คิดรอบจุดไหนก็ได้", 22, GREEN), buff=0.2)
         for m in conds:
             self.play(FadeIn(m, shift=RIGHT * 0.2), run_time=0.55)
         self.wait(2)
@@ -68,14 +68,14 @@ class M5Equilibrium(Scene):
         self.play(LaggedStart(*[GrowArrow(a) for a in many], lag_ratio=0.06), run_time=1.2)
         one = Arrow(piv + UP * 0.08, piv + DOWN * 0.9, buff=0, color=PURPLE, stroke_width=8, max_tip_length_to_length_ratio=0.25)
         self.play(ReplacementTransform(many, one), FadeIn(cg2), run_time=1.2)
-        cgp = panel(T("Every bit of the plank has weight.", 22, MUTED), T("Add them all up:", 22, MUTED),
-                    T("it acts like ONE force at", 26, PURPLE), T("the centre of gravity", 30, YELLOW, bold=True),
-                    T("Uniform plank → right in the middle", 24, INK))
+        cgp = panel(T("ทุกส่วนของกระดานมีน้ำหนัก", 22, MUTED), T("รวมกันทั้งหมด", 22, MUTED),
+                    T("เหมือนมีแรงเดียวกระทำที่", 26, PURPLE), T("the centre of gravity", 30, YELLOW, bold=True),
+                    T("กระดานสม่ำเสมอ → อยู่ตรงกลางพอดี", 24, INK))
         self.play(FadeIn(cgp, shift=RIGHT * 0.2)); self.wait(1.6)
         # shift the pivot under the CG vs away from it
         self.play(VGroup(beam, cg2, one).animate.shift(RIGHT * 1.2 * U), run_time=1)
         self.play(Rotate(VGroup(beam, cg2, one), -0.16, about_point=piv), run_time=0.8, rate_func=rate_functions.ease_in_quad)
-        warn = T("CG not over the pivot → it tips", 24, RED).next_to(beam, DOWN, buff=1.0)
+        warn = T("centre of gravity ไม่อยู่เหนือจุดหมุน → ล้ม", 24, RED).next_to(beam, DOWN, buff=1.0)
         self.play(FadeIn(warn))
         kg = swap_king(self, kg, "wow")
         self.wait(2.2)
