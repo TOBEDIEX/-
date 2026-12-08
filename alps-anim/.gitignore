@@ -1,0 +1,8 @@
+# intermediate renders and logs; the finished files in out/final are kept
+out/h/
+out/v/
+out/stills/
+out/list_*.txt
+out/*.log
+out/audio_*.wav
+__pycache__/

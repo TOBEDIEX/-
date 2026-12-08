@@ -1,0 +1,30 @@
+{
+  "_note": "Voice lines in story order. who: king (Puck), vet (Charon), hannibal (Orus). mode: vo = inner voice (mouth shut), cam = spoken on screen (lip-sync). sub:false hides the subtitle (the title card shows it). batch = which TTS request the line is generated in.",
+  "lines": [
+    { "id": "L01", "batch": "A", "who": "king", "mode": "vo", "th": "ทัพนี้ ขึ้นเขามาสี่หมื่นกว่าคน… ลงไปถึงอีกฝั่ง เหลือไม่ถึงสามหมื่น", "en": "Over forty thousand men marched up this mountain. Fewer than thirty thousand made it down." },
+    { "id": "L02", "batch": "A", "who": "king", "mode": "cam", "th": "แล้วนี่… เพิ่งคืนแรกของผมเอง", "en": "And this… is only my first night." },
+    { "id": "L03", "batch": "A", "who": "king", "mode": "vo", "sub": false, "th": "ทหารเมื่อสองพันกว่าปีก่อน ข้ามภูเขาหิมะ ทั้งที่ไม่มีเสื้อกันหนาวสักตัว… พวกเขารอดมาได้ยังไง?", "en": "Two thousand years ago, soldiers crossed snowy mountains without a single winter coat. How did they survive?" },
+
+    { "id": "L04", "batch": "B", "who": "king", "mode": "vo", "th": "ไม่มีใครบอกผมเลย… ว่าทัพนี้มีช้าง", "en": "Nobody told me… this army had elephants." },
+    { "id": "L05", "batch": "B", "who": "king", "mode": "vo", "th": "ฟืนทุกท่อนบนนี้ แบกขึ้นมาจากข้างล่างทั้งนั้น… ไฟเลยมีแค่นี้", "en": "Every stick of firewood up here was carried from below. So this is all the fire we get." },
+    { "id": "L06", "batch": "B", "who": "king", "mode": "vo", "th": "กฎข้อแรกของที่นี่… ไม่มีใครนอนคนเดียว", "en": "First rule up here: nobody sleeps alone." },
+    { "id": "L07", "batch": "B", "who": "king", "mode": "vo", "th": "คนหนึ่งคน ปล่อยความร้อนพอๆ กับหลอดไฟร้อยวัตต์… นอนเบียดกันสิบคน ก็เหมือนเปิดเตาผิง", "en": "One body gives off about as much heat as a 100-watt bulb. Pack ten together, and that's a fireplace." },
+    { "id": "L08", "batch": "B", "who": "king", "mode": "vo", "th": "แต่ศัตรูตัวจริงไม่ใช่ลม… คือพื้น หิมะจะดูดความร้อนออกจากตัวไปทั้งคืน", "en": "But the real enemy isn't the wind. It's the ground. Snow drains the heat out of you all night." },
+    { "id": "L09", "batch": "B", "who": "king", "mode": "vo", "th": "ผมเลยเลือกที่ที่อุ่นที่สุดในค่าย", "en": "So I picked the warmest spot in camp." },
+
+    { "id": "L10", "batch": "V", "who": "vet", "mode": "cam", "th": "เฮ้ย ไอ้หัวฟัก! ยัดฟางเข้าไปในรองเท้า ไม่งั้นพรุ่งนี้นิ้วเท้าเอ็งดำแน่", "en": "Hey, pumpkin head! Stuff straw in your boots, or your toes will be black by morning." },
+    { "id": "L11", "batch": "C", "who": "king", "mode": "vo", "th": "นิ้วเท้าดำ แปลว่ามันตายแล้ว… และบนนี้ ไม่มีหมอ", "en": "Black toes are dead toes. And there are no doctors up here." },
+    { "id": "L12", "batch": "V", "who": "vet", "mode": "cam", "th": "แล้วเอาน้ำมันทาตัวซะ ลมจะได้กัดไม่เข้า", "en": "And rub oil on yourself. The wind can't bite through it." },
+    { "id": "L13", "batch": "C", "who": "king", "mode": "cam", "th": "เดี๋ยวนะ… จะทอดผมเหรอ", "en": "Wait… are you trying to deep-fry me?" },
+    { "id": "L14", "batch": "C", "who": "king", "mode": "vo", "th": "กินก่อนนอนสำคัญที่สุด ร่างกายจะเผาอาหารเป็นความร้อนไปทั้งคืน", "en": "Eating before bed matters most. Your body burns the food for heat all night." },
+    { "id": "L15", "batch": "C", "who": "king", "mode": "vo", "th": "ส่วนช้างหนึ่งตัว ต้องกินวันละเป็นร้อยกิโล… แต่บนนี้ มีแต่หิน", "en": "An elephant needs over a hundred kilos of food a day. Up here, there's only rock." },
+    { "id": "L16", "batch": "C", "who": "king", "mode": "cam", "th": "ไม่… ไม่ๆๆ ผมไม่ใช่ของกิน!", "en": "No… no, no, no. I am NOT food!" },
+
+    { "id": "L17", "batch": "D", "who": "king", "mode": "vo", "th": "ตอนขาขึ้น ชนเผ่าบนเขากลิ้งหินถล่มทัพนี้มาแล้ว… ทุกคนรู้ ว่าพวกมันกลับมาได้อีก", "en": "On the way up, mountain tribes rolled boulders down on this army. Everyone knew they could come back." },
+    { "id": "L18", "batch": "D", "who": "king", "mode": "vo", "th": "…แพะ", "en": "…A goat." },
+    { "id": "L19", "batch": "H", "who": "hannibal", "mode": "cam", "th": "ข้างล่างนั่น คืออิตาลี ข้ามเขาลูกนี้ไปได้ ก็เท่ากับเราปีนกำแพงกรุงโรมไปแล้ว", "en": "Down there is Italy. Cross these mountains, and we have already climbed the walls of Rome." },
+    { "id": "L20", "batch": "D", "who": "king", "mode": "cam", "th": "เย้! …เดี๋ยวนะ แล้วขาลงล่ะ", "en": "Yes! …Wait. What about the way down?" },
+    { "id": "L21", "batch": "D", "who": "king", "mode": "vo", "th": "ขาลงของจริง… โหดกว่าขาขึ้นเยอะ", "en": "The way down… was far worse than the way up." }
+  ],
+  "title": { "th": "ทหารโบราณข้ามภูเขาหิมะ รอดมาได้ยังไง?", "en": "How Did Ancient Soldiers Survive the Frozen Alps?" }
+}

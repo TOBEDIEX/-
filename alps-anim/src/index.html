@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คืนบนยอดเขา</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('fonts/kanit-thai-500-normal.woff2') format('woff2'); unicode-range: U+0E00-0E7F; }
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('fonts/kanit-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Kanit'; font-weight: 800; src: url('fonts/kanit-thai-800-normal.woff2') format('woff2'); unicode-range: U+0E00-0E7F; }
+  @font-face { font-family: 'Kanit'; font-weight: 800; src: url('fonts/kanit-latin-800-normal.woff2') format('woff2'); }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #000; }
+  body { font-family: 'Kanit', sans-serif; }
+  svg { display: block; }
+  .sub { font-family: 'Kanit', sans-serif; text-anchor: middle; paint-order: stroke fill; stroke: #0b0710; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<span style="font: 800 10px Kanit; position: absolute; opacity: 0">ก A</span><span style="font: 500 10px Kanit; position: absolute; opacity: 0">ก A</span>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="lib.js"></script>
+<!-- the Pumpkin King is shared with the other projects -->
+<script src="../../tiktok-anim/src/sun.js"></script>
+<script src="../../tiktok-anim/src/king.js"></script>
+<script src="../../physics-anim/src/rig.js"></script>
+<script src="world.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
