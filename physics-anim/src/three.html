@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>3D shots</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('fonts/kanit-thai-500-normal.woff2') format('woff2'); unicode-range: U+0E00-0E7F; }
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('fonts/kanit-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Kanit'; font-weight: 800; src: url('fonts/kanit-thai-800-normal.woff2') format('woff2'); unicode-range: U+0E00-0E7F; }
+  @font-face { font-family: 'Kanit'; font-weight: 800; src: url('fonts/kanit-latin-800-normal.woff2') format('woff2'); }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #000; width: 1920px; height: 1080px; }
+  body { font-family: 'Kanit', 'DejaVu Sans', sans-serif; font-weight: 800; }
+  #gl, #film, #ov { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  #film { opacity: 0; }
+  #stage { display: none; }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1920" height="1080"></canvas>
+<img id="film" alt="">
+<svg id="ov" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"></svg>
+<!-- the same character code as the 2D film -->
+<script src="../../tiktok-anim/src/sun.js"></script>
+<script src="../../tiktok-anim/src/king.js"></script>
+<script src="rig.js"></script>
+<script src="acts78.js"></script>
+<script src="story.js"></script>
+<script type="module" src="shots3d.js"></script>
+</body>
+</html>
