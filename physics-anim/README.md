@@ -1,6 +1,7 @@
-# ราชากับกล่องฟักทอง (Pumpkin King and the Crate)
+# The Pumpkin King and the Crate
 
-A wordless short film (1920x1080, 30 fps, about 2:52) about vectors, forces, equilibrium and motion.
+A wordless short film (1920x1080, 30 fps, about 2:52) about vectors, forces, equilibrium and motion. All on-screen text is English.
+The king is drawn with a side-view rig (`src/rig.js`): two-joint IK legs and arms, planted feet, a lagging cape, squash and stretch.
 The king stumbles onto the physics, and the on-screen labels react to what he does. There is no narration. Sound effects are synthesized (`sfx.py`); add music in CapCut.
 Motion comes from a 1D friction simulator: m = 20 kg, g = 10 m/s², static friction up to 60 N, kinetic friction 40 N.
 
