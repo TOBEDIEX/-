@@ -1,19 +1,22 @@
-# ราชาหัวฟักทอง: เวกเตอร์ แรง สมดุล และการเคลื่อนที่
+# ราชากับกล่องฟักทอง (Pumpkin King and the Crate)
 
-Physics explainer (1920x1080, ~88 s, on-screen text, no narration) acted out by the channel mascot.
-Motion and graphs are computed from the physics on screen (g = 10 m/s², friction 20 N throughout).
+A wordless short film (1920x1080, 30 fps, about 2:52) about vectors, forces, equilibrium and motion.
+The king stumbles onto the physics, and the on-screen labels react to what he does. There is no narration; add music in CapCut.
+Motion comes from a 1D friction simulator: m = 20 kg, g = 10 m/s², static friction up to 60 N, kinetic friction 40 N.
 
-| # | Scene | Physics |
-|---|---|---|
-| 1 | Walk 3 m east, 4 m north | distance 7 m (scalar) vs displacement 5 m at 53° (vector) |
-| 2 | King pulls 30 N east, sun pulls 40 N north | tip-to-tail resultant 50 N at 53°; 10 kg crate, a = 5 m/s² |
-| 3 | Tug of war 50 N vs 50 N; push 20 N vs friction 20 N | ΣF = 0: at rest or constant velocity (Newton 1) |
-| 4 | Push cart 70 N for 2 s, then let go | a = +5 then −2 m/s², stops at 7 s after 35 m; live v–t graph |
-| 5 | Summary | |
+| Act | Time | What happens | Physics |
+|---|---|---|---|
+| 1 | 0–~20 s | Walks out, walks back; the ruler keeps counting | distance (scalar) vs displacement (vector) |
+| 2 | ~20–~45 s | Picks up the displacement arrow, turns it, stretches it 4→6 m, tosses it | vector = magnitude + direction |
+| 3 | ~45–~80 s | Pushes the 20 kg crate; static friction grows to match until he passes 60 N | W = N = 200 N, ΣF = 0, the crate breaks free at 60 N |
+| 4 | ~80–106 s | Pushes at 40 N (constant v), then 55 N (v rises), lets go (the crate stops) | ΣF = 0 means constant velocity; ΣF ≠ 0 means acceleration |
+| 5 | 106–~133 s | Top view: minions pull 30 N E and 40 N N; the king adds a push | tip-to-tail 50 N < 60 N, so the crate stays put; with the push, 80 N gives a = 2 m/s² |
+| 6 | ~133–~165 s | The crate slides toward a cliff in slow motion; the king pulls back on a rope | friction alone would overshoot the edge; the extra 20 N stops it 8 cm short |
+| — | end | Summary card | |
 
-Characters come from `../tiktok-anim/src/` (king.js, sun.js). Set `CREDIT` in `src/physics.js` to put a name on the title card.
+Characters come from `../tiktok-anim/src/` (`king.js`, `sun.js`). To put a name on the end card, set `CREDIT` in `src/story.js`.
 
 ```bash
-node render.mjs                 # out/physics.mp4
-node render.mjs --stills 10 30  # PNG stills at those seconds
+node render.mjs                 # out/physics.mp4 (rename to story.mp4)
+node render.mjs --stills 10 30  # PNG stills at those seconds -> out/stills/
 ```

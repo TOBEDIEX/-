@@ -13,6 +13,9 @@ const EYES = {
   happy: ['.###.', '##.##', '#...#'],
   wow: ['.####.', '#ww###', '#w####', '######', '######', '.####.'],
   blink: ['#####'],
+  round: ['.##.', '####', '####', '.##.'],
+  tired: ['#####', '.###.'],
+  sad: ['....#', '..###', '#####'],
 };
 
 function pixels(rows, cx, cy, mirror, color = '#FFE45C') {
@@ -45,7 +48,7 @@ const KING_DEFS = `
   <clipPath id="headClip"><path d="M -120 -165 L 120 -165 L 185 -112 L 200 62 L 162 152 L -162 152 L -200 62 L -185 -112 Z"/></clipPath>`;
 
 function pumpkinHead(o) {
-  const { t, eyes = 'angry', mouth = 0, heat = 0, shades = null, blink = 0 } = o;
+  const { t, eyes = 'angry', mouth = 0, heat = 0, shades = null, blink = 0, eyeDX = 0, eyeDY = 0 } = o;
   const outline = 'M -120 -165 L 120 -165 L 185 -112 L 200 62 L 162 152 L -162 152 L -200 62 L -185 -112 Z';
   let s = '';
   // stem + leaf
@@ -69,11 +72,13 @@ function pumpkinHead(o) {
   s += `<path d="${outline}" fill="none" stroke="#1d0d00" stroke-width="10" stroke-linejoin="round"/>`;
   // carved face: dark cavity behind the glow, then glowing pixels
   let face = '';
+  // optional: eyesR gives the right eye its own shape; eyeDX/eyeDY shift the gaze (in head units)
   const eyeRows = blink > 0.5 ? EYES.blink : EYES[eyes];
+  const eyeRowsR = blink > 0.5 ? EYES.blink : EYES[o.eyesR || eyes];
   if (!shades) {
-    face += pixels(eyeRows, -78, -30, false) + pixels(eyeRows, 78, -30, true);
+    face += pixels(eyeRows, -78 + eyeDX, -30 + eyeDY, false) + pixels(eyeRowsR, 78 + eyeDX, -30 + eyeDY, true);
   }
-  face += pixelMouth(mouth, 62);
+  face += o.mouthShape ? pixels(o.mouthShape, eyeDX * 0.5, 70, false) : pixelMouth(mouth, 62);
   s += `<g filter="url(#glow)">${face}</g>`;
   // pixel sunglasses ("deal with it"), dropping in from above: shades = 0..1 progress
   if (shades !== null && shades !== undefined) {
