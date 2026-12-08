@@ -1,5 +1,6 @@
 """M3 · The crate's v–t graph from Acts 3–4: acceleration as slope, the four equations of motion, the stop."""
 from style import *
+from bridges import *
 
 C = np.array(DATA["crate"])
 TT, VV = C[:, 0], C[:, 2]
@@ -9,7 +10,13 @@ T_GO, T_LET, T_STOP, U_LET = 34.0, 34.0, 35.49, 2.97
 
 class M3Kinematics(Scene):
     def construct(self):
-        self.add(card("REPLAY · THE CRATE'S v–t GRAPH"))
+        # bridge: where the crate was every 0.5 s (squeezed to fit the frame), spacing = speed; the dots rise into the v–t graph
+        _ax, _ = axes([0, 40, 5], [0, 4, 1], 7.6, 3.6, "t (s)", "crate velocity v (m/s)"); _ax.move_to([-2.75, 0.2, 0])
+        ts = np.arange(0, 40.01, 0.5)
+        X_END = float(np.interp(40, TT, C[:, 1]))
+        bd = dots_morph(self, start_on_film(self, "m3"), [world("m3", 58.4 + float(np.interp(s, TT, C[:, 1])) / X_END * (12 + X_END - 58.4), 0.1) for s in ts],
+                        [_ax.c2p(s, v_of(s)) for s in ts], YELLOW, "ตำแหน่งลังทุก 0.5 s: ห่าง = เร็ว · ชิด = ช้า")
+        self.ttl = card("REPLAY · THE CRATE'S v–t GRAPH"); self.add(self.ttl)
         kg = king("point", 1.6).to_corner(DR, buff=0.2)
         self.play(FadeIn(kg, shift=UP * 0.3))
         ax, lab = axes([0, 40, 5], [0, 4, 1], 7.6, 3.6, "t (s)", "crate velocity v (m/s)")
@@ -19,7 +26,7 @@ class M3Kinematics(Scene):
         g = always_redraw(lambda: ax.plot(v_of, x_range=[0, t.get_value(), 0.02], color=YELLOW, stroke_width=5))
         dot = always_redraw(lambda: Dot(ax.c2p(t.get_value(), v_of(t.get_value())), color=YELLOW, radius=0.07))
         self.add(g, dot)
-        self.play(t.animate.set_value(40), run_time=6, rate_func=linear)
+        self.play(t.animate.set_value(40), FadeOut(bd, run_time=2), run_time=6, rate_func=linear)
         g.clear_updaters(); self.remove(dot)
 
         # ---- phases ----
@@ -67,7 +74,7 @@ class M3Kinematics(Scene):
         ax2, lab2 = axes([0, 2, 1], [0, 3.5, 1], 6.4, 4.2, "t (s)", "v (m/s)")
         ax2.move_to([-3.1, -0.2, 0])
         self.play(FadeOut(g), FadeOut(ax), FadeOut(lab), FadeIn(ax2), FadeIn(lab2))
-        self.play(Transform(self.mobjects[0], card("LET GO · FRICTION STOPS IT")), run_time=0.4)
+        self.play(Transform(self.ttl, card("LET GO · FRICTION STOPS IT")), run_time=0.4)
         line = ax2.plot(lambda s: max(U_LET - 2 * s, 0), x_range=[0, 2, 0.01], color=RED, stroke_width=5)
         self.play(Create(line), run_time=1.2)
         given = panel(M(r"u = 2.97\ \mathrm{m/s},\ v = 0", 34, INK), M(r"a = \frac{-40\ \mathrm{N}}{20\ \mathrm{kg}} = -2\ \mathrm{m/s^2}", 34, RED))

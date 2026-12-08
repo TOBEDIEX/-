@@ -1,10 +1,18 @@
 """M2 · Vector components and vector subtraction (after Act 2, where the king handled the displacement arrow)."""
 from style import *
+from bridges import *
 
 
 class M2Vectors(Scene):
     def construct(self):
-        self.add(card("REPLAY · VECTOR COMPONENTS"))
+        # bridge: the displacement arrow from Act 2 appears at the START flag, then the film frame fades
+        img = start_on_film(self, "m2")
+        arr = Arrow(world("m2", 0, 0.35), world("m2", 4, 0.35), buff=0, color=CYAN, stroke_width=9, max_tip_length_to_length_ratio=0.12)
+        self.play(GrowArrow(arr), run_time=0.9)
+        lab = pill(T("ลูกศร displacement จากฉากเมื่อกี้", 26, CYAN), CYAN).to_edge(UP, buff=0.35)
+        self.play(FadeIn(lab, shift=DOWN * 0.2), run_time=0.5); self.wait(0.8)
+        self.play(img.animate.set_opacity(0), FadeOut(lab), run_time=1.0); self.remove(img)
+        self.ttl = card("REPLAY · VECTOR COMPONENTS"); self.add(self.ttl)
         kg = king("point", 1.6).to_corner(DR, buff=0.2)
         self.play(FadeIn(kg, shift=UP * 0.3))
 
@@ -20,7 +28,7 @@ class M2Vectors(Scene):
         Albl = M(r"\vec A = 6\ \mathrm{m}", 38, CYAN).next_to(A.get_center(), UL, buff=0.15)
         arc = Arc(radius=0.9, start_angle=0, angle=ang, arc_center=o, color=YELLOW)
         th = M(r"37^\circ", 30, YELLOW).move_to(o + 1.25 * np.array([np.cos(ang / 2), np.sin(ang / 2), 0]))
-        self.play(GrowArrow(A), Write(Albl), run_time=1.2)
+        self.play(ReplacementTransform(arr, A), Write(Albl), run_time=1.6)
         self.play(Create(arc), FadeIn(th))
         self.wait(0.5)
 
@@ -51,7 +59,7 @@ class M2Vectors(Scene):
         self.play(*[FadeOut(m) for m in [A, Albl, arc, th, Ax, Ay, dash, axl, ayl, p1, back]], run_time=0.6)
 
         # ---- subtraction: A − B = A + (−B) ----
-        self.play(Transform(self.mobjects[0], card("VECTOR SUBTRACTION")), run_time=0.4)
+        self.play(Transform(self.ttl, card("VECTOR SUBTRACTION")), run_time=0.4)
         plane2 = NumberPlane(x_range=[-1, 7, 1], y_range=[-4, 4, 1], x_length=6.4, y_length=6.4,
                              background_line_style={"stroke_color": DIM, "stroke_width": 1, "stroke_opacity": 0.6},
                              axis_config={"stroke_color": MUTED, "stroke_width": 2}).move_to([-3.2, -0.4, 0])
@@ -87,3 +95,4 @@ class M2Vectors(Scene):
         self.play(FadeIn(tip_txt))
         self.wait(2.2)
         self.play(*[FadeOut(m) for m in self.mobjects], run_time=0.8)
+        end_on_film(self, "m2")

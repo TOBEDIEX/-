@@ -1,6 +1,7 @@
 # Cut the SVG film (out/physics.mp4 + out/sfx.wav) and splice in the Manim inserts and the three.js bridge shots.
 #   python3 assemble.py [manim_media_dir]  ->  out/full.mp4
-# A 3D shot that hands over to the film ends on the exact film frame, so those joins are plain cuts.
+# Inserts start and end on the film's own frame (manim/bridges.py), and 3D shots that hand over to the film end on it,
+# so those joins are plain cuts.
 # Other joins fade through black (picture and sound). Every join gets a tiny audio fade against clicks.
 import json, subprocess, sys
 from pathlib import Path
@@ -12,14 +13,14 @@ T5, T7, T8, TEC, TE = S["T5"], S["T7"], S["T8"], S["T_END_CARD"], S["T_END"]
 
 # (kind, source, fade_in, fade_out)   film: source = (start, end) in film seconds
 PIECES = [
-    ("film", (0, 37.7), True, False), ("shot", "lift_m1", False, False), ("manim", "M1Velocity", True, False), ("shot", "out_m1", False, False),
-    ("film", (37.7, 60.0), False, False), ("shot", "lift_m2", False, False), ("manim", "M2Vectors", True, False), ("shot", "out_m2", False, False),
-    ("film", (60.0, 105.3), False, False), ("shot", "lift_m3", False, False), ("manim", "M3Kinematics", True, False),
+    ("film", (0, 37.7), True, False), ("manim", "M1Velocity", False, False),
+    ("film", (37.7, 60.0), False, False), ("manim", "M2Vectors", False, False),
+    ("film", (60.0, 105.3), False, False), ("manim", "M3Kinematics", False, False),
     ("shot", "crane", False, False), ("film", (T5 + 0.5, T7), False, False),
     ("shot", "drop", False, False), ("manim", "M4FreeFall", True, False),
     ("shot", "ice", False, False), ("film", (T7 + 1.0, T8), False, False),
     ("shot", "seesaw", False, False), ("film", (T8 + 1.0, TEC - 1.3), False, False),
-    ("shot", "lift_m5", False, False), ("manim", "M5Equilibrium", True, False),
+    ("manim", "M5Equilibrium", False, False),
     ("film", (TEC, TE), True, False),
 ]
 FADE, CLICK = 0.4, 0.04

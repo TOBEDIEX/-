@@ -2,42 +2,80 @@
 {
 "t": 0.0,
 "kinds": [
-"FadeIn"
+"Wait"
 ],
-"king": true
+"king": false
 },
 {
-"t": 0.9999999999999999,
+"t": 0.4,
 "kinds": [
-"Create",
-"FadeIn"
+"LaggedStart"
 ],
 "king": false
 },
 {
 "t": 2.0000000000000027,
 "kinds": [
-"Create",
-"_AnimationBuilder"
-],
-"king": false
-},
-{
-"t": 6.499999999999987,
-"kinds": [
 "FadeIn"
 ],
 "king": false
 },
 {
-"t": 7.499999999999983,
+"t": 2.500000000000001,
 "kinds": [
 "Wait"
 ],
 "king": false
 },
 {
-"t": 8.299999999999983,
+"t": 3.100000000000001,
+"kinds": [
+"_AnimationBuilder",
+"FadeOut",
+"LaggedStart"
+],
+"king": true
+},
+{
+"t": 5.499999999999993,
+"kinds": [
+"FadeIn"
+],
+"king": true
+},
+{
+"t": 6.499999999999989,
+"kinds": [
+"Create",
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 7.499999999999986,
+"kinds": [
+"Create",
+"_AnimationBuilder",
+"FadeOut"
+],
+"king": false
+},
+{
+"t": 11.99999999999997,
+"kinds": [
+"FadeIn"
+],
+"king": false
+},
+{
+"t": 12.999999999999966,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 13.799999999999967,
 "kinds": [
 "FadeOut",
 "FadeIn"
@@ -45,7 +83,7 @@
 "king": true
 },
 {
-"t": 8.499999999999982,
+"t": 13.999999999999966,
 "kinds": [
 "Create",
 "FadeIn",
@@ -57,14 +95,14 @@
 "king": false
 },
 {
-"t": 9.499999999999979,
+"t": 14.999999999999963,
 "kinds": [
 "_AnimationBuilder"
 ],
 "king": false
 },
 {
-"t": 16.49999999999998,
+"t": 22.000000000000256,
 "kinds": [
 "FadeIn",
 "FadeOut"
@@ -72,14 +110,14 @@
 "king": false
 },
 {
-"t": 17.50000000000003,
+"t": 23.000000000000306,
 "kinds": [
 "Wait"
 ],
 "king": false
 },
 {
-"t": 18.50000000000003,
+"t": 24.000000000000306,
 "kinds": [
 "FadeOut",
 "FadeOut",
@@ -90,63 +128,63 @@
 "king": false
 },
 {
-"t": 20.500000000000128,
+"t": 26.000000000000405,
 "kinds": [
 "FadeIn"
 ],
 "king": false
 },
 {
-"t": 21.100000000000158,
+"t": 26.600000000000435,
 "kinds": [
 "FadeIn"
 ],
 "king": false
 },
 {
-"t": 21.700000000000188,
+"t": 27.200000000000465,
 "kinds": [
 "FadeIn"
 ],
 "king": false
 },
 {
-"t": 22.300000000000217,
+"t": 27.800000000000495,
 "kinds": [
 "FadeIn"
 ],
 "king": false
 },
 {
-"t": 22.900000000000247,
+"t": 28.400000000000524,
 "kinds": [
 "FadeIn"
 ],
 "king": false
 },
 {
-"t": 23.500000000000277,
+"t": 29.000000000000554,
 "kinds": [
 "FadeIn"
 ],
 "king": false
 },
 {
-"t": 24.100000000000307,
+"t": 29.600000000000584,
 "kinds": [
 "FadeIn"
 ],
 "king": false
 },
 {
-"t": 24.700000000000337,
+"t": 30.200000000000614,
 "kinds": [
 "Wait"
 ],
 "king": false
 },
 {
-"t": 26.200000000000337,
+"t": 31.700000000000614,
 "kinds": [
 "FadeOut",
 "FadeIn"
@@ -154,42 +192,42 @@
 "king": true
 },
 {
-"t": 26.400000000000347,
+"t": 31.900000000000624,
 "kinds": [
 "FadeOut"
 ],
 "king": false
 },
 {
-"t": 27.400000000000396,
+"t": 32.900000000000574,
 "kinds": [
 "FadeIn"
 ],
 "king": false
 },
 {
-"t": 28.400000000000446,
+"t": 33.90000000000052,
 "kinds": [
 "Wait"
 ],
 "king": false
 },
 {
-"t": 29.800000000000445,
+"t": 35.300000000000516,
 "kinds": [
 "FadeIn"
 ],
 "king": false
 },
 {
-"t": 30.800000000000495,
+"t": 36.30000000000046,
 "kinds": [
 "Wait"
 ],
 "king": false
 },
 {
-"t": 32.800000000000495,
+"t": 38.30000000000046,
 "kinds": [
 "FadeOut",
 "FadeOut",
@@ -198,7 +236,7 @@
 "king": false
 },
 {
-"t": 33.80000000000044,
+"t": 39.3000000000004,
 "kinds": [
 "Create",
 "Create",
@@ -207,15 +245,18 @@
 "king": false
 },
 {
-"t": 35.00000000000037,
+"t": 40.500000000000334,
 "kinds": [
 "Wait"
 ],
 "king": false
 },
 {
-"t": 37.50000000000037,
+"t": 43.000000000000334,
 "kinds": [
+"FadeOut",
+"FadeOut",
+"FadeOut",
 "FadeOut",
 "FadeOut",
 "FadeOut",
@@ -241,7 +282,21 @@
 "king": true
 },
 {
-"t": 38.300000000000324,
+"t": 43.80000000000029,
+"kinds": [
+"FadeIn"
+],
+"king": true
+},
+{
+"t": 44.70000000000024,
+"kinds": [
+"Wait"
+],
+"king": false
+},
+{
+"t": 44.83333333333357,
 "kinds": [
 "END"
 ],

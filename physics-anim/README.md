@@ -1,6 +1,6 @@
 # The Pumpkin King and the Crate
 
-A wordless short film (1920x1080, 30 fps, about 7:40 with the inserts and 3D shots) about vectors, forces, equilibrium and motion. All on-screen text is English.
+A wordless short film (1920x1080, 30 fps, about 7:36 with the inserts and 3D shots) about vectors, forces, equilibrium and motion. On-screen text is Thai; physics terms (velocity, displacement, ...) stay in English.
 The story acts are drawn as SVG frames (`src/`). Between acts, short Manim "replay" inserts (`manim/`) turn what the king just did into graphs and equations.
 The king is drawn with a side-view rig (`src/rig.js`): two-joint IK legs and arms, planted feet, a lagging cape, squash and stretch.
 The king stumbles onto the physics, and the on-screen labels react to what he does. There is no narration. Sound effects are synthesized (`sfx.py`); add music in CapCut.
@@ -46,19 +46,23 @@ node sprites.mjs                # manim/assets/king_*.png (the rigged king in fo
 cd manim && for s in m1_velocity:M1Velocity m2_vectors:M2Vectors m3_kinematics:M3Kinematics m4_freefall:M4FreeFall m5_equilibrium:M5Equilibrium; do
   manim render -qh ${s%%:*}.py ${s##*:} --media_dir media --disable_caching; done; cd ..   # render one at a time (they share a text cache)
 python3 manim_sfx.py            # out/inserts/*.wav, scored from manim/cues/*.json logged during the render
-node render3d.mjs               # out/shots/*.mp4: three.js bridge shots (src/three.html + src/shots3d.js)
+node film-frames.mjs            # manim/assets/film_m*.png + film.json: the film frames the inserts start and end on
+node render3d.mjs               # out/shots/*.mp4: three.js shots (src/three.html + src/shots3d.js)
 python3 shots_sfx.py            # out/shots/*.wav
 python3 assemble.py manim/media # out/full.mp4: film segments + 3D shots + inserts, loudness-normalized
 ```
 
-### 3D bridge shots (three.js)
+### Bridges into and out of the inserts (2D, Manim)
 
-Ten short three.js shots smooth the cuts that were hard to follow. The characters are drawn by the same rig code as the film onto cards that turn to face the camera, so they look the same. A shot that hands over to the film ends on the exact film frame, so that cut is invisible.
+Each insert starts on the film's own last frame and ends on the film's next frame (`manim/bridges.py`), so those cuts are invisible. In between, the insert's subject comes out of the frame in 2D:
+M1 the king's position every 0.5 s becomes the x–t graph, M2 the displacement arrow becomes vector A, M3 the crate's position every 0.5 s becomes the v–t graph, M5 the plank and weights become the beam diagram.
+
+### 3D shots (three.js), new locations only
+
+Four three.js shots, used only where the film arrives somewhere new. The characters are drawn by the same rig code as the film onto cards that turn to face the camera. A shot that hands over to the film ends on the exact film frame.
 
 | Shot | Where | What it does |
 |---|---|---|
-| `lift_m1`, `lift_m2`, `lift_m3`, `lift_m5` | into each insert | the scene tilts back and the insert's subject rises out of it: the walk becomes the x–t graph, the displacement arrow lands on the grid at 37°, the crate's positions every 0.5 s rise into the v–t graph, the seesaw becomes the beam diagram |
-| `out_m1`, `out_m2` | back from M1, M2 | the next film frame flies in and lands full-screen |
 | `crane` | before Act 5 | a new yard: the camera cranes from the side to straight overhead and lands on the top view |
 | `drop` | before M4 | over the edge of the 20 m cliff; a ghost crate falls 2 s, leaving a copy every 0.2 s |
 | `ice`, `seesaw` | before Acts 7 and 8 | wide establishing shots that come down to the film's side view |

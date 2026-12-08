@@ -553,6 +553,7 @@ function actSide(t) {
   if (pushing && c.v === 0) w += skid(K - 40, 0, t, clamp((c.F - 30) / 30) * 0.5);
 
   // ---- compose ----
+  window.LAST_CAM = cam; // read by film-frames.mjs (2D bridges into the Manim inserts)
   let s = sky(t, cam.x * PPM) + hills(cam.x, t) + sideCam(cam, w);
   const cards = [[0.5, 'DISTANCE vs DISPLACEMENT'], [38.2, 'VECTORS'], [60.2, 'FORCE & EQUILIBRIUM'], [82.2, 'NET FORCE & MOTION']];
   for (const [at, txt] of cards) s += lbl(60, 70, txt, '#cdbfe6', 30, 'start', clamp(pulse(t, at, at + 4.5) * 3));
@@ -783,6 +784,7 @@ function actCliff(t) {
   if (stopped) w += dust(K - 10, 0, prog(u2, 0.6, 1.3), 6, 50);
   const [hx6, hy6] = headW(K, 0, p);
   if (em) w += emote(hx6 + 70 * p.face, hy6 - 70, em[0], em[1]);
+  window.LAST_CAM = cam; // read by film-frames.mjs (2D bridges into the Manim inserts)
   let s = sky(t, cam.x * PPM) + hills(cam.x, t) + sideCam(cam, w);
   if (slow) {
     const sp = Math.min(prog(u, slowStartU, slowStartU + 0.4), 1 - prog(u, slowEndU - 0.4, slowEndU));

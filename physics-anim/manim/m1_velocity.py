@@ -1,5 +1,6 @@
 """M1 · Speed vs velocity, read off the king's own walk from Act 1 (x–t and v–t graphs)."""
 from style import *
+from bridges import *
 
 W = np.array(DATA["walk"])
 TT, XX = W[:, 0], W[:, 1]
@@ -12,7 +13,12 @@ LEGS = [(0.0, 5.4, CYAN), (13.4, 20.4, PINK), (27.4, T_END, CYAN)]
 
 class M1Velocity(Scene):
     def construct(self):
-        self.add(card("REPLAY · SPEED vs VELOCITY"))
+        # bridge: the king's position every 0.5 s on the film frame, then spread out in time into the x–t graph
+        _ax, _ = axes([0, 33, 5], [-4, 7, 2], 7.6, 2.7, "t (s)", "position x (m)"); _ax.move_to([-2.75, 1.2, 0])
+        ts = np.arange(0, T_END, 0.5)
+        bd = dots_morph(self, start_on_film(self, "m1"), [world("m1", x_of(s), 0.12) for s in ts], [_ax.c2p(s, x_of(s)) for s in ts],
+                        CYAN, "ตำแหน่งของราชาทุก 0.5 s → เรียงตามเวลา")
+        self.ttl = card("REPLAY · SPEED vs VELOCITY"); self.add(self.ttl)
         kg = king("think", 1.6).to_corner(DR, buff=0.2)
         self.play(FadeIn(kg, shift=UP * 0.3))
 
@@ -26,7 +32,7 @@ class M1Velocity(Scene):
         t = ValueTracker(0)
         dot = always_redraw(lambda: Dot(ax1.c2p(t.get_value(), x_of(t.get_value())), color=YELLOW, radius=0.07))
         self.add(dot)
-        self.play(Create(xg), t.animate.set_value(T_END), run_time=4.5, rate_func=linear)
+        self.play(Create(xg), t.animate.set_value(T_END), FadeOut(bd, run_time=1.5), run_time=4.5, rate_func=linear)
         note = panel(T("ฉากแรก:", 24, MUTED), T("ไป 6 m · กลับ 9 m · ไปอีก 7 m", 24, INK))
         self.play(FadeIn(note))
         self.wait(0.8)
@@ -83,3 +89,4 @@ class M1Velocity(Scene):
         self.play(Create(ramp), Create(ramp2), FadeIn(acc, shift=UP * 0.2), run_time=1.2)
         self.wait(2.5)
         self.play(*[FadeOut(m) for m in self.mobjects], run_time=0.8)
+        end_on_film(self, "m1")

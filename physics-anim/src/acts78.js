@@ -99,6 +99,7 @@ function actIce(t) {
   w += lbl(K, -215, 'king 60 kg', '#f4efe6', 26, 'middle', prog(u, 1, 2) * (1 - prog(u, 4.3, 4.8)));
   const [hx, hy] = headW(K, 0, p);
   if (em) w += emote(hx + 70, hy - 70, em[0], em[1]);
+  window.LAST_CAM = cam;
   let s = sky(t, cam.x * PPM) + hills(cam.x, t) + sideCam(cam, w);
   if (u > ICE.u0 && u < ICE.u1) {
     const sp = Math.min(prog(u, ICE.u0, ICE.u0 + 0.3), 1 - prog(u, ICE.u1 - 0.3, ICE.u1));
@@ -195,6 +196,7 @@ function actSeesaw(t) {
   }
   const [hx, hy] = headW(K, KY, p);
   if (em) w += emote(hx + 70, hy - 70, em[0], em[1]);
+  window.LAST_CAM = cam;
   let s = sky(t, cam.x * PPM) + hills(cam.x, t) + sideCam(cam, w);
   s += lbl(60, 70, 'TURNING EFFECT · MOMENTS', '#cdbfe6', 30, 'start', clamp(pulse(u, 0.3, 4.8) * 3));
   s += capBar('600×1 = 200×3 → ΣM = 0 → กระดานไม่หมุน (rotational equilibrium)', '#8ce99a', clamp(pulse(u, 14.2, 17.2) * 3));

@@ -11,7 +11,7 @@ def pumpkin(r=0.22):
 
 class M4FreeFall(Scene):
     def construct(self):
-        self.add(card("FREE FALL"))
+        self.ttl = card("FREE FALL"); self.add(self.ttl)
         kg = king("wow", 1.6).to_corner(DR, buff=0.2)
         self.play(FadeIn(kg, shift=UP * 0.3))
 
