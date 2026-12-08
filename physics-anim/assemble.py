@@ -43,7 +43,7 @@ for i in range(len(cuts) - 1):
         vf, af = fades(d2)
         out = TMP / f"m{i}.mp4"
         run(["-i", str(src), "-i", f"out/inserts/{name}.wav", "-map", "0:v", "-map", "1:a", "-t", f"{d2:.3f}",
-             "-vf", vf, "-af", f"apad,{af}", *ENC, str(out)])
+             "-vf", vf, "-af", f"volume=5dB,apad,{af}", *ENC, str(out)])
         parts.append(out)
 
 (TMP / "list.txt").write_text("".join(f"file '{p.name}'\n" for p in parts))
