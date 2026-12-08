@@ -77,10 +77,18 @@ function simulate(F, t0, t1, x0, v0 = 0, dt = 1 / 600, stopWhen = null) {
 // Act 6  T6–END  the crate slides toward a cliff; slow motion; predicted stop point; the king holds it back
 
 // ---- Act 1–2: the king's walk (metres) ----
-const kingWalkX = track([[0, 0], [4.5, 0], [10, 6, 'walk'], [16.5, 6], [19.5, 4, 'walk'], [23, 4], [27, 0, 'walk'], [32.5, 0], [36.5, 4, 'walk'], [60, 4], [66, 10.68, 'walk']]);
+// walks 6 m right, turns, walks 9 m left (past the flag to -3 m), then 7 m right to +4 m for Act 2
+const kingWalkX = track([[0, 0], [4.5, 0], [10, 6, 'walk'], [16.5, 6], [18, 6], [25, -3, 'walk'], [32, -3], [36.8, 4, 'walk'], [60, 4], [66, 10.68, 'walk']]);
+const kingFace = track([[0, 1], [16.7, 1], [17.5, -1], [32.1, -1], [32.7, 1]]); // +1 faces right, -1 faces left (Act 1–2)
 const DIST = []; // cumulative distance walked, sampled every 1/60 s up to 38 s
 { let d = 0, px = kingWalkX(0); for (let i = 0; i <= 38 * 60; i++) { const x = kingWalkX(i / 60); d += Math.abs(x - px); px = x; DIST.push(d); } }
 const distAt = (t) => DIST[clamp(Math.round(t * 60), 0, DIST.length - 1)];
+// the walk split into straight legs (one per direction): [startTime, startX]
+const LEGS = [];
+{ let dir = 0, px = kingWalkX(0);
+  for (let i = 1; i <= 38 * 60; i++) { const t = i / 60, x = kingWalkX(t), d = Math.sign(Math.round((x - px) * 1e6));
+    if (d !== 0 && d !== dir) { LEGS.push([t - 1 / 60, px]); dir = d; } px = x; } }
+const T_CROSS = (() => { for (let t = 18; t < 25; t += 1 / 600) if (kingWalkX(t) < 0) return t; return 22; })(); // passes the flag going left
 
 // ---- Act 3–4: pushing the crate (crate starts at x = 12 m; king's hands reach 1.12 m behind its centre) ----
 const CRATE0 = 12, REACH = 1.32, PULL = 1.7; // hands-to-crate-centre when pushing; rope length when pulling
@@ -164,6 +172,7 @@ function vec(x1, y1, x2, y2, color, op = 1, w = 7, dashed = false) {
 
 function emote(x, y, ch, op) {
   if (op <= 0.01) return '';
+  if (window.FX) FX.e.push([ch, op]);
   const sc = easeOutBack(clamp(op * 1.4));
   return `<g transform="translate(${x} ${y}) scale(${sc})" opacity="${clamp(op * 2)}"><circle r="30" fill="#fff" stroke="#0b0816" stroke-width="4"/><text y="13" font-size="40" text-anchor="middle" fill="#0b0816" font-weight="800">${ch}</text></g>`;
 }
@@ -184,7 +193,8 @@ function boots(phase, walking) {
 function kingW(x, y, st) {
   const sq = 1 - (st.crouch || 0) * 0.25;
   const bob = st.walking ? -Math.abs(Math.sin(st.phase || 0)) * 7 : 0;
-  return `<g transform="translate(${x} ${y + bob - (st.hop || 0)}) rotate(${st.lean || 0}) scale(${KSC * (st.flip ? -1 : 1)} ${KSC * sq}) translate(0 -1022)">` +
+  if (window.FX) FX.k.push([st.phase || 0, st.walking ? 1 : 0]); // sound-effect probe
+  return `<g transform="translate(${x} ${y + bob - (st.hop || 0)}) rotate(${st.lean || 0}) scale(${KSC * (st.face !== undefined ? Math.sign(st.face || 1) * Math.max(Math.abs(st.face), 0.3) : st.flip ? -1 : 1)} ${KSC * sq}) translate(0 -1022)">` +
     boots(st.phase || 0, st.walking) + king(st) + '</g>';
 }
 // local king coords (head centre = 0,0; feet = 1022) -> world px, ignoring lean
@@ -205,6 +215,7 @@ function crateW(x, y, size = 100, wobble = 0) {
 // little pumpkin helper with legs and pixel eyes; dir = facing
 function minion(x, y, sc, st = {}) {
   const ph = st.phase || 0, hop = st.walking ? Math.abs(Math.sin(ph)) * 12 : 0;
+  if (window.FX) FX.m.push([ph, st.walking ? 1 : 0]);
   let s = `<g transform="translate(${x} ${y - hop}) scale(${sc * (st.flip ? -1 : 1)} ${sc}) rotate(${st.lean || 0} 0 -50)">`;
   for (const side of [-1, 1]) s += `<rect x="${side * 18 - 6 + (st.walking ? Math.sin(ph + (side > 0 ? 3.14 : 0)) * 8 : 0)}" y="-22" width="12" height="24" rx="5" fill="#17101a"/>`;
   s += `<ellipse cx="0" cy="-58" rx="50" ry="42" fill="#E46A10" stroke="#1d0d00" stroke-width="5"/>
@@ -266,6 +277,7 @@ function hills(camXm, t) {
 // ================= ACT 1–4 (side view, world A) =================
 function actSide(t) {
   const c = crateA(t);
+  FX.cv = c.v; FX.strain = c.v === 0 && t > 66 && t < 100 ? c.F / 60 : 0;
   const pushing = t >= 66 && t < 100.1;
   // ---- king position ----
   let kx = t < 66 ? kingWalkX(t) : t < 100.1 ? c.x - REACH : crateA(100.1).x - REACH;
@@ -286,14 +298,22 @@ function actSide(t) {
     if (cr > 0.5) st.armR = [330 + Math.sin(t * 9) * 20, 900, [60, 0]]; // poking the ruler
     if (t > 14.9) { st.armR = [200, -140, [150, -40]]; st.eyes = 'round'; st.eyesR = 'squint'; em = ['?', pulse(t, 15, 16.5)]; st.eyeDY = 0; }
   }
-  if (t >= 19.5 && t < 23) {
-    st.eyes = 'round'; st.eyeDX = t < 21.2 ? 18 : -18; em = ['?', pulse(t, 20.5, 23)];
-    if (t > 21.2) st.eyeDY = -12; // looks up at the displacement arrow
+  if (t >= 16.6 && t < 17.7) st.hop = pulse(t, 16.7, 17.5) * 26; // turns around with a little hop
+  if (t >= 18.5 && t < 25) {
+    st.eyes = 'round'; st.eyeDY = -12; // looks up at the shrinking displacement arrow while walking back
+    if (t < T_CROSS) em = ['?', pulse(t, 19, 21.5)];
+    else { em = ['!', pulse(t, T_CROSS, T_CROSS + 1.4)]; st.eyes = 'wow'; }
   }
-  if (t >= 27 && t < 32.5) {
+  if (t >= 27 && t < 32) {
     st.eyeDY = 18; st.eyes = 'round';
     if (t > 28.6) { st.eyeDX = 18; st.eyeDY = 4; }
     if (t > 30.2) { st.armL = [-360, 160, [-40, -60]]; st.armR = [360, 160, [40, -60]]; st.eyes = 'tired'; em = ['?', pulse(t, 30.2, 32.5)]; } // shrug
+  }
+  if (t < 40) { // face the way he walks: eyes are in his local frame, so mirror them when he faces left
+    const f = kingFace(t);
+    st.face = f;
+    if (f < 0) st.eyeDX = -(st.eyeDX || 0);
+    if (walking) st.lean = (st.lean || 0) + Math.sign(speed) * 5;
   }
   // ---- Act 2: the vector in his hands ----
   let held = null; // {cx, cy, len(m), ang(deg), labelOp}
@@ -346,8 +366,8 @@ function actSide(t) {
   }
 
   // ---- camera ----
-  const camX = track([[0, 2], [4.5, 2.5], [10.5, 4.8], [11.5, 5.6], [14.5, 5.6], [16.5, 4.6], [23, 3.2], [28, 2.2], [32.5, 4.6], [36.5, 4.2], [40, 4], [57, 4], [60, 6.5], [64, 10.2], [67, 11.2]])(t);
-  const camZ = track([[0, 1.25], [10.4, 1.15], [11.8, 1.9], [14.4, 1.9], [16.5, 1.05], [27, 1.0], [29, 0.72], [32.5, 0.72], [36.5, 1.15], [39.5, 1.55], [56, 1.55], [58.5, 1.05], [62.5, 0.62], [65.5, 0.62], [67.5, 1.1], [80, 1.1], [82, 1.0]])(t);
+  const camX = track([[0, 2], [4.5, 2.5], [10.5, 4.8], [11.5, 5.6], [14.5, 5.6], [16.5, 4.6], [19, 3.4], [25, 0.2], [28, 1.2], [32, 1.2], [36.8, 4.2], [40, 4], [57, 4], [60, 6.5], [64, 10.2], [67, 11.2]])(t);
+  const camZ = track([[0, 1.25], [10.4, 1.15], [11.8, 1.9], [14.4, 1.9], [16.5, 1.05], [25, 1.0], [27, 0.72], [32, 0.72], [36.8, 1.15], [39.5, 1.55], [56, 1.55], [58.5, 1.05], [62.5, 0.62], [65.5, 0.62], [67.5, 1.1], [80, 1.1], [82, 1.0]])(t);
   const follow = prog(t, 66, 68);
   const cam = { x: lerp(camX, c.x + 1.6, follow), z: camZ, y: track([[0, 0], [11.4, 0], [11.8, -120], [14.4, -120], [16, 0], [39.5, 0], [40.5, 160], [56, 160], [58, 0]])(t) };
   if (t >= 100.1) { cam.x = lerp(c.x + 1.6, kx, prog(t, 101, 103)); cam.z = lerp(1.0, 1.6, prog(t, 101, 103.5)); cam.y = lerp(0, 120, prog(t, 101, 103.5)); }
@@ -359,29 +379,43 @@ function actSide(t) {
   w += `<line x1="0" y1="0" x2="0" y2="-120" stroke="#f4efe6" stroke-width="4"/><path d="M 0 -120 L 46 -106 L 0 -92 Z" fill="#e63946"/>`;
   w += lbl(-12, -100, 'จุดเริ่มต้น', '#f4efe6', 24, 'end', prog(t, 4.5, 5.5) * (1 - prog(t, 58, 60)));
 
-  // distance ruler on the ground (Act 1), stays faintly in Act 2
+  // distance (Act 1): every leg of the walk is laid out under the ground, one row per leg, so going back adds a new row
   const rOp = prog(t, 4.6, 5.4) * (1 - prog(t, 58, 60));
   if (rOp > 0 && t < 60) {
-    const d = distAt(Math.min(t, 38));
-    const dx = d * PPM;
-    let r = `<g opacity="${rOp.toFixed(3)}"><line x1="0" y1="26" x2="${dx}" y2="26" stroke="#1a1426" stroke-width="5"/>`;
-    for (let m = 0; m <= Math.floor(d); m++) r += `<line x1="${m * PPM}" y1="${m % 5 === 0 ? 10 : 16}" x2="${m * PPM}" y2="36" stroke="#1a1426" stroke-width="${m % 5 === 0 ? 5 : 3}"/>`;
-    r += `<circle cx="${dx}" cy="26" r="8" fill="#1a1426"/></g>`;
+    const tt = Math.min(t, 38);
+    const legs = LEGS.filter((l) => l[0] <= tt).map((l, i, arr) => [l[1], i + 1 < arr.length ? arr[i + 1][1] : kingWalkX(tt)]);
+    if (!legs.length) legs.push([0, 0]);
+    const ink = '#1a1426';
+    let r = `<g opacity="${rOp.toFixed(3)}">`, lo = 0, hi = 0;
+    legs.forEach(([x0, x1], i) => {
+      const y = 26 + i * 26, a = x0 * PPM, b = x1 * PPM, dir = Math.sign(x1 - x0) || 1;
+      lo = Math.min(lo, a, b); hi = Math.max(hi, a, b);
+      r += `<line x1="${a}" y1="${y - 10}" x2="${a}" y2="${y + 10}" stroke="${ink}" stroke-width="4"/>`;
+      if (Math.abs(b - a) > 30) r += vec(a, y, b, y, ink, 1, 5);
+      for (let m = 1; m < Math.abs(x1 - x0); m++) r += `<line x1="${a + dir * m * PPM}" y1="${y - 7}" x2="${a + dir * m * PPM}" y2="${y + 7}" stroke="${ink}" stroke-width="3"/>`;
+    });
+    r += '</g>';
+    const parts = legs.map(([x0, x1]) => Math.abs(x1 - x0));
+    const d = parts.reduce((p, q) => p + q, 0);
     const bigR = t > 27 && t < 33 ? 1.45 : 1;
-    w += r + lbl(dx / 2 + 10, 78 * bigR, `ระยะทาง  ${fmt(d)} m`, '#1a1426', 30 * bigR, 'middle', rOp).replace('stroke:#0b0816', 'stroke:#cfc8bb');
-    w += lbl(dx / 2 + 10, 78 * bigR + 44 * bigR, 'สเกลาร์ · มีแต่ขนาด', '#5a4f6e', 26 * bigR, 'middle', rOp * prog(t, 30.2, 31)).replace('stroke:#0b0816', 'stroke:#cfc8bb');
+    const txt = parts.length > 1 ? `ระยะทาง  ${parts.map((q) => (Math.abs(q - Math.round(q)) < 0.05 ? q.toFixed(0) : q.toFixed(1))).join(' + ')} = ${fmt(d)} m` : `ระยะทาง  ${fmt(d)} m`;
+    const ly = 26 + legs.length * 26 + 40 * bigR;
+    w += r + lbl((lo + hi) / 2, ly, txt, ink, 30 * bigR, 'middle', rOp).replace('stroke:#0b0816', 'stroke:#cfc8bb');
+    w += lbl((lo + hi) / 2, ly + 44 * bigR, 'สเกลาร์ · มีแต่ขนาด · เดินไปทางไหนก็บวกเพิ่ม', '#5a4f6e', 26 * bigR, 'middle', rOp * prog(t, 30.2, 31)).replace('stroke:#0b0816', 'stroke:#cfc8bb');
   }
-  // displacement arrow above (Act 1) -> lifted into his hands (Act 2)
+  // displacement arrow above (Act 1) -> lifted into his hands (Act 2): from the flag straight to where he is now
   const dOp = prog(t, 16.6, 17.4);
   if (dOp > 0 && !held && t < 40) {
-    const x = kingWalkX(t) * PPM, y = -310;
-    if (Math.abs(x) > 3) w += vec(0, y, x, y, '#7fe3d6', dOp, 7);
-    else w += `<circle cx="0" cy="${y}" r="9" fill="#7fe3d6" opacity="${dOp}"/>`;
-    w += `<line x1="0" y1="${y - 20}" x2="0" y2="${y + 20}" stroke="#7fe3d6" stroke-width="4" opacity="${dOp}"/>`;
-    const disp = kingWalkX(t);
+    const disp = kingWalkX(t), x = disp * PPM, y = -310;
+    const col = disp < -0.05 ? '#ff9ec7' : '#7fe3d6';
+    if (Math.abs(x) > 3) w += vec(0, y, x, y, col, dOp, 7);
+    else w += `<circle cx="0" cy="${y}" r="9" fill="${col}" opacity="${dOp}"/>`;
+    w += `<line x1="0" y1="${y - 20}" x2="0" y2="${y + 20}" stroke="${col}" stroke-width="4" opacity="${dOp}"/>`;
     const big = t > 27 && t < 33 ? 1.45 : 1;
-    w += lbl(Math.max(x / 2, 0), y - 30, `การกระจัด  ${disp >= 0.05 ? '+' : ''}${fmt(disp)} m`, '#7fe3d6', 30 * big, 'middle', dOp);
-    w += lbl(Math.max(x / 2, 0), y - 30 - 44 * big, 'เวกเตอร์ · มีขนาดและทิศทาง', '#a8efe6', 26 * big, 'middle', dOp * prog(t, 30.6, 31.4));
+    const sign = disp >= 0.05 ? '+' : disp <= -0.05 ? '−' : '';
+    const dirTxt = disp >= 0.05 ? ' (ขวา)' : disp <= -0.05 ? ' (ซ้าย)' : '';
+    w += lbl(x / 2, y - 30, `การกระจัด  ${sign}${fmt(Math.abs(disp))} m${dirTxt}`, col, 30 * big, 'middle', dOp);
+    w += lbl(x / 2, y - 30 - 44 * big, 'เวกเตอร์ · มีขนาดและทิศทาง', '#a8efe6', 26 * big, 'middle', dOp * prog(t, 30.6, 31.4));
   }
   if (held) {
     const ur = (held.ang * Math.PI) / 180, hl = held.len / 2;
@@ -449,6 +483,9 @@ function actSide(t) {
   // act titles: tiny, elegant
   const cards = [[0.5, 'ระยะทาง กับ การกระจัด'], [38.2, 'เวกเตอร์'], [60.2, 'แรง และ สมดุล'], [82.2, 'แรงลัพธ์ กับ การเคลื่อนที่']];
   for (const [at, txt] of cards) s += lbl(60, 70, txt, '#cdbfe6', 30, 'start', clamp(pulse(t, at, at + 4.5) * 3));
+  s += capBar('การกระจัด = วัดจากจุดเริ่มต้นถึงตัวราชา · ขวา = บวก', '#a8efe6', clamp(pulse(t, 17.2, 19.2) * 3));
+  s += capBar('เดินกลับทางซ้าย: ระยะทางเพิ่ม แต่การกระจัดลดลง (ยังอยู่ขวาของธง)', '#f4efe6', clamp(pulse(t, 19.4, T_CROSS - 0.1) * 3));
+  s += capBar('เลยธงไปทางซ้าย → การกระจัดติดลบ', '#ff9ec7', clamp(pulse(t, T_CROSS + 0.1, 26.5) * 3));
   s += capBar('เวกเตอร์ = ขนาด + ทิศทาง', '#a8efe6', clamp(pulse(t, 54, 58) * 3));
   return s;
 }
@@ -456,6 +493,7 @@ function actSide(t) {
 // ================= ACT 5 (top view) =================
 function actTop(t) {
   const c = crateT(t);
+  FX.cv = c.v; FX.strain = c.v === 0 && t > 110 && t < 131 ? 0.5 : 0;
   const cp = [c.x * U[0] * PPM, -c.x * U[1] * PPM]; // crate centre in world px (y up = north)
   const cam = { x: cp[0] + 80, y: cp[1] - 40, z: track([[106, 0.8], [110, 1.0], [126, 1.0], [128.5, 1.2]])(t) };
   const gx = -(((cam.x % 120) + 120) % 120), gy = -(((cam.y % 120) + 120) % 120);
@@ -549,6 +587,7 @@ function compassMini(x, y) {
 function actCliff(t) {
   const c = crateC(t), tau = tauAt(t), u = t - T6;
   const slow = u > slowStartU && u < slowEndU;
+  FX.cv = c.v; FX.slow = slow ? 1 : 0;
   const stopped = t >= T6_STOP;
   // after it stops: pumpkin falls (u2 since stop), then the king pushes it back home
   const u2 = t - T6_STOP;
@@ -654,9 +693,10 @@ function endCard(t) {
 
 // ================= MAIN =================
 window.SCENE_INFO = { w: W, h: H, fps: FPS, dur: T_END };
-window.STORY = { tBreak, tRest, tLetGo, T6, V6, TAU_STOP, X_STOP, EDGE, FRICTION_ONLY_STOP, T6_STOP, T_END };
+window.STORY = { T5, T_CROSS, slowStartU, slowEndU, T_END_CARD, TAU_P, tBreak, tRest, tLetGo, T6, V6, TAU_STOP, X_STOP, EDGE, FRICTION_ONLY_STOP, T6_STOP, T_END };
 const stage = document.getElementById('stage');
 window.renderFrame = (t) => {
+  window.FX = { k: [], m: [], e: [], cv: 0, strain: 0, slow: 0 };
   let s;
   if (t < T5) s = actSide(t);
   else if (t < T6) s = actTop(t);

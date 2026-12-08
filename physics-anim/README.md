@@ -1,12 +1,12 @@
 # ราชากับกล่องฟักทอง (Pumpkin King and the Crate)
 
 A wordless short film (1920x1080, 30 fps, about 2:52) about vectors, forces, equilibrium and motion.
-The king stumbles onto the physics, and the on-screen labels react to what he does. There is no narration; add music in CapCut.
+The king stumbles onto the physics, and the on-screen labels react to what he does. There is no narration. Sound effects are synthesized (`sfx.py`); add music in CapCut.
 Motion comes from a 1D friction simulator: m = 20 kg, g = 10 m/s², static friction up to 60 N, kinetic friction 40 N.
 
 | Act | Time | What happens | Physics |
 |---|---|---|---|
-| 1 | 0–~20 s | Walks out, walks back; the ruler keeps counting | distance (scalar) vs displacement (vector) |
+| 1 | 0–~37 s | Walks 6 m right, turns, walks 9 m left past the flag | each leg adds to the distance (6 + 9 = 15 m), but the displacement falls and turns negative (−3 m) |
 | 2 | ~20–~45 s | Picks up the displacement arrow, turns it, stretches it 4→6 m, tosses it | vector = magnitude + direction |
 | 3 | ~45–~80 s | Pushes the 20 kg crate; static friction grows to match until he passes 60 N | W = N = 200 N, ΣF = 0, the crate breaks free at 60 N |
 | 4 | ~80–106 s | Pushes at 40 N (constant v), then 55 N (v rises), lets go (the crate stops) | ΣF = 0 means constant velocity; ΣF ≠ 0 means acceleration |
@@ -17,6 +17,8 @@ Motion comes from a 1D friction simulator: m = 20 kg, g = 10 m/s², static frict
 Characters come from `../tiktok-anim/src/` (`king.js`, `sun.js`). To put a name on the end card, set `CREDIT` in `src/story.js`.
 
 ```bash
-node render.mjs                 # out/physics.mp4 (rename to story.mp4)
+node render.mjs                 # out/physics.mp4 (silent picture)
+node probe.mjs && python3 sfx.py   # out/fx.json -> out/sfx.wav (footsteps, pops, scrape, ropes, slow-mo, ambience)
+ffmpeg -i out/physics.mp4 -i out/sfx.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-18:TP=-1.5 -c:a aac -b:a 192k -shortest out/story.mp4
 node render.mjs --stills 10 30  # PNG stills at those seconds -> out/stills/
 ```
