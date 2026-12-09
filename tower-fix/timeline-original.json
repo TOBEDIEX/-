@@ -1,0 +1,747 @@
+{
+  "fps": 12,
+  "cues": [
+    {
+      "line": 1,
+      "start": 0,
+      "end": 2.53,
+      "text": "ผมติดอยู่ในหอคอยแห่งนี้มา 3 ปีแล้ว"
+    },
+    {
+      "line": 2,
+      "start": 2.595,
+      "end": 4.87,
+      "text": "ผมไม่ได้ถูกล่ามโซ่ ประตูก็ไม่ได้ล็อก"
+    },
+    {
+      "line": 3,
+      "start": 5.025,
+      "end": 8.665,
+      "text": "และตลอดสามปีที่ผ่านมา ไม่มีใครเฝ้าผมเลยแม้แต่คนเดียว"
+    },
+    {
+      "line": 4,
+      "start": 8.68,
+      "end": 10.665,
+      "text": "แต่ผมออกไปจากที่นี่ไม่ได้"
+    },
+    {
+      "line": 5,
+      "start": 10.68,
+      "end": 14.625,
+      "text": "จนกระทั่งเมื่อเช้านี้ ผมเห็นผู้ชายคนหนึ่งกำลังเดินขึ้นเขามา"
+    },
+    {
+      "line": 6,
+      "start": 14.64,
+      "end": 18.205,
+      "text": "และเป็นครั้งแรกในรอบหลายเดือนที่ผมรู้สึกมีความหวัง"
+    },
+    {
+      "line": 7,
+      "start": 18.22,
+      "end": 22.274,
+      "text": "ย้อนกลับไปเมื่อสามปีก่อน ผมเป็นนักเดินป่าที่บังเอิญหลงทาง"
+    },
+    {
+      "line": 8,
+      "start": 22.365,
+      "end": 24.775,
+      "text": "จนมาเจอหอคอยคอนกรีตเก่า ๆ กลางภูเขา"
+    },
+    {
+      "line": 9,
+      "start": 24.79,
+      "end": 28.564,
+      "text": "บนนั้นมีชายวัยกลางคนอาศัยอยู่ เขาปลูกผักในกระถาง"
+    },
+    {
+      "line": 10,
+      "start": 28.579,
+      "end": 31.073999999999998,
+      "text": "มีเตียงนอน มีเตาแก๊ส และข้าวของเครื่องใช้"
+    },
+    {
+      "line": 11,
+      "start": 31.089,
+      "end": 33.585,
+      "text": "เหมือนกับว่าเขาอาศัยอยู่ที่นี่มานานแล้ว"
+    },
+    {
+      "line": 12,
+      "start": 33.6,
+      "end": 40.11,
+      "text": "เขาต้อนรับผมอย่างดี ทั้งหาอาหารให้กินและให้น้ำดื่ม"
+    },
+    {
+      "line": 13,
+      "start": 40.125,
+      "end": 43.255,
+      "text": "ก่อนจะขอให้ผมช่วยเฝ้าหอคอยสักห้านาที"
+    },
+    {
+      "line": 14,
+      "start": 43.27,
+      "end": 45.48,
+      "text": "เพราะเขาต้องลงไปทำธุระข้างล่าง"
+    },
+    {
+      "line": 15,
+      "start": 46.49,
+      "end": 47.42,
+      "text": "เขายื่นสมุดเล่มหนึ่งมาให้ผมเซ็นชื่อรับหน้าที่แทนเขา"
+    },
+    {
+      "line": 16,
+      "start": 48.01,
+      "end": 48.77,
+      "text": "ตอนนั้นผมไม่ได้คิดอะไร ก็เลยเซ็นไป"
+    },
+    {
+      "line": 17,
+      "start": 49.7,
+      "end": 50.39,
+      "text": "แต่หลังจากนั้น…"
+    },
+    {
+      "line": 18,
+      "start": 51.09,
+      "end": 52.19,
+      "text": "เขาก็ไม่กลับมาอีกเลย"
+    },
+    {
+      "line": 19,
+      "start": 53.17,
+      "end": 56.57,
+      "text": "พอผมจะเดินลงจากหอคอย ทันทีที่เท้าสัมผัสพื้นดิน"
+    },
+    {
+      "line": 20,
+      "start": 57.18,
+      "end": 59.39,
+      "text": "ผมก็กลับมาปรากฏตัวอยู่บนชั้นบนสุดอีกครั้ง"
+    },
+    {
+      "line": 21,
+      "start": 59.6,
+      "end": 64.465,
+      "text": "ไม่ว่าจะวิ่งลงบันได ปีนออกทางหน้าต่าง หรือใช้เชือกโรยตัวลงมา"
+    },
+    {
+      "line": 22,
+      "start": 64.48,
+      "end": 66.945,
+      "text": "ผลลัพธ์ก็เหมือนเดิมทุกครั้ง"
+    },
+    {
+      "line": 23,
+      "start": 66.96,
+      "end": 72.145,
+      "text": "ผมเริ่มค้นข้าวของของชายคนนั้น จนพบข้อความที่เขาเขียนทิ้งไว้ใต้เตียง"
+    },
+    {
+      "line": 24,
+      "start": 72.16,
+      "end": 75.104,
+      "text": "หอคอยแห่งนี้มีกฎอยู่สามข้อ"
+    },
+    {
+      "line": 25,
+      "start": 75.119,
+      "end": 78.745,
+      "text": "หนึ่ง หอคอยจะต้องมีคนเฝ้าอยู่เสมอ"
+    },
+    {
+      "line": 26,
+      "start": 78.76,
+      "end": 81.977,
+      "text": "สอง คนเฝ้าจะไม่สามารถออกจากหอคอยได้"
+    },
+    {
+      "line": 27,
+      "start": 81.992,
+      "end": 86.0,
+      "text": "ตราบใดที่ชื่อของเขายังเป็นชื่อสุดท้ายในสมุด"
+    },
+    {
+      "line": 28,
+      "start": 86.015,
+      "end": 89.614,
+      "text": "และสาม การเปลี่ยนคนเฝ้าจะเกิดขึ้นก็ต่อเมื่อ"
+    },
+    {
+      "line": 29,
+      "start": 89.629,
+      "end": 93.585,
+      "text": "มีคนอื่นเขียนชื่อของตัวเองลงในสมุดด้วยมือตัวเอง"
+    },
+    {
+      "line": 30,
+      "start": 93.6,
+      "end": 98.515,
+      "text": "ผมลองฉีกสมุด เผามัน หรือแม้แต่เขียนชื่อคนอื่นลงไป"
+    },
+    {
+      "line": 31,
+      "start": 98.53,
+      "end": 103.025,
+      "text": "แต่ทุกเช้า สมุดเล่มเดิมจะกลับมาวางอยู่บนโต๊ะ"
+    },
+    {
+      "line": 32,
+      "start": 103.04,
+      "end": 104.625,
+      "text": "ในสภาพที่สมบูรณ์เหมือนเดิม"
+    },
+    {
+      "line": 33,
+      "start": 104.64,
+      "end": 109.585,
+      "text": "สิ่งที่น่ากลัวกว่านั้นคือ หอคอยแห่งนี้ไม่ได้ต้องการให้ผมตาย"
+    },
+    {
+      "line": 34,
+      "start": 109.6,
+      "end": 113.585,
+      "text": "ทุกเช้า ในตู้เก็บเสบียงจะมีอาหารกระป๋องและน้ำดื่มเพิ่มขึ้นมาเอง"
+    },
+    {
+      "line": 35,
+      "start": 113.6,
+      "end": 115.98,
+      "text": "มันให้ผมกิน ให้นอน ให้มีชีวิตอยู่"
+    },
+    {
+      "line": 36,
+      "start": 115.995,
+      "end": 118.185,
+      "text": "แต่มันไม่ยอมให้ผมกลับบ้าน"
+    },
+    {
+      "line": 37,
+      "start": 118.2,
+      "end": 123.53,
+      "text": "ผมใช้เวลาหลายเดือนแรกตะโกนขอความช่วยเหลือจากคนที่เดินผ่าน"
+    },
+    {
+      "line": 38,
+      "start": 123.545,
+      "end": 128.46,
+      "text": "แต่ผมกลับพบว่า นักเดินป่าที่มาเป็นกลุ่มมองไม่เห็นหอคอยแห่งนี้เลย"
+    },
+    {
+      "line": 39,
+      "start": 128.475,
+      "end": 131.585,
+      "text": "มีเพียงคนที่เดินมาคนเดียวเท่านั้นที่สามารถมองเห็นมันได้"
+    },
+    {
+      "line": 40,
+      "start": 131.6,
+      "end": 134.067,
+      "text": "ตลอดสามปี มีคนเดินเข้ามาเพียงสองคน"
+    },
+    {
+      "line": 41,
+      "start": 134.082,
+      "end": 138.99,
+      "text": "ทั้งสองคนรอดออกไป เพราะผมบอกความจริงกับพวกเขาก่อนที่พวกเขาจะเซ็นชื่อ"
+    },
+    {
+      "line": 42,
+      "start": 139.005,
+      "end": 141.756,
+      "text": "ผมหวังว่าพวกเขาจะกลับมาช่วยผม"
+    },
+    {
+      "line": 43,
+      "start": 141.771,
+      "end": 143.62,
+      "text": "แต่ไม่มีใครกลับมาเลย"
+    },
+    {
+      "line": 44,
+      "start": 143.635,
+      "end": 146.747,
+      "text": "จนวันนี้ มีผู้ชายคนหนึ่งเดินขึ้นมาบนหอคอย"
+    },
+    {
+      "line": 45,
+      "start": 146.762,
+      "end": 151.71,
+      "text": "เขาดูเหนื่อยและกระหายน้ำ เหมือนกับผมเมื่อสามปีก่อนไม่มีผิด"
+    },
+    {
+      "line": 46,
+      "start": 151.825,
+      "end": 155.715,
+      "text": "ผมหาอาหารให้เขากิน เอาน้ำเย็นให้เขาดื่ม และนั่งคุยกับเขาอยู่นาน"
+    },
+    {
+      "line": 47,
+      "start": 155.73,
+      "end": 158.376,
+      "text": "เขาบอกว่าพรุ่งนี้เป็นวันเกิดลูกสาว"
+    },
+    {
+      "line": 48,
+      "start": 158.391,
+      "end": 161.585,
+      "text": "เขาสัญญากับลูกว่าจะกลับไปให้ทันงานวันเกิด"
+    },
+    {
+      "line": 49,
+      "start": 161.6,
+      "end": 163.388,
+      "text": "ผมนั่งเงียบอยู่พักใหญ่"
+    },
+    {
+      "line": 50,
+      "start": 163.403,
+      "end": 165.726,
+      "text": "ก่อนจะหยิบสมุดเล่มนั้นออกมา"
+    },
+    {
+      "line": 51,
+      "start": 165.835,
+      "end": 166.585,
+      "text": "แล้วบอกเขาว่า…"
+    },
+    {
+      "line": 52,
+      "start": 166.6,
+      "end": 170.71,
+      "text": "พี่ฝากเฝ้าที่นี่สักห้านาทีได้ไหม พี่ต้องลงไปเอาของข้างล่าง"
+    },
+    {
+      "line": 53,
+      "start": 171.3,
+      "end": 172.13,
+      "text": "เขายิ้มให้ผม แล้วตอบว่า"
+    },
+    {
+      "line": 54,
+      "start": 173.93,
+      "end": 175.36,
+      "text": "ได้สิพี่ แค่ห้านาทีเอง"
+    },
+    {
+      "line": 55,
+      "start": 176.05,
+      "end": 179.06,
+      "text": "ทันทีที่เขาเซ็นชื่อเสร็จ ผมก็รีบเดินลงบันได"
+    },
+    {
+      "line": 56,
+      "start": 179.67,
+      "end": 182.28,
+      "text": "ครั้งนี้เท้าของผมสัมผัสพื้นดินได้จริง ๆ"
+    },
+    {
+      "line": 57,
+      "start": 182.8,
+      "end": 183.84,
+      "text": "ผมเป็นอิสระแล้ว"
+    },
+    {
+      "line": 58,
+      "start": 184.85,
+      "end": 188.61,
+      "text": "แต่ยังไม่ทันเดินไปไหน ผมก็ได้ยินเสียงผู้ชายคนนั้นตะโกนลงมาจากยอดหอคอย"
+    },
+    {
+      "line": 59,
+      "start": 189.29,
+      "end": 190.68,
+      "text": "พี่! ทำไมผมลงไปไม่ได้!"
+    },
+    {
+      "line": 60,
+      "start": 190.93,
+      "end": 191.72,
+      "text": "พี่กลับมาก่อน!"
+    },
+    {
+      "line": 61,
+      "start": 192.47,
+      "end": 195.49,
+      "text": "ผมยืนฟังอยู่ครู่หนึ่ง ก่อนจะหันหลังเดินจากมา"
+    },
+    {
+      "line": 62,
+      "start": 196.51,
+      "end": 200.59,
+      "text": "ตอนนี้ผมเข้าใจแล้วว่าทำไมชายคนนั้นถึงดูแลผมดีนักในวันแรกที่เราเจอกัน"
+    },
+    {
+      "line": 63,
+      "start": 201.11,
+      "end": 202.15,
+      "text": "เขาไม่ได้เป็นคนใจดี"
+    },
+    {
+      "line": 64,
+      "start": 202.64,
+      "end": 203.58,
+      "text": "เขาแค่คิดถึงบ้าน…"
+    },
+    {
+      "line": 65,
+      "start": 204.55,
+      "end": 205.17,
+      "text": "เหมือนกับผม"
+    }
+  ],
+  "shots": [
+    {
+      "name": "tower",
+      "line": 1,
+      "start_frame": 0,
+      "action": "Open on the remote tower. Slowly approach the observation window.",
+      "end_frame": 31
+    },
+    {
+      "name": "door",
+      "line": 2,
+      "start_frame": 31,
+      "action": "Follow the unlocked latch as it opens. Nobody is holding it shut.",
+      "end_frame": 104
+    },
+    {
+      "name": "prison",
+      "line": 4,
+      "start_frame": 104,
+      "action": "Reveal the keeper alone in his room, the exit in view.",
+      "end_frame": 128
+    },
+    {
+      "name": "trail",
+      "line": 5,
+      "start_frame": 128,
+      "action": "Follow the lone climber through the trees from above.",
+      "end_frame": 176
+    },
+    {
+      "name": "hope",
+      "line": 6,
+      "start_frame": 176,
+      "action": "Cut to the keeper's eyes at the window.",
+      "end_frame": 219
+    },
+    {
+      "name": "lost",
+      "line": 7,
+      "start_frame": 219,
+      "action": "Flashback. The same man, wearing a pack, approaches the tower.",
+      "end_frame": 268
+    },
+    {
+      "name": "arrival",
+      "line": 8,
+      "start_frame": 268,
+      "action": "Follow him to the open entrance of the concrete tower.",
+      "end_frame": 297
+    },
+    {
+      "name": "host",
+      "line": 9,
+      "start_frame": 297,
+      "action": "Reveal the original keeper among his plants.",
+      "end_frame": 343
+    },
+    {
+      "name": "room",
+      "line": 10,
+      "start_frame": 343,
+      "action": "Follow the crooked line of table, stove, cupboard and bed.",
+      "end_frame": 403
+    },
+    {
+      "name": "serve_old",
+      "line": 12,
+      "start_frame": 403,
+      "action": "The old keeper sets a cup down for the exhausted hiker.",
+      "end_frame": 482
+    },
+    {
+      "name": "request_old",
+      "line": 13,
+      "start_frame": 482,
+      "action": "Old keeper leans closer and gestures toward the stairs.",
+      "end_frame": 558
+    },
+    {
+      "name": "ledger_old",
+      "line": 15,
+      "start_frame": 558,
+      "action": "The book is pushed across; the hiker signs it.",
+      "end_frame": 596
+    },
+    {
+      "name": "wait",
+      "line": 17,
+      "start_frame": 596,
+      "action": "The hiker waits as the light outside fades.",
+      "end_frame": 638
+    },
+    {
+      "name": "stairs_first",
+      "line": 19,
+      "start_frame": 638,
+      "action": "First descent. Follow his boots down the last flight.",
+      "end_frame": 686
+    },
+    {
+      "name": "reset_first",
+      "line": 20,
+      "start_frame": 686,
+      "action": "Match cut from one landing boot to the same boot upstairs.",
+      "end_frame": 715
+    },
+    {
+      "name": "attempts",
+      "line": 21,
+      "start_frame": 715,
+      "action": "Three distinct inserts: sprint down stairs, climb out the window, lower on a rope.",
+      "end_frame": 774
+    },
+    {
+      "name": "reset_tired",
+      "line": 22,
+      "start_frame": 774,
+      "action": "The room catches him again, exhausted.",
+      "end_frame": 804
+    },
+    {
+      "name": "note",
+      "line": 23,
+      "start_frame": 804,
+      "action": "Search under the bed and uncover the former keeper's note.",
+      "end_frame": 866
+    },
+    {
+      "name": "rule_one",
+      "line": 24,
+      "start_frame": 866,
+      "action": "Rule one. Frame the empty chair and keeper behind the note.",
+      "end_frame": 945
+    },
+    {
+      "name": "rule_two",
+      "line": 26,
+      "start_frame": 945,
+      "action": "Rule two. Focus on the last handwritten name in the ledger.",
+      "end_frame": 1032
+    },
+    {
+      "name": "rule_three",
+      "line": 28,
+      "start_frame": 1032,
+      "action": "Rule three. A hand writing its own name in the signature space.",
+      "end_frame": 1123
+    },
+    {
+      "name": "destroy",
+      "line": 30,
+      "start_frame": 1123,
+      "action": "Show distinct attempts: torn page, burning ledger, fake name.",
+      "end_frame": 1182
+    },
+    {
+      "name": "restored",
+      "line": 31,
+      "start_frame": 1182,
+      "action": "Cut from the last attempt to the unmarked ledger at daybreak.",
+      "end_frame": 1256
+    },
+    {
+      "name": "stare",
+      "line": 33,
+      "start_frame": 1256,
+      "action": "Keeper realizes the tower wants him alive.",
+      "end_frame": 1315
+    },
+    {
+      "name": "stock",
+      "line": 34,
+      "start_frame": 1315,
+      "action": "Reveal fresh cans and bottles in the cupboard.",
+      "end_frame": 1363
+    },
+    {
+      "name": "survive",
+      "line": 35,
+      "start_frame": 1363,
+      "action": "Show his cramped bed and an untouched chair.",
+      "end_frame": 1392
+    },
+    {
+      "name": "home",
+      "line": 36,
+      "start_frame": 1392,
+      "action": "Keeper looks out toward the dark valley.",
+      "end_frame": 1418
+    },
+    {
+      "name": "shout",
+      "line": 37,
+      "start_frame": 1418,
+      "action": "Keeper calls from his high window to the trail below.",
+      "end_frame": 1483
+    },
+    {
+      "name": "group",
+      "line": 38,
+      "start_frame": 1483,
+      "action": "Three hikers walk past together, looking straight ahead.",
+      "end_frame": 1542
+    },
+    {
+      "name": "solo",
+      "line": 39,
+      "start_frame": 1542,
+      "action": "One solitary walker lifts his head toward the tower.",
+      "end_frame": 1579
+    },
+    {
+      "name": "two",
+      "line": 40,
+      "start_frame": 1579,
+      "action": "Two visits separated by a change of light, one at a time.",
+      "end_frame": 1609
+    },
+    {
+      "name": "turned_away",
+      "line": 41,
+      "start_frame": 1609,
+      "action": "The keeper closes the ledger and points both visitors toward the way out.",
+      "end_frame": 1668
+    },
+    {
+      "name": "return_wait",
+      "line": 42,
+      "start_frame": 1668,
+      "action": "Empty path and the keeper still watching.",
+      "end_frame": 1724
+    },
+    {
+      "name": "new_arrival",
+      "line": 44,
+      "start_frame": 1724,
+      "action": "The visitor with the red pack comes into the room.",
+      "end_frame": 1761
+    },
+    {
+      "name": "new_tired",
+      "line": 45,
+      "start_frame": 1761,
+      "action": "Close view of the traveler's face and lowered shoulders.",
+      "end_frame": 1822
+    },
+    {
+      "name": "serve_new",
+      "line": 46,
+      "start_frame": 1822,
+      "action": "Mirror the original handoff of a cup from across the table.",
+      "end_frame": 1869
+    },
+    {
+      "name": "birthday",
+      "line": 47,
+      "start_frame": 1869,
+      "action": "Show the traveler holding a small childhood photo.",
+      "end_frame": 1939
+    },
+    {
+      "name": "hesitate",
+      "line": 49,
+      "start_frame": 1939,
+      "action": "The keeper looks between the traveler and the ledger.",
+      "end_frame": 1961
+    },
+    {
+      "name": "reach",
+      "line": 50,
+      "start_frame": 1961,
+      "action": "He places the book between them.",
+      "end_frame": 1999
+    },
+    {
+      "name": "ask",
+      "line": 52,
+      "start_frame": 1999,
+      "action": "Hold on the keeper while he repeats the offer.",
+      "end_frame": 2056
+    },
+    {
+      "name": "trust",
+      "line": 53,
+      "start_frame": 2056,
+      "action": "Reverse to the traveler responding with a brief smile.",
+      "end_frame": 2113
+    },
+    {
+      "name": "sign_new",
+      "line": 55,
+      "start_frame": 2113,
+      "action": "Close on the traveler's pen touching paper, then cut to the keeper leaving.",
+      "end_frame": 2156
+    },
+    {
+      "name": "free_step",
+      "line": 56,
+      "start_frame": 2156,
+      "action": "Repeat the lowest-step framing. The boot reaches the dirt and stays there.",
+      "end_frame": 2194
+    },
+    {
+      "name": "breath",
+      "line": 57,
+      "start_frame": 2194,
+      "action": "Keeper pauses outside with both feet on the ground.",
+      "end_frame": 2218
+    },
+    {
+      "name": "shout_back",
+      "line": 58,
+      "start_frame": 2218,
+      "action": "Reveal the visitor at the top of the tower.",
+      "end_frame": 2271
+    },
+    {
+      "name": "plea",
+      "line": 59,
+      "start_frame": 2271,
+      "action": "Return to keeper from behind as he hears the plea.",
+      "end_frame": 2310
+    },
+    {
+      "name": "walk_away",
+      "line": 61,
+      "start_frame": 2310,
+      "action": "He turns his back and walks away from the building.",
+      "end_frame": 2358
+    },
+    {
+      "name": "old_departure",
+      "line": 62,
+      "start_frame": 2358,
+      "action": "Flash back to the previous keeper leaving down the same path.",
+      "end_frame": 2413
+    },
+    {
+      "name": "last_look",
+      "line": 63,
+      "start_frame": 2413,
+      "action": "Present. Follow the face of the keeper as he looks back.",
+      "end_frame": 2432
+    },
+    {
+      "name": "end",
+      "line": 64,
+      "start_frame": 2432,
+      "action": "Wide shot. A lone figure dwindles down the path; the tower remains.",
+      "end_frame": 2463
+    }
+  ]
+}
