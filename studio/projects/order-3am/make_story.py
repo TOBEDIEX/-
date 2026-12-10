@@ -47,7 +47,7 @@ def night_back(cue, sid, camera, actors=(), vfx=(), coin=True, bag=False, carOn=
     if carOn:
         v.append(car(fog, **(carKw or {})))
         if coin:
-            v.append({"type": "coinBag", "pos": MIRROR_BAG, "hang": 0.35, **({"short": True} if kw.pop("short", False) else {})})
+            v.append({"type": "coinBag", "pos": MIRROR_BAG, "hang": 0.35, "scale": 1.3, **({"short": True} if kw.pop("short", False) else {})})
     if bag:
         v.append({"type": "jokBag", "pos": BONNET_BAG, "rotY": 20})
     v += list(vfx)
@@ -445,6 +445,55 @@ setc("92_i_press", [11.2, 4.4, 7.2], [6.6, 3.4, 3.4], 0.12)
 by("92_i_press")["actors"][0]["yaw"] = 80
 setc("97_five_coins", [5.6, 7.6, 13.4], [5.6, 4.0, 8.0], 0.14)
 
+# ================================================================ fixes after storyboard pass 3
+by("57_gone")["actors"] = [actor("kid", (4.6, 1.5), 200, faces=[(0, "worried")], look=[0.0, 0.05])]
+setc("57_gone", [5.6, 6.4, 5.0], [3.0, 2.4, -1.4], 0.12)
+by("65_sleeps_in_car")["actors"][0]["faces"] = [{"f": 0, "v": "deadpan"}]
+by("79_on_the_bag")["vfx"][0]["w"] = 0.9
+setc("79_on_the_bag", [1.5, 3.5, 0.6], [2.05, 3.05, -0.95], 0.14)
+k = by("25_kicked_out")["actors"]
+k[0]["pos"] = [10.3, -0.8]
+k[1].update({"pos": [8.6, 2.0], "path": [{"f": 0, "pos": [8.6, 2.0]}, {"f": 50, "pos": [6.4, 3.8]}]})
+setc("25_kicked_out", [-3.0, 6.0, 8.0], [8.8, 3.6, 0.8], 0.1)
+
+# ================================================================ sound (sfx/usage.md)
+SFX = {
+    "00_clock": [{"type": "pop_soft_in", "at": 0}],
+    "01_order": [{"type": "bell_pop", "at": 0}],
+    "06_note": [{"type": "pop_c", "at": 0}],
+    "07_bell": [{"type": "pop_b", "at": 0}],
+    "09_rides": [{"type": "whoosh_air", "at": 0, "gain": -3}],
+    "12_one_car": [{"type": "pop_soft", "at": 0}],
+    "15_two_glass": [{"type": "pop_c", "at": 0}],
+    "17_three_mirror": [{"type": "pop_b", "at": 0}],
+    "20_all_coins": [{"type": "money", "at": 0}],
+    "28_one_month": [{"type": "clock_tick", "at": 0, "dur": 2.7, "gain": -5}],
+    "31_short": [{"type": "click", "at": 0}],
+    "33_sorry": [{"type": "pop_soft_in", "at": 0}],
+    "35_piggy": [{"type": "pop_c", "at": 0}],
+    "40_lights_off": [{"type": "click", "at": 0}],
+    "41_waits": [{"type": "clock_tick", "at": 0, "dur": "shot", "gain": -6}],
+    "42_0310": [{"type": "pop_soft", "at": 0}],
+    "43_door_opens": [{"type": "riser", "at": 0, "lead": 1.84, "gain": -3}, {"type": "click", "at": 4}],
+    "47_badge": [{"type": "camera_shutter", "at": 0}],
+    "51_back_door": [{"type": "click", "at": 6, "gain": -3}],
+    "58_smiles": [{"type": "pop_soft_in", "at": 0}],
+    "60_understood": [{"type": "camera_shutter", "at": 0}],
+    "63_morning_tie": [{"type": "transition", "at": 0}],
+    "65_sleeps_in_car": [{"type": "transition", "at": 0, "gain": -3}],
+    "74_next_night": [{"type": "transition", "at": 0}],
+    "75_no_orders": [{"type": "pop_c", "at": 0}],
+    "76_orders_himself": [{"type": "click", "at": 4}],
+    "86_week_later": [{"type": "transition", "at": 0}],
+    "87_order_same_house": [{"type": "bell_pop", "at": 0}],
+    "92_i_press": [{"type": "bell_pop", "at": 5}],
+    "97_five_coins": [{"type": "money", "at": 0}],
+    "99_kid_line": [{"type": "pop_soft_in", "at": 0}],
+    "100_misspelt_again": [{"type": "pop_b", "at": 0}],
+}
+for sid, v in SFX.items():
+    by(sid)["sfx"] = v
+
 # characters marked yaw "cam" turn to face the camera's first position
 for x in shots:
     c = x["camera"]["keys"][0]["pos"]
@@ -452,6 +501,6 @@ for x in shots:
         if a.get("yaw") == "cam":
             a["yaw"] = round(math.degrees(math.atan2(c[0] - a["pos"][0], c[2] - a["pos"][1])))
 
-story = {"audio": "audio/narration.wav", "width": 1080, "height": 1920, "names": [], "sfx": [], "shots": shots}
+story = {"audio": "audio/order3am_mix.wav", "width": 1080, "height": 1920, "names": [], "sfx": [], "shots": shots}
 json.dump(story, open(os.path.join(HERE, "story.json"), "w"), ensure_ascii=False, indent=1)
 print(len(shots), "shots")

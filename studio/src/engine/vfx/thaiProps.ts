@@ -137,7 +137,7 @@ vfx.add("jokBag", (p) => placed(p, (g) => {
 vfx.add("coinBag", (p) => placed(p, (g) => {
   const plastic = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.3, transparent: true, opacity: 0.35, depthWrite: false });
   box(g, [0.6, 0.7, 0.4], [0, 0.35, 0], plastic);
-  const coin = std("#c8ccd2", { metalness: 0.85, roughness: 0.3 });
+  const coin = std("#e4e6ea", { metalness: 0.25, roughness: 0.35 });
   const n = p.short ? 9 : 16;
   for (let i = 0; i < n; i++) cyl(g, 0.11, 0.03, [((i * 37) % 5 - 2) * 0.1, 0.06 + Math.floor(i / 5) * 0.08, ((i * 13) % 3 - 1) * 0.1], coin, [((i * 7) % 5) * 0.2, 0, ((i * 11) % 7) * 0.15], 14);
   if (p.hang) cyl(g, 0.015, p.hang, [0, 0.7 + p.hang / 2, 0], std("#d8d0c0"), [0, 0, 0], 4);
@@ -256,7 +256,7 @@ vfx.add("bowl", (p) => placed(p, (g) => {
 
 /** A few one-baht coins lying in a row (a tip): `count`. */
 vfx.add("coins", (p) => placed(p, (g) => {
-  const coin = std("#c8ccd2", { metalness: 0.85, roughness: 0.3 });
+  const coin = std("#e4e6ea", { metalness: 0.25, roughness: 0.35 });
   const n = p.count ?? 5;
   for (let i = 0; i < n; i++) cyl(g, 0.22, 0.05, [(i - (n - 1) / 2) * 0.5, 0.025 + (i % 2) * 0.01, (i % 2) * 0.12], coin, [0, 0, 0], 20);
 }));

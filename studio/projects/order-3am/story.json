@@ -1,5 +1,5 @@
 {
- "audio": "audio/narration.wav",
+ "audio": "audio/order3am_mix.wav",
  "width": 1080,
  "height": 1920,
  "names": [],
@@ -65,7 +65,13 @@
      "rotX": -6
     }
    ],
-   "motionBlur": "off"
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "01_order",
@@ -125,7 +131,13 @@
      "rotX": -4
     }
    ],
-   "motionBlur": "off"
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "bell_pop",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "02_bag_on_box",
@@ -327,7 +339,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     }
    ],
    "motionBlur": "off",
@@ -459,7 +472,13 @@
      "rotX": 0
     }
    ],
-   "motionBlur": "off"
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "07_bell",
@@ -528,7 +547,13 @@
      0
     ],
     "extent": 24
-   }
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "08_misspelt",
@@ -614,7 +639,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     },
     {
      "type": "motorbike",
@@ -738,7 +764,14 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "10_seen_a_lot",
@@ -934,7 +967,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     }
    ],
    "motionBlur": "off",
@@ -1014,7 +1048,13 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "13_parked_back",
@@ -1221,7 +1261,13 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "16_misted",
@@ -1357,7 +1403,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     }
    ],
    "motionBlur": "off",
@@ -1368,7 +1415,13 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "18_money_bag",
@@ -1435,7 +1488,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     }
    ],
    "motionBlur": "off",
@@ -1513,7 +1567,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     }
    ],
    "motionBlur": "off",
@@ -1591,7 +1646,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     }
    ],
    "motionBlur": "off",
@@ -1602,7 +1658,13 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "money",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "21_exact",
@@ -1696,7 +1758,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     }
    ],
    "motionBlur": "off",
@@ -1803,7 +1866,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     }
    ],
    "motionBlur": "off",
@@ -1970,7 +2034,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     }
    ],
    "motionBlur": "off",
@@ -2000,7 +2065,7 @@
      "character": "mom",
      "pos": [
       10.3,
-      -0.4
+      -0.8
      ],
      "yaw": -90,
      "clips": [
@@ -2023,8 +2088,8 @@
     {
      "character": "dadHome",
      "pos": [
-      8.0,
-      1.6
+      8.6,
+      2.0
      ],
      "yaw": -120,
      "clips": [
@@ -2043,15 +2108,15 @@
       {
        "f": 0,
        "pos": [
-        9.2,
-        0.8
+        8.6,
+        2.0
        ]
       },
       {
        "f": 50,
        "pos": [
-        7.0,
-        2.6
+        6.4,
+        3.8
        ]
       }
      ]
@@ -2063,27 +2128,27 @@
      {
       "u": 0,
       "pos": [
-       -1.5,
-       5.6,
-       6.5
+       -3.0,
+       6.0,
+       8.0
       ],
       "target": [
-       9.3,
+       8.8,
        3.6,
-       0.6
+       0.8
       ]
      },
      {
       "u": 1,
       "pos": [
-       -0.42,
-       5.4,
-       5.91
+       -1.82,
+       5.76,
+       7.28
       ],
       "target": [
-       9.3,
+       8.8,
        3.6,
-       0.6
+       0.8
       ],
       "ease": "linear"
      }
@@ -2180,7 +2245,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     },
     {
      "type": "jokBag",
@@ -2288,7 +2354,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     },
     {
      "type": "jokBag",
@@ -2375,7 +2442,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     }
    ],
    "motionBlur": "off",
@@ -2386,7 +2454,15 @@
      0
     ],
     "extent": 50
-   }
+   },
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "at": 0,
+     "dur": 2.7,
+     "gain": -5
+    }
+   ]
   },
   {
    "id": "29_two_months",
@@ -2534,7 +2610,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     },
     {
      "type": "motorbike",
@@ -2622,6 +2699,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     }
    ],
@@ -2633,7 +2711,13 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "click",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "32_note_attached",
@@ -2701,6 +2785,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -2785,7 +2870,13 @@
      "rotX": 0
     }
    ],
-   "motionBlur": "off"
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "34_last_night",
@@ -2921,7 +3012,13 @@
      0
     ],
     "extent": 24
-   }
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "36_what_adult",
@@ -3012,6 +3109,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     }
    ],
@@ -3112,6 +3210,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -3222,6 +3321,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -3329,6 +3429,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -3417,6 +3518,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -3438,7 +3540,13 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "click",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "41_waits",
@@ -3528,6 +3636,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -3558,7 +3667,15 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    }
+   ]
   },
   {
    "id": "42_0310",
@@ -3620,7 +3737,13 @@
      "rotX": -6
     }
    ],
-   "motionBlur": "off"
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "43_door_opens",
@@ -3691,6 +3814,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -3711,7 +3835,19 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "riser",
+     "at": 0,
+     "lead": 1.84,
+     "gain": -3
+    },
+    {
+     "type": "click",
+     "at": 4
+    }
+   ]
   },
   {
    "id": "44_man_out",
@@ -3817,6 +3953,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -3925,6 +4062,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -4029,6 +4167,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -4118,6 +4257,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -4138,7 +4278,13 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "camera_shutter",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "48_takes_jok",
@@ -4228,6 +4374,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -4338,6 +4485,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -4449,6 +4597,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -4540,6 +4689,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     }
    ],
@@ -4551,7 +4701,14 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "click",
+     "at": 6,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "52_small_boy",
@@ -4641,6 +4798,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     }
    ],
@@ -4736,6 +4894,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     }
    ],
@@ -4857,6 +5016,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     }
    ],
@@ -4973,6 +5133,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     }
    ],
@@ -5072,6 +5233,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     }
    ],
@@ -5098,16 +5260,36 @@
      "kitchenLit": true
     }
    },
-   "actors": [],
+   "actors": [
+    {
+     "character": "kid",
+     "pos": [
+      4.6,
+      1.5
+     ],
+     "yaw": 200,
+     "scale": 0.72,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "look": [
+      0.0,
+      0.05
+     ]
+    }
+   ],
    "camera": {
     "fov": 47,
     "keys": [
      {
       "u": 0,
       "pos": [
-       0.0,
-       5.0,
-       3.2
+       5.6,
+       6.4,
+       5.0
       ],
       "target": [
        3.0,
@@ -5118,9 +5300,9 @@
      {
       "u": 1,
       "pos": [
-       0.42,
-       4.636,
-       2.556
+       5.288,
+       5.92,
+       4.232
       ],
       "target": [
        3.0,
@@ -5151,6 +5333,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     }
    ],
@@ -5246,6 +5429,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     }
    ],
@@ -5257,7 +5441,13 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "59_back_inside",
@@ -5366,6 +5556,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     }
    ],
@@ -5471,6 +5662,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -5492,7 +5684,13 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "camera_shutter",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "61_jobless",
@@ -5587,6 +5785,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     },
     {
@@ -5702,6 +5901,7 @@
       -3.05
      ],
      "hang": 0.35,
+     "scale": 1.3,
      "short": true
     }
    ],
@@ -5844,7 +6044,13 @@
      0
     ],
     "extent": 24
-   }
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "64_night_shift",
@@ -5971,7 +6177,7 @@
      "faces": [
       {
        "f": 0,
-       "v": "eyesClosedTalk"
+       "v": "deadpan"
       }
      ],
      "y": -0.4,
@@ -6032,7 +6238,14 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "66_ten_metres",
@@ -6259,7 +6472,8 @@
       1.95,
       -3.05
      ],
-     "hang": 0.35
+     "hang": 0.35,
+     "scale": 1.3
     }
    ],
    "motionBlur": "off",
@@ -6806,7 +7020,13 @@
      0
     ],
     "extent": 50
-   }
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "75_no_orders",
@@ -6867,7 +7087,13 @@
      "rotX": -6
     }
    ],
-   "motionBlur": "off"
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "76_orders_himself",
@@ -6973,7 +7199,13 @@
      -2
     ],
     "extent": 30
-   }
+   },
+   "sfx": [
+    {
+     "type": "click",
+     "at": 4
+    }
+   ]
   },
   {
    "id": "77_one_bowl",
@@ -7170,27 +7402,27 @@
      {
       "u": 0,
       "pos": [
-       0.9,
-       4.0,
-       1.6
+       1.5,
+       3.5,
+       0.6
       ],
       "target": [
-       2.3,
-       3.0,
-       -1.2
+       2.05,
+       3.05,
+       -0.95
       ]
      },
      {
       "u": 1,
       "pos": [
-       1.124,
-       3.84,
-       1.152
+       1.577,
+       3.437,
+       0.383
       ],
       "target": [
-       2.3,
-       3.0,
-       -1.2
+       2.05,
+       3.05,
+       -0.95
       ],
       "ease": "linear"
      }
@@ -7207,7 +7439,7 @@
      "text": "ลูกคุณสั่งให้ทุกคืน",
      "adult": true,
      "upright": true,
-     "w": 0.7,
+     "w": 0.9,
      "rotY": 20
     }
    ],
@@ -7736,7 +7968,13 @@
      0
     ],
     "extent": 24
-   }
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "87_order_same_house",
@@ -7802,7 +8040,13 @@
      "rotX": -6
     }
    ],
-   "motionBlur": "off"
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "bell_pop",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "88_seven_pm",
@@ -8165,7 +8409,13 @@
      0
     ],
     "extent": 24
-   }
+   },
+   "sfx": [
+    {
+     "type": "bell_pop",
+     "at": 5
+    }
+   ]
   },
   {
    "id": "93_dad_opens",
@@ -8596,7 +8846,13 @@
      0
     ],
     "extent": 24
-   }
+   },
+   "sfx": [
+    {
+     "type": "money",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "98_under_the_note",
@@ -8721,7 +8977,13 @@
      "rotX": 0
     }
    ],
-   "motionBlur": "off"
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "100_misspelt_again",
@@ -8818,7 +9080,13 @@
      0
     ],
     "extent": 24
-   }
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 0
+    }
+   ]
   }
  ]
 }
