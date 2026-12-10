@@ -1,0 +1,1012 @@
+[
+ {
+  "n": 1,
+  "id": "00_clock",
+  "t": 0,
+  "dur": 1.13,
+  "line": "ทุกคืนตีสาม",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 2,
+  "id": "01_order",
+  "t": 1.13,
+  "dur": 2,
+  "line": "ผมได้ออเดอร์เดิม.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 3,
+  "id": "02_bag_on_box",
+  "t": 3.13,
+  "dur": 1.17,
+  "line": "โจ๊กหมูหนึ่งถ้วย.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 4,
+  "id": "03_items",
+  "t": 4.3,
+  "dur": 1.57,
+  "line": "ใส่ไข่. ไม่ใส่ขิง.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 5,
+  "id": "04_same_house",
+  "t": 5.87,
+  "dur": 1.53,
+  "line": "ส่งบ้านหลังเดิม.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 6,
+  "id": "05_note_field",
+  "t": 7.4,
+  "dur": 1.1,
+  "line": "แล้วมีโน้ตเขียนว่า",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 7,
+  "id": "06_note",
+  "t": 8.5,
+  "dur": 2.13,
+  "line": "\"ห้ามกดกิ่ง. วางไว้ที่รถ.\"",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 8,
+  "id": "07_bell",
+  "t": 10.63,
+  "dur": 0.63,
+  "line": "กริ่ง",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 20 %"
+ },
+ {
+  "n": 9,
+  "id": "08_misspelt",
+  "t": 11.27,
+  "dur": 1.23,
+  "line": "สะกดผิด.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 10,
+  "id": "09_rides",
+  "t": 12.5,
+  "dur": 1.43,
+  "line": "ผมขับไรเดอร์มาห้าปี.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 11,
+  "id": "10_seen_a_lot",
+  "t": 13.93,
+  "dur": 1.93,
+  "line": "ออเดอร์แปลกๆ เจอมาเยอะ.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 12,
+  "id": "11_three_things",
+  "t": 15.87,
+  "dur": 1.37,
+  "line": "แต่อันนี้แปลกสามอย่าง.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 13,
+  "id": "12_one_car",
+  "t": 17.23,
+  "dur": 1.13,
+  "line": "หนึ่ง.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 14,
+  "id": "13_parked_back",
+  "t": 18.37,
+  "dur": 2.27,
+  "line": "รถคันนั้นจอดอยู่ในซอยหลังบ้าน",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 15,
+  "id": "14_never_moves",
+  "t": 20.63,
+  "dur": 1,
+  "line": "ไม่เคยขยับ.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 16,
+  "id": "15_two_glass",
+  "t": 21.63,
+  "dur": 0.77,
+  "line": "สอง.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 17,
+  "id": "16_misted",
+  "t": 22.4,
+  "dur": 1.87,
+  "line": "กระจกรถเป็นฝ้าจากข้างใน.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 18,
+  "id": "17_three_mirror",
+  "t": 24.27,
+  "dur": 0.77,
+  "line": "สาม.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 19,
+  "id": "18_money_bag",
+  "t": 25.03,
+  "dur": 1.6,
+  "line": "เงินค่าโจ๊ก ใส่ถุงพลาสติก",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 16 %"
+ },
+ {
+  "n": 20,
+  "id": "19_tied_mirror",
+  "t": 26.63,
+  "dur": 1.53,
+  "line": "ผูกไว้ที่กระจกข้าง.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 21,
+  "id": "20_all_coins",
+  "t": 28.17,
+  "dur": 1.27,
+  "line": "เหรียญบาทล้วน.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 16 %"
+ },
+ {
+  "n": 22,
+  "id": "21_exact",
+  "t": 29.43,
+  "dur": 2.2,
+  "line": "นับแล้วพอดีเป๊ะ ทุกคืน.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 23,
+  "id": "22_three_guesses",
+  "t": 31.63,
+  "dur": 1.13,
+  "line": "ผมเดาไว้สามแบบ.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 24,
+  "id": "23_ghost",
+  "t": 32.77,
+  "dur": 0.83,
+  "line": "ผี.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 25,
+  "id": "24_debtor",
+  "t": 33.6,
+  "dur": 0.97,
+  "line": "คนหนีหนี้.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 26,
+  "id": "25_kicked_out",
+  "t": 34.57,
+  "dur": 1.97,
+  "line": "หรือผัวโดนเมียไล่ออกจากบ้าน.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 27,
+  "id": "26_didnt_ask",
+  "t": 36.53,
+  "dur": 0.83,
+  "line": "ผมไม่ได้ถาม.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 28,
+  "id": "27_just_drop",
+  "t": 37.37,
+  "dur": 0.9,
+  "line": "ผมแค่วางโจ๊ก แล้วไป.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 29,
+  "id": "28_one_month",
+  "t": 38.27,
+  "dur": 1.83,
+  "line": "หนึ่งเดือน.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 30,
+  "id": "29_two_months",
+  "t": 40.1,
+  "dur": 0.87,
+  "line": "สองเดือน.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 31,
+  "id": "30_one_night",
+  "t": 40.97,
+  "dur": 1.03,
+  "line": "จนคืนหนึ่ง",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 32,
+  "id": "31_short",
+  "t": 42,
+  "dur": 1.97,
+  "line": "เงินในถุงขาดไปสามบาท.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 16 %"
+ },
+ {
+  "n": 33,
+  "id": "32_note_attached",
+  "t": 43.97,
+  "dur": 1.13,
+  "line": "มีโน้ตแนบมาด้วย.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 34,
+  "id": "33_sorry",
+  "t": 45.1,
+  "dur": 2.23,
+  "line": "\"ขอโทษครับ. กะปุกหมดแล้ว.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 35,
+  "id": "34_last_night",
+  "t": 47.33,
+  "dur": 0.9,
+  "line": "คืนนี้คืนสุดท้าย.\"",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 36,
+  "id": "35_piggy",
+  "t": 48.23,
+  "dur": 1.47,
+  "line": "กะปุก.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 37,
+  "id": "36_what_adult",
+  "t": 49.7,
+  "dur": 2.13,
+  "line": "ผู้ใหญ่ที่ไหนจ่ายค่าโจ๊กด้วยกะปุกออมสิน.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 38,
+  "id": "37_that_night",
+  "t": 51.83,
+  "dur": 1.37,
+  "line": "คืนนั้น",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 39,
+  "id": "38_drop_again",
+  "t": 53.2,
+  "dur": 1,
+  "line": "ผมวางโจ๊ก",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 40,
+  "id": "39_and_stayed",
+  "t": 54.2,
+  "dur": 1,
+  "line": "แล้วไม่ไป.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 41,
+  "id": "40_lights_off",
+  "t": 55.2,
+  "dur": 1.07,
+  "line": "ผมดับไฟรถ.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 16 %"
+ },
+ {
+  "n": 42,
+  "id": "41_waits",
+  "t": 56.27,
+  "dur": 1.63,
+  "line": "นั่งรออยู่ปากซอย.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 43,
+  "id": "42_0310",
+  "t": 57.9,
+  "dur": 1.33,
+  "line": "ตีสามสิบนาที",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 44,
+  "id": "43_door_opens",
+  "t": 59.23,
+  "dur": 1.03,
+  "line": "ประตูรถเปิด.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 45,
+  "id": "44_man_out",
+  "t": 60.27,
+  "dur": 1.27,
+  "line": "ผู้ชายคนหนึ่งออกมา.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 46,
+  "id": "45_shirt",
+  "t": 61.53,
+  "dur": 0.93,
+  "line": "ใส่เสื้อเชิ้ต.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 16 %"
+ },
+ {
+  "n": 47,
+  "id": "46_tie",
+  "t": 62.47,
+  "dur": 1.1,
+  "line": "ผูกเนกไท. ตอนตีสาม.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 16 %"
+ },
+ {
+  "n": 48,
+  "id": "47_badge",
+  "t": 63.57,
+  "dur": 3.13,
+  "line": "บนคอนโซลมีบัตรพนักงานวางอยู่. สายคล้องขาด.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 20 %"
+ },
+ {
+  "n": 49,
+  "id": "48_takes_jok",
+  "t": 66.7,
+  "dur": 1.97,
+  "line": "เขาหยิบโจ๊ก.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 50,
+  "id": "49_looks_around",
+  "t": 68.67,
+  "dur": 1.2,
+  "line": "มองซ้ายมองขวา.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 51,
+  "id": "50_eats_in_car",
+  "t": 69.87,
+  "dur": 0.53,
+  "line": "แล้วกินอยู่ในรถ.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 52,
+  "id": "51_back_door",
+  "t": 70.4,
+  "dur": 2.47,
+  "line": "แล้วประตูหลังบ้านก็แง้มออก.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 53,
+  "id": "52_small_boy",
+  "t": 72.87,
+  "dur": 1.07,
+  "line": "เด็กผู้ชายตัวเล็กๆ",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 54,
+  "id": "53_pyjamas",
+  "t": 73.93,
+  "dur": 0.73,
+  "line": "ใส่ชุดนอน",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 55,
+  "id": "54_sneaks_out",
+  "t": 74.67,
+  "dur": 1.2,
+  "line": "ย่องออกมา.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 56,
+  "id": "55_not_for_dad",
+  "t": 75.87,
+  "dur": 1.23,
+  "line": "ไม่ได้มาหาพ่อ.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 57,
+  "id": "56_checks_bag",
+  "t": 77.1,
+  "dur": 1.93,
+  "line": "แค่มาดูว่าถุงโจ๊กหายไปรึยัง.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 58,
+  "id": "57_gone",
+  "t": 79.03,
+  "dur": 1,
+  "line": "พอเห็นว่าหาย",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 59,
+  "id": "58_smiles",
+  "t": 80.03,
+  "dur": 0.87,
+  "line": "เขาก็ยิ้ม.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 60,
+  "id": "59_back_inside",
+  "t": 80.9,
+  "dur": 1.63,
+  "line": "แล้วย่องกลับเข้าบ้าน.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 61,
+  "id": "60_understood",
+  "t": 82.53,
+  "dur": 1.33,
+  "line": "ตอนนั้นผมถึงเข้าใจ.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 62,
+  "id": "61_jobless",
+  "t": 83.87,
+  "dur": 1,
+  "line": "พ่อตกงาน.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 63,
+  "id": "62_told_no_one",
+  "t": 84.87,
+  "dur": 1.13,
+  "line": "ไม่กล้าบอกใคร.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 16 %"
+ },
+ {
+  "n": 64,
+  "id": "63_morning_tie",
+  "t": 86,
+  "dur": 1.9,
+  "line": "ตอนเช้าผูกเนกไทออกจากบ้าน.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 65,
+  "id": "64_night_shift",
+  "t": 87.9,
+  "dur": 1.73,
+  "line": "ตอนกลางคืนบอกว่าเข้ากะดึก.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 66,
+  "id": "65_sleeps_in_car",
+  "t": 89.63,
+  "dur": 1.23,
+  "line": "แล้วมานอนในรถ",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 67,
+  "id": "66_ten_metres",
+  "t": 90.87,
+  "dur": 2.07,
+  "line": "ห่างจากบ้านตัวเองไม่ถึงสิบเมตร.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 68,
+  "id": "67_nobody_knows",
+  "t": 92.93,
+  "dur": 1.57,
+  "line": "คนในบ้านไม่มีใครรู้.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 69,
+  "id": "68_except_one",
+  "t": 94.5,
+  "dur": 1.17,
+  "line": "ยกเว้นคนเดียว.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 16 %"
+ },
+ {
+  "n": 70,
+  "id": "69_dad_doesnt_know",
+  "t": 95.67,
+  "dur": 1.33,
+  "line": "และพ่อไม่รู้ด้วยซ้ำ",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 71,
+  "id": "70_who_ordered",
+  "t": 97,
+  "dur": 1.73,
+  "line": "ว่าโจ๊กทุกคืนมาจากใคร.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 72,
+  "id": "71_two_months",
+  "t": 98.73,
+  "dur": 1.1,
+  "line": "สองเดือน.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 73,
+  "id": "72_two_people",
+  "t": 99.83,
+  "dur": 0.97,
+  "line": "สองคน.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 74,
+  "id": "73_either_side",
+  "t": 100.8,
+  "dur": 1.93,
+  "line": "แอบกันอยู่คนละฝั่งกำแพง.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 75,
+  "id": "74_next_night",
+  "t": 102.73,
+  "dur": 1.03,
+  "line": "คืนต่อมา",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 76,
+  "id": "75_no_orders",
+  "t": 103.77,
+  "dur": 1,
+  "line": "ไม่มีออเดอร์.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 77,
+  "id": "76_orders_himself",
+  "t": 104.77,
+  "dur": 1.13,
+  "line": "แต่ผมสั่งโจ๊กเอง.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 78,
+  "id": "77_one_bowl",
+  "t": 105.9,
+  "dur": 0.83,
+  "line": "หนึ่งถ้วย.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 79,
+  "id": "78_to_the_car",
+  "t": 106.73,
+  "dur": 1.03,
+  "line": "ไปวางที่รถ.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 80,
+  "id": "79_on_the_bag",
+  "t": 107.77,
+  "dur": 1,
+  "line": "บนถุง",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 16 %"
+ },
+ {
+  "n": 81,
+  "id": "80_one_line",
+  "t": 108.77,
+  "dur": 1.57,
+  "line": "ผมเขียนไว้บรรทัดเดียว.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 82,
+  "id": "81_your_son",
+  "t": 110.33,
+  "dur": 1.67,
+  "line": "\"ลูกคุณสั่งให้ทุกคืน.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 83,
+  "id": "82_from_night_one",
+  "t": 112,
+  "dur": 1,
+  "line": "ตั้งแต่คืนแรก.\"",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 84,
+  "id": "83_next_night",
+  "t": 113,
+  "dur": 0.7,
+  "line": "คืนถัดมา",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 85,
+  "id": "84_rides_past",
+  "t": 113.7,
+  "dur": 1.77,
+  "line": "ผมขับผ่านซอยนั้น.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 86,
+  "id": "85_car_gone",
+  "t": 115.47,
+  "dur": 0.47,
+  "line": "รถไม่อยู่แล้ว.",
+  "look": "NIGHT_SOI",
+  "set": "thaiSoi",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 87,
+  "id": "86_week_later",
+  "t": 115.93,
+  "dur": 1.43,
+  "line": "หนึ่งอาทิตย์ต่อมา.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 88,
+  "id": "87_order_same_house",
+  "t": 117.37,
+  "dur": 1.93,
+  "line": "มีออเดอร์จากบ้านหลังเดิม.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 89,
+  "id": "88_seven_pm",
+  "t": 119.3,
+  "dur": 1.27,
+  "line": "คราวนี้หนึ่งทุ่ม.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 90,
+  "id": "89_three_bowls",
+  "t": 120.57,
+  "dur": 1.27,
+  "line": "โจ๊กสามถ้วย.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 91,
+  "id": "90_adult_hand",
+  "t": 121.83,
+  "dur": 1.13,
+  "line": "โน้ตเป็นลายมือผู้ใหญ่.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 92,
+  "id": "91_ring_the_bell",
+  "t": 122.97,
+  "dur": 1.3,
+  "line": "\"กดกริ่งได้เลยครับ.\"",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 93,
+  "id": "92_i_press",
+  "t": 124.27,
+  "dur": 0.73,
+  "line": "ผมกด.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 94,
+  "id": "93_dad_opens",
+  "t": 125,
+  "dur": 1.27,
+  "line": "พ่อมาเปิดประตู.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 95,
+  "id": "94_no_tie",
+  "t": 126.27,
+  "dur": 1.2,
+  "line": "ไม่ผูกเนกไท.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 96,
+  "id": "95_same_kid",
+  "t": 127.47,
+  "dur": 1.9,
+  "line": "ข้างหลังมีเด็กชุดนอนคนเดิม",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 97,
+  "id": "96_mom_red_eyes",
+  "t": 129.37,
+  "dur": 1.73,
+  "line": "กับแม่ที่ตาแดงๆ.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 98,
+  "id": "97_five_coins",
+  "t": 131.1,
+  "dur": 1.5,
+  "line": "ทิปเป็นเหรียญบาทห้าเหรียญ.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 14 %"
+ },
+ {
+  "n": 99,
+  "id": "98_under_the_note",
+  "t": 132.6,
+  "dur": 2.5,
+  "line": "ใต้โน้ต มีลายมือเด็กเขียนต่อมาอีกบรรทัด.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 100,
+  "id": "99_kid_line",
+  "t": 135.1,
+  "dur": 2.03,
+  "line": "\"ขอบคุณครับ พี่ไรเดอ.\"",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 101,
+  "id": "100_misspelt_again",
+  "t": 137.13,
+  "dur": 1.8,
+  "line": "สะกดผิดเหมือนเดิม.",
+  "look": "DUSK_SOI",
+  "set": "thaiSoi",
+  "camera": "close-up, push-in 8 %"
+ }
+]

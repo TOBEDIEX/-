@@ -151,14 +151,22 @@ vfx.add("note", (p) => placed(p, (g) => {
     c.strokeStyle = "rgba(90,130,200,0.35)"; c.lineWidth = 3; for (let y = 120; y < H; y += 90) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
     c.strokeStyle = "rgba(220,80,80,0.4)"; c.beginPath(); c.moveTo(90, 0); c.lineTo(90, H); c.stroke();
     c.fillStyle = p.ink ?? "#1f3a8a"; c.textBaseline = "alphabetic";
-    const size = p.adult ? 92 : 104;
-    c.font = `${size}px ${p.adult ? "Kanit" : "Sriracha"}, sans-serif`;
+    // the writing fills the sheet: font sized so the longest line spans ~78% of it, the block centred vertically
+    const fam = p.adult ? "Kanit" : "Sriracha", wt = p.adult ? "600 " : "", kid = p.childText ? String(p.childText).split("\n") : [];
+    const all = lines.length + kid.length;
+    c.font = `${wt}100px ${fam}, sans-serif`;
+    let widest = Math.max(1, ...lines.map((l) => c.measureText(l).width));
+    c.font = "100px Sriracha, sans-serif";
+    widest = Math.max(widest, ...kid.map((l) => c.measureText(l).width));
+    const size = Math.min(200, (100 * 800) / widest, H / (all * 1.38 + 0.3)), step = size * 1.38;
+    const y0 = (H - all * step) / 2 + size * 1.0;
+    c.font = `${wt}${size}px ${fam}, sans-serif`;
     lines.forEach((l, i) => {
-      c.save(); c.translate(130, 200 + i * 150); c.rotate(p.adult ? 0 : (i % 2 ? 0.02 : -0.025)); c.fillText(l, 0, 0); c.restore();
+      c.save(); c.translate(130, y0 + i * step); c.rotate(p.adult ? 0 : (i % 2 ? 0.02 : -0.025)); c.fillText(l, 0, 0); c.restore();
     });
-    if (p.childText) {                                                 // a child's line added underneath
-      c.fillStyle = p.childInk ?? "#c0262d"; c.font = "92px Sriracha, sans-serif";
-      String(p.childText).split("\n").forEach((l, i) => { c.save(); c.translate(150, 200 + (lines.length + i) * 150 + 20); c.rotate(-0.03); c.fillText(l, 0, 0); c.restore(); });
+    if (kid.length) {                                                  // a child's line added underneath
+      c.fillStyle = p.childInk ?? "#c0262d"; c.font = `${size}px Sriracha, sans-serif`;
+      kid.forEach((l, i) => { c.save(); c.translate(140, y0 + (lines.length + i) * step); c.rotate(-0.03); c.fillText(l, 0, 0); c.restore(); });
     }
   });
   const w = p.w ?? 1.4, m = new THREE.Mesh(new THREE.PlaneGeometry(w, (w * H) / W), std("#ffffff", { map: tex, roughness: 0.9, side: THREE.DoubleSide }));

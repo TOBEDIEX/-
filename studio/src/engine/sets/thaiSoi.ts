@@ -264,7 +264,7 @@ export const buildThaiSoi = (scene: THREE.Scene, p: ThaiSoiParams, seed: number)
         fx.push({ object: new THREE.Group(), update: (f) => { const u = Math.min(1, Math.max(0, (f - f0) / Math.max(1, f1 - f0))); hinge.rotation.y = -THREE.MathUtils.degToRad(80 * (a + (b - a) * u * u * (3 - 2 * u))); } });
       }
       if (Math.max(house.backDoor, house.backDoorTo ?? 0) > 0) {                                                    // light from the open door
-        const spill = new THREE.PointLight("#ffd8a8", 12, 10, 1.6); spill.position.set(9, 2, hz); root.add(spill);
+        const spill = new THREE.PointLight("#ffd8a8", 5, 10, 1.6); spill.position.set(9, 2, hz); root.add(spill);
       }
       // kitchen window on the house wall, seen over the fence
       const kw = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.8), new THREE.MeshStandardMaterial({

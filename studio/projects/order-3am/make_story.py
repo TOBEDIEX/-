@@ -39,7 +39,7 @@ def actor(ch, pos, yaw=0, clips=None, faces=None, **kw):
 
 
 def car(fog=1.0, **kw):
-    return {"type": "car", "pos": [CAR[0], 0, CAR[1]], "rotY": 0, "color": "#8c9196", "fog": fog, **kw}
+    return {"type": "car", "pos": [CAR[0], 0, CAR[1]], "rotY": 0, "color": "#3e4a5a", "fog": fog, **kw}
 
 
 def night_back(cue, sid, camera, actors=(), vfx=(), coin=True, bag=False, carOn=True, fog=1.0, house=None, carKw=None, **kw):
@@ -323,6 +323,134 @@ front(111, "100_misspelt_again", face_cam([6.2, 4.7, 4.0], 230, 7.8, push=0.08),
       actors=[actor("rider", (6.2, 4.0), 230, [("holdOut", 2)], [(0, "dotSmile"), (24, "laugh")])],
       vfx=[{"type": "note", "pos": [5.2, 3.0, 3.1], "text": "ขอบคุณมากครับ", "adult": True, "childText": "ขอบคุณครับ\nพี่ไรเดอ",
             "upright": True, "w": 0.9, "rotY": 230 - 180, "rotX": -25}])
+
+# ================================================================ fixes after storyboard pass 1
+def by(sid):
+    return next(x for x in shots if x["id"] == sid)
+
+def setc(sid, pos, target, push=0.1, **kw):
+    by(sid)["camera"] = {**cam(pos, target, push), **kw}
+
+NOTE_DIST = 3.6
+for x in shots:                                   # notes were cropped: back the camera off so the whole sheet fits
+    v = x["vfx"]
+    if len(v) == 1 and v[0]["type"] == "note" and x["actors"] == [] and v[0].get("upright"):
+        o = v[0]["pos"]; k = x["camera"]["keys"]
+        k[0]["pos"] = [o[0] + 0.15, o[1] + 0.1, o[2] + NOTE_DIST]
+        k[1]["pos"] = [o[0] + 0.14, o[1] + 0.1, o[2] + NOTE_DIST * 0.88]
+
+# 07: the bell -> a tight push on the misspelt word
+by("07_bell").update({k: by("06_note")[k] for k in ("set", "look", "setParams", "vfx")})
+setc("07_bell", [-1.45, 4.05, 25.6], [-1.45, 4.05, 24.0], 0.2)
+
+setc("02_bag_on_box", [-0.4, 6.6, 7.4], [-1.6, 4.0, 1.9], 0.12)
+setc("77_one_bowl", [-2.8, 6.4, 7.0], [-1.6, 4.0, 1.9], 0.14)
+setc("14_never_moves", [-3.2, 1.3, -0.6], [3.5, 1.6, -5.0], 0.12)
+setc("15_two_glass", [-4.5, 4.4, -1.0], [3.0, 3.6, -5.2], 0.1)
+setc("16_misted", [-2.4, 4.2, -3.0], [2.5, 3.6, -5.0], 0.16)
+setc("18_money_bag", [-1.6, 3.0, -1.0], [1.15, 2.4, -3.05], 0.16)
+setc("19_tied_mirror", [-1.4, 3.8, -4.2], [1.15, 2.7, -3.05], 0.14)
+for sid in ("20_all_coins", "31_short"):
+    setc(sid, [-0.7, 2.7, -1.9], [1.15, 2.3, -3.05], 0.16)
+by("23_ghost").pop("lookOverrides", None)
+setc("23_ghost", [-3.0, 2.2, 2.5], [4.0, 3.0, -5.0], 0.2, roll=12)
+setc("25_kicked_out", [-1.5, 5.6, 6.5], [9.3, 3.6, 0.6], 0.1)
+for sid, cpos in (("27_just_drop", [2.0, 5.0, 6.0]), ("38_drop_again", [3.6, 5.2, 4.0]), ("78_to_the_car", [1.0, 5.4, 6.4])):
+    setc(sid, cpos, [1.3, 3.6, -1.4], 0.12)
+    by(sid)["actors"][0]["yaw"] = 60
+by("30_one_night")["actors"][0].update({"yaw": 170, "look": [0.045, 0.03]})
+by("30_one_night")["camera"] = face_cam(RIDER_HEAD(0.0, -1.9), 200, 7.8)
+setc("32_note_attached", [-0.9, 3.0, -1.6], [1.0, 2.1, -3.0], 0.14)
+setc("35_piggy", [7.4, 3.0, 6.6], [10.4, 1.7, 2.4], 0.14)
+setc("37_that_night", [-3.0, 4.6, 9.5], [-1.6, 3.6, 18.0], 0.12)
+setc("40_lights_off", [-2.7, 3.5, 21.0], [-2.0, 3.0, 23.8], 0.16)
+setc("41_waits", [-4.6, 7.2, 32.5], [3.0, 2.6, -4.0], 0.1)
+
+# dad stands clear of the open door (the door sweeps out to about (-0.5, -3.75))
+DAD = (0.0, -2.0)
+by("44_man_out")["actors"][0].update({"pos": [0.9, -2.9], "path": [{"f": 0, "pos": [0.9, -2.9]}, {"f": 34, "pos": list(DAD)}], "yaw": "cam"})
+setc("44_man_out", [-4.0, 4.8, 3.5], [0.3, 3.8, -2.3], 0.12)
+for sid, cpos, tgt in (("45_shirt", [-2.4, 4.2, 1.8], [0.0, 3.5, -2.0]), ("46_tie", [-1.0, 3.9, 0.3], [0.0, 3.5, -2.0])):
+    by(sid)["actors"][0].update({"pos": list(DAD), "yaw": "cam"})
+    setc(sid, cpos, tgt, 0.16)
+for sid in ("48_takes_jok", "49_looks_around"):
+    by(sid)["actors"][0]["pos"] = [0.6, -0.6]
+by("48_takes_jok")["actors"][0]["yaw"] = 112
+setc("48_takes_jok", [0.6, 5.0, 6.6], [1.4, 3.6, -1.0], 0.12)
+by("49_looks_around")["camera"] = face_cam([0.6, 4.7, -0.6], 300, 7.8)
+by("49_looks_around")["actors"][0]["yaw"] = 300
+
+# the kid: softer door light, faces in frame
+setc("52_small_boy", [2.6, 3.8, 5.6], [6.3, 3.3, 0.4], 0.12)
+by("52_small_boy")["actors"][0]["yaw"] = "cam"
+setc("53_pyjamas", [1.6, 3.8, 5.4], [6.0, 2.6, 0.3], 0.12)
+by("53_pyjamas")["actors"][0]["yaw"] = "cam"
+setc("54_sneaks_out", [0.4, 4.2, 7.0], [5.4, 2.4, 1.0], 0.1)
+setc("55_not_for_dad", [-1.5, 5.6, 7.0], [4.0, 2.6, -2.0], 0.1)
+setc("57_gone", [0.0, 5.0, 3.2], [3.0, 2.4, -1.4], 0.14)
+
+setc("63_morning_tie", [-2.0, 6.0, 9.0], [9.0, 3.6, 0.0], 0.1)
+by("64_night_shift")["actors"][0].update({"pos": [7.4, 2.2], "yaw": "cam"})
+setc("64_night_shift", [3.6, 5.0, 8.0], [9.0, 3.8, 0.6], 0.1)
+by("65_sleeps_in_car").update({"vfx": [car(0.3, doorOpen=1)]})
+setc("65_sleeps_in_car", [-5.5, 4.6, -5.6], [2.8, 3.5, -4.7], 0.12)
+setc("66_ten_metres", [-8.0, 16.0, 14.0], [9.0, 1.0, -3.0], 0.1)
+setc("69_dad_doesnt_know", [-4.6, 4.4, -2.4], [2.8, 3.5, -4.7], 0.12)
+by("70_who_ordered").update({"vfx": [{"type": "piggy", "pos": [10.4, 1.2, 2.4], "rotY": -110}]})
+by("70_who_ordered")["actors"][0].update({"pos": [9.6, 1.0], "yaw": "cam", "clips": [], "look": [0.04, 0.02]})
+setc("70_who_ordered", [5.4, 3.8, 5.2], [9.8, 2.8, 1.6], 0.14)
+# two months / two people / either side of the wall: no top-down (the car roof hides him)
+by("71_two_months")["vfx"] = [car(0.2, doorOpen=1)]
+by("71_two_months")["actors"] = [actor("dad", DRIVER, 0, [("sitEat", 0)], [(0, "worried")], y=-0.4)]
+setc("71_two_months", [-7.0, 6.0, -7.0], [2.8, 3.4, -4.7], 0.1)
+by("72_two_people")["actors"] = [actor("kid", (8.4, -0.2), "cam", faces=[(0, "worried")], look=[-0.04, 0.0])]
+by("72_two_people")["setParams"]["house"]["backDoor"] = 0.7
+setc("72_two_people", [4.6, 3.8, 3.6], [8.2, 3.2, -0.2], 0.12)
+by("73_either_side")["setParams"]["house"]["backDoor"] = 0.7
+by("73_either_side")["vfx"] = [car(0.2, doorOpen=1)]
+setc("73_either_side", [-5.0, 12.0, 9.0], [6.5, 1.5, -2.5], 0.1)
+
+by("79_on_the_bag")["vfx"] = [{"type": "note", "pos": [2.05, 3.05, -0.95], "text": "ลูกคุณสั่งให้ทุกคืน", "adult": True, "upright": True, "w": 0.7, "rotY": 20}]
+setc("79_on_the_bag", [0.9, 4.0, 1.6], [2.3, 3.0, -1.2], 0.16)
+by("80_one_line")["actors"][0].update({"yaw": 200, "clips": [], "look": [0.0, 0.05]})
+by("80_one_line")["camera"] = face_cam(RIDER_HEAD(0.6, -1.4), 200, 7.8)
+
+BOX_TOP = 4.0
+by("89_three_bowls")["vfx"] = [{"type": "motorbike", "pos": [5.6, 0, 6.6], "rotY": 180}] + [
+    {"type": "jokBag", "pos": [5.6 + dx, BOX_TOP, 8.15], "rotY": r, "scale": 0.6} for dx, r in ((-0.68, 12), (0, -8), (0.68, 4))]
+setc("89_three_bowls", [3.6, 6.4, 3.4], [5.6, 4.3, 8.1], 0.14)
+by("92_i_press")["actors"][0]["yaw"] = 80
+setc("92_i_press", [4.6, 3.6, 0.2], [7.1, 2.2, 3.3], 0.16)
+setc("95_same_kid", [2.8, 4.6, 6.0], [9.8, 3.4, 1.6], 0.12)
+by("97_five_coins")["vfx"] = [{"type": "motorbike", "pos": [5.6, 0, 6.6], "rotY": 180},
+    {"type": "note", "pos": [5.6, BOX_TOP + 0.01, 8.15], "text": "ขอบคุณมากครับ", "adult": True, "w": 1.4},
+    {"type": "coins", "pos": [5.6, BOX_TOP + 0.03, 7.75], "count": 5}]
+setc("97_five_coins", [5.6, 6.8, 10.4], [5.6, 4.0, 8.15], 0.16)
+
+# ================================================================ fixes after storyboard pass 2
+OVER_BONNET = [4.6, 5.2, 2.8]
+for sid, tgt in (("27_just_drop", [1.0, 4.0, -1.4]), ("38_drop_again", [1.0, 4.2, -1.2]), ("78_to_the_car", [1.0, 3.9, -1.5]), ("48_takes_jok", [0.8, 4.0, -0.8])):
+    setc(sid, OVER_BONNET, tgt, 0.12)
+    by(sid)["actors"][0]["yaw"] = 60
+setc("12_one_car", [-6.0, 3.6, 9.0], [4.0, 2.2, -5.0], 0.12)
+setc("14_never_moves", [-2.0, 1.2, 6.0], [3.0, 1.2, -2.0], 0.14)
+setc("15_two_glass", [-3.5, 5.5, 4.5], [3.5, 3.6, -4.0], 0.12)
+setc("16_misted", [-4.0, 4.4, -3.4], [2.6, 3.8, -5.0], 0.14)
+setc("55_not_for_dad", [-2.5, 4.6, 9.0], [4.6, 2.6, 0.0], 0.1)
+for sid, cpos in (("65_sleeps_in_car", [2.0, 4.6, 4.0]), ("69_dad_doesnt_know", [3.6, 4.4, 3.5]), ("71_two_months", [5.0, 5.0, 4.0])):
+    by(sid)["vfx"] = [car(0.0, doorOpen=0)]
+    setc(sid, cpos, [2.8, 3.4, -4.7], 0.1)
+setc("66_ten_metres", [-14.0, 22.0, 22.0], [10.0, 1.0, -3.0], 0.1)
+setc("92_i_press", [11.2, 4.4, 7.2], [6.6, 3.4, 3.4], 0.12)
+by("92_i_press")["actors"][0]["yaw"] = 80
+setc("97_five_coins", [5.6, 7.6, 13.4], [5.6, 4.0, 8.0], 0.14)
+
+# characters marked yaw "cam" turn to face the camera's first position
+for x in shots:
+    c = x["camera"]["keys"][0]["pos"]
+    for a in x["actors"]:
+        if a.get("yaw") == "cam":
+            a["yaw"] = round(math.degrees(math.atan2(c[0] - a["pos"][0], c[2] - a["pos"][1])))
 
 story = {"audio": "audio/narration.wav", "width": 1080, "height": 1920, "names": [], "sfx": [], "shots": shots}
 json.dump(story, open(os.path.join(HERE, "story.json"), "w"), ensure_ascii=False, indent=1)
