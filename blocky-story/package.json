@@ -1,0 +1,17 @@
+{
+  "name": "blocky-story",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "render": "node scripts/render.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/kanit": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "type": "module"
+}

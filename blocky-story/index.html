@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Blocky Story</title>
+<style>
+  @font-face { font-family: Kanit; font-weight: 400; src: url(/node_modules/@fontsource/kanit/files/kanit-thai-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: Kanit; font-weight: 800; src: url(/node_modules/@fontsource/kanit/files/kanit-thai-800-normal.woff2) format('woff2'); }
+  @font-face { font-family: KanitLatin; font-weight: 800; src: url(/node_modules/@fontsource/kanit/files/kanit-latin-800-normal.woff2) format('woff2'); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; font-family: Kanit, KanitLatin, sans-serif; }
+  canvas { display: block; }
+  .stroke { color: #fff; -webkit-text-stroke: 10px #111; paint-order: stroke fill; }
+  #hud { position: absolute; top: 120px; left: 36px; font-weight: 800; font-size: 34px;
+         background: rgba(0,0,0,.35); padding: 6px 18px 8px; border-radius: 14px; color: #fff; }
+  #hud b { display: inline-block; color: #ffcf3a; min-width: 1.4em; text-align: center; }
+  #sub { position: absolute; left: 40px; right: 40px; bottom: 330px; text-align: center; opacity: 0; }
+  #who { display: inline-block; font-weight: 800; font-size: 28px; padding: 2px 16px 4px; border-radius: 10px;
+         color: #fff; margin-bottom: 8px; }
+  #txt { display: block; font-weight: 800; font-size: 50px; line-height: 1.25; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+  #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+         justify-content: center; gap: 18px; opacity: 0; text-align: center; }
+  #end .big { font-weight: 800; font-size: 64px; color: #ff7a1a; }
+  #end .small { font-weight: 400; font-size: 34px; color: #ddd; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage">
+  <div id="hud" class="stroke-none">ตกลาวา: <b id="cnt">10</b></div>
+  <div id="sub"><span id="who"></span><span id="txt" class="stroke"></span></div>
+  <div id="fade"></div>
+  <div id="end">
+    <div class="big stroke">ตกลาวาครั้งที่ 11</div>
+    <div class="small">ภาคต่อ: ครั้งที่ 12 เร็วๆ นี้</div>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
