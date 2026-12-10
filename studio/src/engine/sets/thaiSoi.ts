@@ -16,8 +16,9 @@ export type ThaiSoiParams = {
   z0: number; z1: number;
   road: { half: number; color: string };
   shophouses: { x: number; unit: number; lit: number; walls: string[] };
-  poles: { x: number; step: number; z0: number; lampEvery: number; lampLights: number; lampColor: string; lampIntensity: number };
-  house: { z: number; mode: "back" | "front"; backDoor: number; kitchenLit: boolean; porchLit: boolean; wall: string; fence: string } | null;
+  poles: { x: number; step: number; z0: number; lampEvery: number; lampLights: number; lampColor: string; lampIntensity: number; on?: boolean };
+  /** backDoorTo / backDoorF0 / backDoorF1: the back door swings from backDoor to backDoorTo between those local frames */
+  house: { z: number; mode: "back" | "front"; backDoor: number; backDoorTo?: number; backDoorF0?: number; backDoorF1?: number; kitchenLit: boolean; porchLit: boolean; wall: string; fence: string } | null;
   skyline: boolean;
 };
 
@@ -200,12 +201,12 @@ export const buildThaiSoi = (scene: THREE.Scene, p: ThaiSoiParams, seed: number)
     if (k % po.lampEvery === 0) {
       const arm = boxAt(root, [3.4, 0.16, 0.16], [po.x + 1.6, 8.0, z], std("#6a6a6a")); arm.rotation.z = 0.12;
       const head = boxAt(root, [1.0, 0.3, 0.5], [po.x + 3.3, 8.2, z], std("#5a5a5a"));
-      const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.08, 0.36), new THREE.MeshStandardMaterial({ color: "#000000", emissive: new THREE.Color(po.lampColor), emissiveIntensity: 4 }));
+      const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.08, 0.36), new THREE.MeshStandardMaterial({ color: "#000000", emissive: new THREE.Color(po.lampColor), emissiveIntensity: po.on === false ? 0 : 4 }));
       bulb.position.set(po.x + 3.3, 8.02, z); root.add(bulb);
       const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: new THREE.Color(po.lampColor).multiplyScalar(1.4), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
-      glow.scale.setScalar(4); glow.position.set(po.x + 3.3, 7.9, z); root.add(glow);
+      glow.scale.setScalar(4); glow.position.set(po.x + 3.3, 7.9, z); if (po.on !== false) root.add(glow);
       void head;
-      if (lamps < po.lampLights) {
+      if (po.on !== false && lamps < po.lampLights) {
         const light = new THREE.PointLight(po.lampColor, po.lampIntensity, 30, 1.6);
         light.position.set(po.x + 3.3, 7.6, z); root.add(light); lamps++;
       }
@@ -258,7 +259,11 @@ export const buildThaiSoi = (scene: THREE.Scene, p: ThaiSoiParams, seed: number)
       const door = boxAt(hinge, [0.12, 2.6, 2.3], [0, 1.3, -1.15], std("#4a6a5a", { metalness: 0.3, roughness: 0.6 }));
       void door;
       hinge.rotation.y = -THREE.MathUtils.degToRad(80 * house.backDoor);
-      if (house.backDoor > 0) {                                                    // light from the open door
+      if (house.backDoorTo !== undefined) {
+        const a = house.backDoor, b = house.backDoorTo, f0 = house.backDoorF0 ?? 0, f1 = house.backDoorF1 ?? 30;
+        fx.push({ object: new THREE.Group(), update: (f) => { const u = Math.min(1, Math.max(0, (f - f0) / Math.max(1, f1 - f0))); hinge.rotation.y = -THREE.MathUtils.degToRad(80 * (a + (b - a) * u * u * (3 - 2 * u))); } });
+      }
+      if (Math.max(house.backDoor, house.backDoorTo ?? 0) > 0) {                                                    // light from the open door
         const spill = new THREE.PointLight("#ffd8a8", 12, 10, 1.6); spill.position.set(9, 2, hz); root.add(spill);
       }
       // kitchen window on the house wall, seen over the fence

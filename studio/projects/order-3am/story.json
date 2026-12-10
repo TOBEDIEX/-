@@ -1,0 +1,8879 @@
+{
+ "audio": "audio/narration.wav",
+ "width": 1080,
+ "height": 1920,
+ "names": [],
+ "sfx": [],
+ "shots": [
+  {
+   "id": "00_clock",
+   "cue": 0,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.7,
+       26.9
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.871,
+       3.686,
+       26.494
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "phone",
+     "rotY": 0,
+     "mode": "clock",
+     "time": "03:00",
+     "date": "วันอังคาร",
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": -6
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "01_order",
+   "cue": 1,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.7,
+       26.7
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.871,
+       3.686,
+       26.322
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "phone",
+     "rotY": 0,
+     "time": "03:00",
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": -4
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "02_bag_on_box",
+   "cue": 2,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6,
+       5.6,
+       4.8
+      ],
+      "target": [
+       -1.6,
+       4.4,
+       1.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.6,
+       5.42,
+       4.365
+      ],
+      "target": [
+       -1.6,
+       4.4,
+       1.9
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "motorbike",
+     "pos": [
+      -1.6,
+      0,
+      1.5
+     ],
+     "rotY": 180
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      -1.6,
+      4.0,
+      1.9
+     ],
+     "rotY": 15
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "03_items",
+   "cue": 3,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.9,
+       3.95,
+       25.35
+      ],
+      "target": [
+       -1.0,
+       3.95,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.912,
+       3.95,
+       25.188
+      ],
+      "target": [
+       -1.0,
+       3.95,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "phone",
+     "rotY": 0,
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": -4
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "04_same_house",
+   "cue": 5,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.0,
+       14.0,
+       26.0
+      ],
+      "target": [
+       5.0,
+       2.0,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.04,
+       12.56,
+       22.52
+      ],
+      "target": [
+       5.0,
+       2.0,
+       -3.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     0
+    ],
+    "extent": 50
+   }
+  },
+  {
+   "id": "05_note_field",
+   "cue": 6,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.9,
+       3.25,
+       25.3
+      ],
+      "target": [
+       -1.0,
+       3.25,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.912,
+       3.25,
+       25.144
+      ],
+      "target": [
+       -1.0,
+       3.25,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "phone",
+     "rotY": 0,
+     "time": "03:00",
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": -4
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "06_note",
+   "cue": 7,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.9,
+       26.3
+      ],
+      "target": [
+       -1.0,
+       3.8,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.877,
+       3.882,
+       25.886
+      ],
+      "target": [
+       -1.0,
+       3.8,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "note",
+     "text": "ห้ามกดกิ่ง.\nวางไว้ที่รถ",
+     "upright": true,
+     "w": 1.6,
+     "pos": [
+      -1.0,
+      3.8,
+      24.0
+     ],
+     "rotX": 0
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "07_bell",
+   "cue": 9,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.4,
+       2.3,
+       4.6
+      ],
+      "target": [
+       7.4,
+       1.6,
+       3.3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.8,
+       2.16,
+       4.34
+      ],
+      "target": [
+       7.4,
+       1.6,
+       3.3
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "08_misspelt",
+   "cue": 10,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      -0.4,
+      0.4
+     ],
+     "yaw": 205,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ],
+     "look": [
+      0.03,
+      0.01
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.6964224415774543,
+       4.9,
+       -6.66920073888587
+      ],
+      "target": [
+       -0.4,
+       4.7,
+       0.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.367,
+       4.88,
+       -5.962
+      ],
+      "target": [
+       -0.4,
+       4.7,
+       0.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    },
+    {
+     "type": "motorbike",
+     "pos": [
+      -1.6,
+      0,
+      1.5
+     ],
+     "rotY": 180
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "09_rides",
+   "cue": 11,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.5,
+      14.0
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "ride",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "talk": [
+      11,
+      11
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.2,
+       4.2,
+       4.5
+      ],
+      "target": [
+       0.5,
+       3.6,
+       14.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.542,
+       4.116,
+       5.83
+      ],
+      "target": [
+       0.5,
+       3.6,
+       14.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "motorbike",
+     "pos": [
+      0.5,
+      0,
+      14.0
+     ],
+     "rotY": 180,
+     "light": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "10_seen_a_lot",
+   "cue": 12,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.5,
+      14.0
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "ride",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.1677571179402153,
+       4.9,
+       6.670397557869914
+      ],
+      "target": [
+       0.5,
+       4.7,
+       14.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.901,
+       4.88,
+       7.403
+      ],
+      "target": [
+       0.5,
+       4.7,
+       14.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "motorbike",
+     "pos": [
+      0.5,
+      0,
+      14.0
+     ],
+     "rotY": 180,
+     "light": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "11_three_things",
+   "cue": 14,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.0,
+      3.5
+     ],
+     "yaw": 200,
+     "clips": [
+      {
+       "clip": "pointUp",
+       "at": 6
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 14,
+       "v": "worried"
+      }
+     ],
+     "talk": [
+      14,
+      14
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.6677571179402153,
+       4.9,
+       -3.829602442130086
+      ],
+      "target": [
+       0.0,
+       4.7,
+       3.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.401,
+       4.88,
+       -3.097
+      ],
+      "target": [
+       0.0,
+       4.7,
+       3.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "12_one_car",
+   "cue": 15,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       4.2,
+       9.0
+      ],
+      "target": [
+       4.0,
+       2.4,
+       -5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.72,
+       3.984,
+       7.32
+      ],
+      "target": [
+       4.0,
+       2.4,
+       -5.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "13_parked_back",
+   "cue": 16,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.0,
+       11.0,
+       12.0
+      ],
+      "target": [
+       5.0,
+       1.5,
+       -4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.1,
+       10.05,
+       10.4
+      ],
+      "target": [
+       5.0,
+       1.5,
+       -4.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "14_never_moves",
+   "cue": 17,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.6,
+       1.0,
+       -0.6
+      ],
+      "target": [
+       1.75,
+       0.8,
+       -1.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.784,
+       0.968,
+       -0.792
+      ],
+      "target": [
+       1.75,
+       0.8,
+       -1.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "15_two_glass",
+   "cue": 18,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.8,
+       3.6,
+       -2.0
+      ],
+      "target": [
+       2.6,
+       3.2,
+       -4.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.392,
+       3.552,
+       -2.312
+      ],
+      "target": [
+       2.6,
+       3.2,
+       -4.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "16_misted",
+   "cue": 19,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.2,
+       3.4,
+       -3.4
+      ],
+      "target": [
+       1.6,
+       3.2,
+       -4.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.48,
+       3.36,
+       -3.68
+      ],
+      "target": [
+       1.6,
+       3.2,
+       -4.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "17_three_mirror",
+   "cue": 20,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.0,
+       3.6,
+       0.2
+      ],
+      "target": [
+       1.15,
+       2.4,
+       -3.05
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.622,
+       3.456,
+       -0.19
+      ],
+      "target": [
+       1.15,
+       2.4,
+       -3.05
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "18_money_bag",
+   "cue": 21,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.3,
+       2.5,
+       -1.9
+      ],
+      "target": [
+       1.15,
+       2.3,
+       -3.05
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.039,
+       2.464,
+       -2.107
+      ],
+      "target": [
+       1.15,
+       2.3,
+       -3.05
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "19_tied_mirror",
+   "cue": 23,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.6,
+       3.6,
+       -3.6
+      ],
+      "target": [
+       1.2,
+       2.9,
+       -3.05
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.312,
+       3.488,
+       -3.512
+      ],
+      "target": [
+       1.2,
+       2.9,
+       -3.05
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "20_all_coins",
+   "cue": 24,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.35,
+       2.35,
+       -2.55
+      ],
+      "target": [
+       1.15,
+       2.25,
+       -3.05
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.51,
+       2.33,
+       -2.65
+      ],
+      "target": [
+       1.15,
+       2.25,
+       -3.05
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "21_exact",
+   "cue": 25,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      -0.2,
+      -1.6
+     ],
+     "yaw": 130,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 28,
+       "v": "dotSmile"
+      }
+     ],
+     "talk": [
+      25,
+      26
+     ],
+     "look": [
+      0.03,
+      0.03
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.175146656328027,
+       4.9,
+       -6.613743355555007
+      ],
+      "target": [
+       -0.2,
+       4.7,
+       -1.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.578,
+       4.88,
+       -6.112
+      ],
+      "target": [
+       -0.2,
+       4.7,
+       -1.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "22_three_guesses",
+   "cue": 27,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      -0.5,
+      2.0
+     ],
+     "yaw": 210,
+     "clips": [
+      {
+       "clip": "pointUp",
+       "at": 4
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      }
+     ],
+     "talk": [
+      27,
+      27
+     ],
+     "look": [
+      0.04,
+      -0.03
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.4,
+       4.9,
+       -4.754998149518621
+      ],
+      "target": [
+       -0.5,
+       4.7,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.01,
+       4.88,
+       -4.079
+      ],
+      "target": [
+       -0.5,
+       4.7,
+       2.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "23_ghost",
+   "cue": 28,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.0,
+       2.6,
+       -0.5
+      ],
+      "target": [
+       4.0,
+       3.0,
+       -5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.25,
+       2.7,
+       -1.625
+      ],
+      "target": [
+       4.0,
+       3.0,
+       -5.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "lookOverrides": {
+    "fog": {
+     "density": 0.05
+    }
+   }
+  },
+  {
+   "id": "24_debtor",
+   "cue": 29,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      -0.5,
+      2.0
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "look": [
+      0.04,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.167757117940217,
+       4.9,
+       -5.329602442130085
+      ],
+      "target": [
+       -0.5,
+       4.7,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.901,
+       4.88,
+       -4.597
+      ],
+      "target": [
+       -0.5,
+       4.7,
+       2.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "25_kicked_out",
+   "cue": 30,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "mom",
+     "pos": [
+      10.3,
+      -0.4
+     ],
+     "yaw": -90,
+     "clips": [
+      {
+       "clip": "pointUp",
+       "at": 4
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      }
+     ],
+     "talk": [
+      30,
+      30
+     ]
+    },
+    {
+     "character": "dadHome",
+     "pos": [
+      8.0,
+      1.6
+     ],
+     "yaw": -120,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        9.2,
+        0.8
+       ]
+      },
+      {
+       "f": 50,
+       "pos": [
+        7.0,
+        2.6
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       5.2,
+       4.5
+      ],
+      "target": [
+       9.5,
+       3.8,
+       0.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.85,
+       5.06,
+       4.05
+      ],
+      "target": [
+       9.5,
+       3.8,
+       0.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "26_didnt_ask",
+   "cue": 31,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.6,
+      -1.4
+     ],
+     "yaw": 240,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.15499814951862,
+       4.9,
+       -5.300000000000003
+      ],
+      "target": [
+       0.6,
+       4.7,
+       -1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.479,
+       4.88,
+       -4.91
+      ],
+      "target": [
+       0.6,
+       4.7,
+       -1.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "27_just_drop",
+   "cue": 32,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.6,
+      -1.4
+     ],
+     "yaw": 90,
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 2
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.2,
+       5.0,
+       2.8
+      ],
+      "target": [
+       1.6,
+       3.4,
+       -1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.624,
+       4.808,
+       2.296
+      ],
+      "target": [
+       1.6,
+       3.4,
+       -1.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "28_one_month",
+   "cue": 34,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.0,
+       16.0,
+       28.0
+      ],
+      "target": [
+       4.0,
+       1.0,
+       -4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.2,
+       14.5,
+       24.8
+      ],
+      "target": [
+       4.0,
+       1.0,
+       -4.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     0
+    ],
+    "extent": 50
+   }
+  },
+  {
+   "id": "29_two_months",
+   "cue": 35,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.7,
+       26.9
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.871,
+       3.686,
+       26.494
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "phone",
+     "rotY": 0,
+     "mode": "clock",
+     "time": "03:00",
+     "date": "สองเดือนต่อมา",
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": -6
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "30_one_night",
+   "cue": 36,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.0,
+      -1.9
+     ],
+     "yaw": 140,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       5.0,
+       6.0
+      ],
+      "target": [
+       1.0,
+       3.4,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.08,
+       4.808,
+       4.92
+      ],
+      "target": [
+       1.0,
+       3.4,
+       -3.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    },
+    {
+     "type": "motorbike",
+     "pos": [
+      -1.6,
+      0,
+      1.5
+     ],
+     "rotY": 180
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "31_short",
+   "cue": 37,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.35,
+       2.35,
+       -2.55
+      ],
+      "target": [
+       1.15,
+       2.25,
+       -3.05
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.51,
+       2.33,
+       -2.65
+      ],
+      "target": [
+       1.15,
+       2.25,
+       -3.05
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "32_note_attached",
+   "cue": 38,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.2,
+       2.9,
+       -2.2
+      ],
+      "target": [
+       1.15,
+       2.3,
+       -3.05
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.016,
+       2.804,
+       -2.336
+      ],
+      "target": [
+       1.15,
+       2.3,
+       -3.05
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "note",
+     "pos": [
+      1.0,
+      1.65,
+      -2.95
+     ],
+     "text": "ขอโทษครับ",
+     "upright": true,
+     "w": 0.7,
+     "rotY": -60
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "33_sorry",
+   "cue": 39,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.9,
+       26.3
+      ],
+      "target": [
+       -1.0,
+       3.8,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.874,
+       3.884,
+       25.932
+      ],
+      "target": [
+       -1.0,
+       3.8,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "note",
+     "text": "ขอโทษครับ.\nกะปุกหมดแล้ว.",
+     "upright": true,
+     "w": 1.6,
+     "pos": [
+      -1.0,
+      3.8,
+      24.0
+     ],
+     "rotX": 0
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "34_last_night",
+   "cue": 41,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.7,
+       25.9
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.868,
+       3.688,
+       25.672
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "note",
+     "text": "ขอโทษครับ.\nกะปุกหมดแล้ว.\nคืนนี้คืนสุดท้าย.",
+     "upright": true,
+     "w": 1.6,
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": 0
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "35_piggy",
+   "cue": 42,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8.6,
+       2.2,
+       4.6
+      ],
+      "target": [
+       10.4,
+       1.6,
+       2.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       8.924,
+       2.092,
+       4.204
+      ],
+      "target": [
+       10.4,
+       1.6,
+       2.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "piggy",
+     "pos": [
+      10.4,
+      1.2,
+      2.4
+     ],
+     "rotY": -110
+    },
+    {
+     "type": "coins",
+     "pos": [
+      10.1,
+      1.21,
+      1.6
+     ],
+     "count": 2
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "36_what_adult",
+   "cue": 43,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.0,
+      -1.9
+     ],
+     "yaw": 140,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "f": 40,
+       "v": "worried"
+      }
+     ],
+     "look": [
+      0.02,
+      0.03
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.013743355555006,
+       4.9,
+       -7.8751466563280275
+      ],
+      "target": [
+       0.0,
+       4.7,
+       -1.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.512,
+       4.88,
+       -7.278
+      ],
+      "target": [
+       0.0,
+       4.7,
+       -1.9
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "37_that_night",
+   "cue": 44,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      -1.6,
+      18.0
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "ride",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.5,
+       6.0,
+       30.0
+      ],
+      "target": [
+       2.0,
+       2.5,
+       -4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.84,
+       5.58,
+       25.92
+      ],
+      "target": [
+       2.0,
+       2.5,
+       -4.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "motorbike",
+     "pos": [
+      -1.6,
+      0,
+      18.0
+     ],
+     "rotY": 180,
+     "light": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "38_drop_again",
+   "cue": 45,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.6,
+      -1.4
+     ],
+     "yaw": 90,
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 2
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.8,
+       4.6,
+       1.8
+      ],
+      "target": [
+       2.0,
+       3.0,
+       -1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.268,
+       4.376,
+       1.352
+      ],
+      "target": [
+       2.0,
+       3.0,
+       -1.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "39_and_stayed",
+   "cue": 46,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.4,
+      -0.6
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      }
+     ],
+     "look": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.2677571179402154,
+       4.9,
+       -7.9296024421300855
+      ],
+      "target": [
+       0.4,
+       4.7,
+       -0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.001,
+       4.88,
+       -7.197
+      ],
+      "target": [
+       0.4,
+       4.7,
+       -0.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "40_lights_off",
+   "cue": 47,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.0,
+       3.4,
+       30.4
+      ],
+      "target": [
+       -2.0,
+       3.0,
+       26.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.12,
+       3.352,
+       29.872
+      ],
+      "target": [
+       -2.0,
+       3.0,
+       26.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "motorbike",
+     "pos": [
+      -2.0,
+      0,
+      26.0
+     ],
+     "rotY": 180,
+     "light": false
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "41_waits",
+   "cue": 48,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      -2.0,
+      26.0
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ],
+     "y": 0.0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.4,
+       6.0,
+       33.5
+      ],
+      "target": [
+       3.0,
+       2.6,
+       -4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.76,
+       5.66,
+       29.75
+      ],
+      "target": [
+       3.0,
+       2.6,
+       -4.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    },
+    {
+     "type": "motorbike",
+     "pos": [
+      -2.0,
+      0,
+      26.0
+     ],
+     "rotY": 180,
+     "light": false
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "42_0310",
+   "cue": 49,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.7,
+       26.9
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.871,
+       3.686,
+       26.494
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "phone",
+     "rotY": 0,
+     "mode": "clock",
+     "time": "03:10",
+     "date": "คืนสุดท้าย",
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": -6
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "43_door_opens",
+   "cue": 50,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.5,
+       4.4,
+       4.0
+      ],
+      "target": [
+       2.4,
+       2.6,
+       -3.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.792,
+       4.184,
+       3.088
+      ],
+      "target": [
+       2.4,
+       2.6,
+       -3.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.8,
+     "doorOpen": 0,
+     "doorF0": 4,
+     "doorF1": 26
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "44_man_out",
+   "cue": 51,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      1.4,
+      -4.5
+     ],
+     "yaw": 200,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        1.9,
+        -4.6
+       ]
+      },
+      {
+       "f": 34,
+       "pos": [
+        0.6,
+        -3.6
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.0,
+       4.8,
+       3.0
+      ],
+      "target": [
+       1.0,
+       3.8,
+       -4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.4,
+       4.68,
+       2.16
+      ],
+      "target": [
+       1.0,
+       3.8,
+       -4.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.6,
+     "doorOpen": 1
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "45_shirt",
+   "cue": 52,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      0.6,
+      -3.6
+     ],
+     "yaw": 220,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.6,
+       4.0,
+       0.6
+      ],
+      "target": [
+       0.6,
+       3.3,
+       -3.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.152,
+       3.902,
+       0.012
+      ],
+      "target": [
+       0.6,
+       3.3,
+       -3.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.6,
+     "doorOpen": 1
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "46_tie",
+   "cue": 53,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      0.6,
+      -3.6
+     ],
+     "yaw": 220,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.2,
+       3.7,
+       -1.6
+      ],
+      "target": [
+       0.6,
+       3.5,
+       -3.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.876,
+       3.664,
+       -1.96
+      ],
+      "target": [
+       0.6,
+       3.5,
+       -3.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.6,
+     "doorOpen": 1
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "47_badge",
+   "cue": 55,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.2,
+       4.4,
+       -2.2
+      ],
+      "target": [
+       4.0,
+       2.86,
+       -3.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.56,
+       4.092,
+       -2.4
+      ],
+      "target": [
+       4.0,
+       2.86,
+       -3.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.0,
+     "doorOpen": 1
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "badge",
+     "pos": [
+      4.0,
+      2.86,
+      -3.2
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "48_takes_jok",
+   "cue": 57,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      0.7,
+      -1.5
+     ],
+     "yaw": 90,
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 6
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.4,
+       4.8,
+       3.6
+      ],
+      "target": [
+       1.6,
+       3.4,
+       -1.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.8,
+       4.632,
+       2.976
+      ],
+      "target": [
+       1.6,
+       3.4,
+       -1.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.6,
+     "doorOpen": 1
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "49_looks_around",
+   "cue": 58,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      0.7,
+      -1.5
+     ],
+     "yaw": 270,
+     "clips": [
+      {
+       "clip": "sneakLook",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.981500473495222,
+       4.9,
+       -2.8544557858020565
+      ],
+      "target": [
+       0.7,
+       4.7,
+       -1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -6.213,
+       4.88,
+       -2.719
+      ],
+      "target": [
+       0.7,
+       4.7,
+       -1.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.6,
+     "doorOpen": 1
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "50_eats_in_car",
+   "cue": 59,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      2.8,
+      -4.7
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "sitEat",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "y": -0.4
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.5,
+       4.6,
+       -5.6
+      ],
+      "target": [
+       2.8,
+       3.5,
+       -4.7
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.504,
+       4.468,
+       -5.492
+      ],
+      "target": [
+       2.8,
+       3.5,
+       -4.7
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.2,
+     "doorOpen": 1
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "badge",
+     "pos": [
+      4.0,
+      2.86,
+      -3.2
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "51_back_door",
+   "cue": 60,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": true,
+     "backDoorTo": 0.7,
+     "backDoorF0": 6,
+     "backDoorF1": 40
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       4.2,
+       8.5
+      ],
+      "target": [
+       6.6,
+       2.4,
+       0.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.528,
+       3.984,
+       7.48
+      ],
+      "target": [
+       6.6,
+       2.4,
+       0.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "52_small_boy",
+   "cue": 61,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0.7,
+     "kitchenLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "kid",
+     "pos": [
+      6.3,
+      0.4
+     ],
+     "yaw": 240,
+     "scale": 0.72,
+     "clips": [
+      {
+       "clip": "sneakLook",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.7574374157795942,
+       3.8000000000000003,
+       -2.800000000000003
+      ],
+      "target": [
+       6.3,
+       3.4,
+       0.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.312,
+       3.76,
+       -2.48
+      ],
+      "target": [
+       6.3,
+       3.4,
+       0.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "53_pyjamas",
+   "cue": 62,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0.7,
+     "kitchenLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "kid",
+     "pos": [
+      6.0,
+      0.3
+     ],
+     "yaw": 235,
+     "scale": 0.72,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       3.2,
+       3.6
+      ],
+      "target": [
+       6.0,
+       2.0,
+       0.3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.6,
+       3.056,
+       3.204
+      ],
+      "target": [
+       6.0,
+       2.0,
+       0.3
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "54_sneaks_out",
+   "cue": 63,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0.7,
+     "kitchenLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "kid",
+     "pos": [
+      5.9,
+      0.4
+     ],
+     "yaw": 220,
+     "scale": 0.72,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "sneakLook",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        6.2,
+        0.6
+       ]
+      },
+      {
+       "f": 40,
+       "pos": [
+        4.9,
+        1.6
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.0,
+       4.2,
+       6.0
+      ],
+      "target": [
+       4.8,
+       2.0,
+       -1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.304,
+       3.936,
+       5.16
+      ],
+      "target": [
+       4.8,
+       2.0,
+       -1.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "55_not_for_dad",
+   "cue": 64,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0.7,
+     "kitchenLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "kid",
+     "pos": [
+      4.9,
+      1.6
+     ],
+     "yaw": 200,
+     "scale": 0.72,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ]
+    },
+    {
+     "character": "dad",
+     "pos": [
+      2.8,
+      -4.7
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "sitEat",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "y": -0.4
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.0,
+       5.5,
+       -10.5
+      ],
+      "target": [
+       5.2,
+       2.6,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.18,
+       5.21,
+       -9.35
+      ],
+      "target": [
+       5.2,
+       2.6,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.9
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "56_checks_bag",
+   "cue": 65,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0.7,
+     "kitchenLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "kid",
+     "pos": [
+      4.6,
+      1.5
+     ],
+     "yaw": 200,
+     "scale": 0.72,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "look": [
+      0.0,
+      0.04
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.4794751113808537,
+       4.0,
+       -4.326094248872632
+      ],
+      "target": [
+       4.6,
+       3.4,
+       1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.692,
+       3.94,
+       -3.743
+      ],
+      "target": [
+       4.6,
+       3.4,
+       1.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "57_gone",
+   "cue": 66,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0.7,
+     "kitchenLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.6,
+       3.6,
+       1.2
+      ],
+      "target": [
+       3.0,
+       2.4,
+       -1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.504,
+       3.408,
+       0.784
+      ],
+      "target": [
+       3.0,
+       2.4,
+       -1.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "58_smiles",
+   "cue": 67,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0.7,
+     "kitchenLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "kid",
+     "pos": [
+      4.6,
+      1.5
+     ],
+     "yaw": 200,
+     "scale": 0.72,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.5478791400459877,
+       3.8000000000000003,
+       -4.138155724715451
+      ],
+      "target": [
+       4.6,
+       3.4,
+       1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.753,
+       3.76,
+       -3.574
+      ],
+      "target": [
+       4.6,
+       3.4,
+       1.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "59_back_inside",
+   "cue": 68,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0.7,
+     "kitchenLit": true,
+     "backDoorTo": 0.0,
+     "backDoorF0": 26,
+     "backDoorF1": 46
+    }
+   },
+   "actors": [
+    {
+     "character": "kid",
+     "pos": [
+      5.4,
+      1.2
+     ],
+     "yaw": 70,
+     "scale": 0.72,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        5.0,
+        1.4
+       ]
+      },
+      {
+       "f": 26,
+       "pos": [
+        7.4,
+        0.2
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6,
+       4.6,
+       7.5
+      ],
+      "target": [
+       6.4,
+       2.2,
+       0.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.64,
+       4.312,
+       6.624
+      ],
+      "target": [
+       6.4,
+       2.2,
+       0.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "60_understood",
+   "cue": 69,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      -2.0,
+      26.0
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "f": 16,
+       "v": "worried"
+      }
+     ],
+     "y": 0.0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.667757117940216,
+       4.9,
+       18.670397557869915
+      ],
+      "target": [
+       -2.0,
+       4.7,
+       26.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.401,
+       4.88,
+       19.403
+      ],
+      "target": [
+       -2.0,
+       4.7,
+       26.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "motorbike",
+     "pos": [
+      -2.0,
+      0,
+      26.0
+     ],
+     "rotY": 180,
+     "light": false
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "61_jobless",
+   "cue": 70,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      2.8,
+      -4.7
+     ],
+     "yaw": -40,
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "y": -0.4,
+     "look": [
+      0.0,
+      0.04
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6,
+       4.0,
+       -3.4
+      ],
+      "target": [
+       2.8,
+       3.6,
+       -4.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.984,
+       3.944,
+       -3.568
+      ],
+      "target": [
+       2.8,
+       3.6,
+       -4.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.2,
+     "doorOpen": 1
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    },
+    {
+     "type": "badge",
+     "pos": [
+      4.0,
+      2.86,
+      -3.2
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "62_told_no_one",
+   "cue": 71,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      2.8,
+      -4.7
+     ],
+     "yaw": -60,
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "y": -0.4,
+     "look": [
+      0.0,
+      0.05
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.0,
+       3.8,
+       -4.4
+      ],
+      "target": [
+       2.8,
+       3.6,
+       -4.7
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.392,
+       3.768,
+       -4.448
+      ],
+      "target": [
+       2.8,
+       3.6,
+       -4.7
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.2,
+     "doorOpen": 1
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35,
+     "short": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "63_morning_tie",
+   "cue": 72,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": false
+    },
+    "poles": {
+     "on": false
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      9.4,
+      0.0
+     ],
+     "yaw": -100,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        9.8,
+        0.0
+       ]
+      },
+      {
+       "f": 50,
+       "pos": [
+        7.2,
+        1.0
+       ]
+      }
+     ]
+    },
+    {
+     "character": "mom",
+     "pos": [
+      10.4,
+      -1.2
+     ],
+     "yaw": -90,
+     "clips": [
+      {
+       "clip": "wave",
+       "at": 6
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ]
+    },
+    {
+     "character": "kid",
+     "pos": [
+      10.3,
+      1.4
+     ],
+     "yaw": -100,
+     "scale": 0.72,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       5.0,
+       6.0
+      ],
+      "target": [
+       8.8,
+       3.8,
+       0.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.496,
+       4.856,
+       5.28
+      ],
+      "target": [
+       8.8,
+       3.8,
+       0.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "64_night_shift",
+   "cue": 73,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      7.6,
+      1.4
+     ],
+     "yaw": 60,
+     "clips": [
+      {
+       "clip": "wave",
+       "at": 4
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "talk": [
+      73,
+      73
+     ]
+    },
+    {
+     "character": "mom",
+     "pos": [
+      10.4,
+      -0.6
+     ],
+     "yaw": -100,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       5.0,
+       4.0
+      ],
+      "target": [
+       9.2,
+       3.8,
+       0.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.424,
+       4.856,
+       3.568
+      ],
+      "target": [
+       9.2,
+       3.8,
+       0.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "65_sleeps_in_car",
+   "cue": 74,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      2.8,
+      -4.7
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "y": -0.4,
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.8,
+       4.4,
+       -3.6
+      ],
+      "target": [
+       2.8,
+       3.3,
+       -4.7
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.248,
+       4.268,
+       -3.732
+      ],
+      "target": [
+       2.8,
+       3.3,
+       -4.7
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.8
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "66_ten_metres",
+   "cue": 75,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.0,
+       22.0,
+       10.0
+      ],
+      "target": [
+       8.0,
+       0.0,
+       -2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.0,
+       19.8,
+       8.8
+      ],
+      "target": [
+       8.0,
+       0.0,
+       -2.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     6,
+     0,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "67_nobody_knows",
+   "cue": 76,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "mom",
+     "pos": [
+      10.4,
+      -0.4
+     ],
+     "yaw": -100,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.0,
+       5.0,
+       2.5
+      ],
+      "target": [
+       10.2,
+       4.6,
+       -0.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.864,
+       4.952,
+       2.152
+      ],
+      "target": [
+       10.2,
+       4.6,
+       -0.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "68_except_one",
+   "cue": 77,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0.25,
+     "kitchenLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "kid",
+     "pos": [
+      7.4,
+      0.6
+     ],
+     "yaw": 240,
+     "scale": 0.72,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "look": [
+      0.03,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.0,
+       3.6,
+       4.4
+      ],
+      "target": [
+       6.6,
+       3.2,
+       0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.576,
+       3.536,
+       3.792
+      ],
+      "target": [
+       6.6,
+       3.2,
+       0.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "coinBag",
+     "pos": [
+      1.15,
+      1.95,
+      -3.05
+     ],
+     "hang": 0.35
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "69_dad_doesnt_know",
+   "cue": 78,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      2.8,
+      -4.7
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "sitEat",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "y": -0.4
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.6,
+       4.4,
+       -5.4
+      ],
+      "target": [
+       2.8,
+       3.5,
+       -4.7
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.564,
+       4.274,
+       -5.302
+      ],
+      "target": [
+       2.8,
+       3.5,
+       -4.7
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 0.2,
+     "doorOpen": 1
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "70_who_ordered",
+   "cue": 79,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "kid",
+     "pos": [
+      10.2,
+      1.8
+     ],
+     "yaw": -140,
+     "scale": 0.72,
+     "clips": [
+      {
+       "clip": "holdOut",
+       "at": 2
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "look": [
+      0.0,
+      0.04
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.2,
+       3.6,
+       5.6
+      ],
+      "target": [
+       10.2,
+       2.8,
+       1.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.62,
+       3.488,
+       5.068
+      ],
+      "target": [
+       10.2,
+       2.8,
+       1.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "phone",
+     "pos": [
+      9.75,
+      2.5,
+      1.25
+     ],
+     "rotX": -50,
+     "rotY": 40,
+     "scale": 0.45,
+     "time": "02:40"
+    },
+    {
+     "type": "piggy",
+     "pos": [
+      10.4,
+      1.2,
+      3.6
+     ],
+     "rotY": -120,
+     "scale": 0.8
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "71_two_months",
+   "cue": 80,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0.25,
+     "kitchenLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      2.8,
+      -4.7
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "sitEat",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "y": -0.4
+    },
+    {
+     "character": "kid",
+     "pos": [
+      8.6,
+      -1.6
+     ],
+     "yaw": 260,
+     "scale": 0.72,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.6,
+       26.0,
+       -1.8
+      ],
+      "target": [
+       5.6,
+       0.0,
+       -2.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.6,
+       23.4,
+       -1.86
+      ],
+      "target": [
+       5.6,
+       0.0,
+       -2.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     6,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "72_two_people",
+   "cue": 81,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0.25,
+     "kitchenLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      2.8,
+      -4.7
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "sitEat",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "y": -0.4
+    },
+    {
+     "character": "kid",
+     "pos": [
+      8.6,
+      -1.6
+     ],
+     "yaw": 260,
+     "scale": 0.72,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.6,
+       15.0,
+       -2.6
+      ],
+      "target": [
+       5.6,
+       0.0,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.6,
+       13.2,
+       -2.648
+      ],
+      "target": [
+       5.6,
+       0.0,
+       -3.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     6,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "73_either_side",
+   "cue": 82,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0.25,
+     "kitchenLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      2.8,
+      -4.7
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "sitEat",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "y": -0.4
+    },
+    {
+     "character": "kid",
+     "pos": [
+      8.6,
+      -1.6
+     ],
+     "yaw": 260,
+     "scale": 0.72,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.0,
+       9.0,
+       -14.0
+      ],
+      "target": [
+       6.0,
+       2.4,
+       -3.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.3,
+       8.34,
+       -12.92
+      ],
+      "target": [
+       6.0,
+       2.4,
+       -3.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "74_next_night",
+   "cue": 83,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.5,
+       7.0,
+       32.0
+      ],
+      "target": [
+       3.0,
+       2.0,
+       -5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.85,
+       6.5,
+       28.3
+      ],
+      "target": [
+       3.0,
+       2.0,
+       -5.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     0
+    ],
+    "extent": 50
+   }
+  },
+  {
+   "id": "75_no_orders",
+   "cue": 84,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.7,
+       26.7
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.871,
+       3.686,
+       26.322
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "phone",
+     "rotY": 0,
+     "mode": "empty",
+     "time": "03:00",
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": -6
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "76_orders_himself",
+   "cue": 85,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      -0.4,
+      1.0
+     ],
+     "yaw": 205,
+     "clips": [
+      {
+       "clip": "holdOut",
+       "at": 2
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "look": [
+      0.0,
+      0.04
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.6964224415774543,
+       4.9,
+       -6.06920073888587
+      ],
+      "target": [
+       -0.4,
+       4.7,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.367,
+       4.88,
+       -5.362
+      ],
+      "target": [
+       -0.4,
+       4.7,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "phone",
+     "pos": [
+      -0.9,
+      3.0,
+      -0.2
+     ],
+     "rotX": -55,
+     "rotY": 25,
+     "scale": 0.5,
+     "button": "สั่งเลย"
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "77_one_bowl",
+   "cue": 86,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6,
+       5.6,
+       4.8
+      ],
+      "target": [
+       -1.6,
+       4.4,
+       1.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.6,
+       5.384,
+       4.278
+      ],
+      "target": [
+       -1.6,
+       4.4,
+       1.9
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "motorbike",
+     "pos": [
+      -1.6,
+      0,
+      1.5
+     ],
+     "rotY": 180
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      -1.6,
+      4.0,
+      1.9
+     ],
+     "rotY": -10
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "78_to_the_car",
+   "cue": 87,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.6,
+      -1.4
+     ],
+     "yaw": 90,
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 2
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.2,
+       5.0,
+       2.8
+      ],
+      "target": [
+       1.6,
+       3.4,
+       -1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.624,
+       4.808,
+       2.296
+      ],
+      "target": [
+       1.6,
+       3.4,
+       -1.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "79_on_the_bag",
+   "cue": 88,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.9,
+       3.6,
+       -0.1
+      ],
+      "target": [
+       2.4,
+       3.0,
+       -1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.17,
+       3.492,
+       -0.334
+      ],
+      "target": [
+       2.4,
+       3.0,
+       -1.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    },
+    {
+     "type": "note",
+     "pos": [
+      2.0,
+      3.0,
+      -0.95
+     ],
+     "text": "",
+     "upright": true,
+     "w": 0.6,
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "80_one_line",
+   "cue": 89,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.6,
+      -1.4
+     ],
+     "yaw": 90,
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "mouthSmall"
+      }
+     ],
+     "look": [
+      0.02,
+      0.05
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.729602442130086,
+       4.9,
+       -4.067757117940214
+      ],
+      "target": [
+       0.6,
+       4.7,
+       -1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.997,
+       4.88,
+       -3.801
+      ],
+      "target": [
+       0.6,
+       4.7,
+       -1.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "car",
+     "pos": [
+      4.0,
+      0,
+      -5.0
+     ],
+     "rotY": 0,
+     "color": "#8c9196",
+     "fog": 1.0
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      2.4,
+      2.4,
+      -1.4
+     ],
+     "rotY": 20
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "81_your_son",
+   "cue": 90,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.9,
+       26.3
+      ],
+      "target": [
+       -1.0,
+       3.8,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.874,
+       3.884,
+       25.932
+      ],
+      "target": [
+       -1.0,
+       3.8,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "note",
+     "text": "ลูกคุณสั่งให้ทุกคืน",
+     "adult": true,
+     "upright": true,
+     "w": 1.6,
+     "pos": [
+      -1.0,
+      3.8,
+      24.0
+     ],
+     "rotX": 0
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "82_from_night_one",
+   "cue": 91,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.7,
+       25.9
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.868,
+       3.688,
+       25.672
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "note",
+     "text": "ลูกคุณสั่งให้ทุกคืน\nตั้งแต่คืนแรก",
+     "adult": true,
+     "upright": true,
+     "w": 1.6,
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": 0
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "83_next_night",
+   "cue": 92,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.5,
+      14.0
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "ride",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.2,
+       4.2,
+       4.5
+      ],
+      "target": [
+       0.5,
+       3.6,
+       14.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.542,
+       4.116,
+       5.83
+      ],
+      "target": [
+       0.5,
+       3.6,
+       14.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "motorbike",
+     "pos": [
+      0.5,
+      0,
+      14.0
+     ],
+     "rotY": 180,
+     "light": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "84_rides_past",
+   "cue": 93,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      0.5,
+      2.0
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "ride",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "look": [
+      0.04,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.0,
+       4.6,
+       -9.0
+      ],
+      "target": [
+       0.5,
+       3.6,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.65,
+       4.5,
+       -7.9
+      ],
+      "target": [
+       0.5,
+       3.6,
+       2.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "motorbike",
+     "pos": [
+      0.5,
+      0,
+      2.0
+     ],
+     "rotY": 180,
+     "light": true
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "85_car_gone",
+   "cue": 94,
+   "set": "thaiSoi",
+   "look": "NIGHT_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "back",
+     "backDoor": 0,
+     "kitchenLit": false
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       4.2,
+       9.0
+      ],
+      "target": [
+       4.0,
+       1.4,
+       -5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.72,
+       3.864,
+       7.32
+      ],
+      "target": [
+       4.0,
+       1.4,
+       -5.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     3,
+     0,
+     -2
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "86_week_later",
+   "cue": 95,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.0,
+       12.0,
+       24.0
+      ],
+      "target": [
+       9.0,
+       3.0,
+       -1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.7,
+       11.1,
+       21.5
+      ],
+      "target": [
+       9.0,
+       3.0,
+       -1.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "87_order_same_house",
+   "cue": 96,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.7,
+       26.7
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.871,
+       3.686,
+       26.322
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "phone",
+     "rotY": 0,
+     "time": "19:00",
+     "items": [
+      "โจ๊กหมู x3",
+      "ใส่ไข่ทุกถ้วย"
+     ],
+     "price": "เก็บเงินปลายทาง ฿135",
+     "noteText": "กดกริ่งได้เลยครับ",
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": -6
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "88_seven_pm",
+   "cue": 97,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.7,
+       26.9
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.871,
+       3.686,
+       26.494
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "phone",
+     "rotY": 0,
+     "mode": "clock",
+     "time": "19:00",
+     "date": "หนึ่งอาทิตย์ต่อมา",
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": -6
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "89_three_bowls",
+   "cue": 98,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.4,
+       3.4,
+       6.2
+      ],
+      "target": [
+       5.6,
+       2.6,
+       4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.592,
+       3.272,
+       5.848
+      ],
+      "target": [
+       5.6,
+       2.6,
+       4.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "motorbike",
+     "pos": [
+      5.6,
+      0,
+      6.6
+     ],
+     "rotY": 180
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      5.0,
+      1.9,
+      4.5
+     ],
+     "rotY": 10
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      6.2,
+      1.9,
+      4.4
+     ],
+     "rotY": -15
+    },
+    {
+     "type": "jokBag",
+     "pos": [
+      5.6,
+      1.9,
+      3.6
+     ],
+     "rotY": 5
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "90_adult_hand",
+   "cue": 99,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.9,
+       3.25,
+       25.3
+      ],
+      "target": [
+       -1.0,
+       3.25,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.912,
+       3.25,
+       25.144
+      ],
+      "target": [
+       -1.0,
+       3.25,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "phone",
+     "rotY": 0,
+     "time": "19:00",
+     "items": [
+      "โจ๊กหมู x3",
+      "ใส่ไข่ทุกถ้วย"
+     ],
+     "price": "เก็บเงินปลายทาง ฿135",
+     "noteText": "กดกริ่งได้เลยครับ",
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": -6
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "91_ring_the_bell",
+   "cue": 100,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.9,
+       26.2
+      ],
+      "target": [
+       -1.0,
+       3.8,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.874,
+       3.884,
+       25.848
+      ],
+      "target": [
+       -1.0,
+       3.8,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "note",
+     "text": "กดกริ่งได้เลยครับ",
+     "adult": true,
+     "upright": true,
+     "w": 1.6,
+     "pos": [
+      -1.0,
+      3.8,
+      24.0
+     ],
+     "rotX": 0
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "92_i_press",
+   "cue": 101,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      6.2,
+      3.6
+     ],
+     "yaw": 90,
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 2
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.0,
+       3.6,
+       6.2
+      ],
+      "target": [
+       7.0,
+       2.4,
+       3.3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.6,
+       3.36,
+       5.62
+      ],
+      "target": [
+       7.0,
+       2.4,
+       3.3
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "93_dad_opens",
+   "cue": 102,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "dadHome",
+     "pos": [
+      9.8,
+      0.0
+     ],
+     "yaw": -90,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        10.4,
+        0.0
+       ]
+      },
+      {
+       "f": 30,
+       "pos": [
+        9.0,
+        0.6
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.2,
+       5.0,
+       1.0
+      ],
+      "target": [
+       10.0,
+       4.2,
+       0.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.136,
+       4.904,
+       0.88
+      ],
+      "target": [
+       10.0,
+       4.2,
+       0.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "94_no_tie",
+   "cue": 103,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "dadHome",
+     "pos": [
+      9.0,
+      0.6
+     ],
+     "yaw": -95,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2296813548843852,
+       4.9,
+       -0.07981479343173437
+      ],
+      "target": [
+       9.0,
+       4.7,
+       0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.007,
+       4.88,
+       -0.012
+      ],
+      "target": [
+       9.0,
+       4.7,
+       0.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "95_same_kid",
+   "cue": 104,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "dadHome",
+     "pos": [
+      9.0,
+      0.6
+     ],
+     "yaw": -95,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ]
+    },
+    {
+     "character": "kid",
+     "pos": [
+      10.2,
+      2.4
+     ],
+     "yaw": -110,
+     "scale": 0.72,
+     "clips": [
+      {
+       "clip": "wave",
+       "at": 8
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6,
+       4.4,
+       4.4
+      ],
+      "target": [
+       9.8,
+       3.6,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.464,
+       4.304,
+       3.992
+      ],
+      "target": [
+       9.8,
+       3.6,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "96_mom_red_eyes",
+   "cue": 105,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "mom",
+     "pos": [
+      10.3,
+      -1.8
+     ],
+     "yaw": -80,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "look": [
+      0.0,
+      0.02
+     ]
+    },
+    {
+     "character": "dadHome",
+     "pos": [
+      9.0,
+      0.6
+     ],
+     "yaw": -95,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6184995265047775,
+       4.9,
+       -0.4455442141979462
+      ],
+      "target": [
+       10.3,
+       4.7,
+       -1.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.387,
+       4.88,
+       -0.581
+      ],
+      "target": [
+       10.3,
+       4.7,
+       -1.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "97_five_coins",
+   "cue": 106,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.0,
+       3.4,
+       5.8
+      ],
+      "target": [
+       5.6,
+       2.1,
+       4.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.12,
+       3.14,
+       5.56
+      ],
+      "target": [
+       5.6,
+       2.1,
+       4.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "note",
+     "pos": [
+      5.6,
+      2.0,
+      4.6
+     ],
+     "text": "ขอบคุณมากครับ",
+     "adult": true,
+     "w": 1.4
+    },
+    {
+     "type": "coins",
+     "pos": [
+      5.6,
+      2.03,
+      4.3
+     ],
+     "count": 5
+    },
+    {
+     "type": "motorbike",
+     "pos": [
+      5.6,
+      0,
+      6.6
+     ],
+     "rotY": 180
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "98_under_the_note",
+   "cue": 107,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.9,
+       26.3
+      ],
+      "target": [
+       -1.0,
+       3.8,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.865,
+       3.89,
+       26.07
+      ],
+      "target": [
+       -1.0,
+       3.8,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "note",
+     "text": "ขอบคุณมากครับ",
+     "adult": true,
+     "upright": true,
+     "w": 1.6,
+     "pos": [
+      -1.0,
+      3.8,
+      24.0
+     ],
+     "rotX": 0
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "99_kid_line",
+   "cue": 109,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.85,
+       3.7,
+       26.1
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.871,
+       3.686,
+       25.806
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       24.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "note",
+     "text": "ขอบคุณมากครับ",
+     "adult": true,
+     "childText": "ขอบคุณครับ\nพี่ไรเดอ",
+     "upright": true,
+     "w": 1.6,
+     "pos": [
+      -1.0,
+      3.6,
+      24.0
+     ],
+     "rotX": 0
+    }
+   ],
+   "motionBlur": "off"
+  },
+  {
+   "id": "100_misspelt_again",
+   "cue": 111,
+   "set": "thaiSoi",
+   "look": "DUSK_SOI",
+   "setParams": {
+    "house": {
+     "z": 0,
+     "mode": "front",
+     "porchLit": true
+    }
+   },
+   "actors": [
+    {
+     "character": "rider",
+     "pos": [
+      6.2,
+      4.0
+     ],
+     "yaw": 230,
+     "clips": [
+      {
+       "clip": "holdOut",
+       "at": 2
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "f": 24,
+       "v": "laugh"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.22485334367197307,
+       4.9,
+       -1.0137433555550075
+      ],
+      "target": [
+       6.2,
+       4.7,
+       4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.703,
+       4.884,
+       -0.613
+      ],
+      "target": [
+       6.2,
+       4.7,
+       4.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "note",
+     "pos": [
+      5.2,
+      3.0,
+      3.1
+     ],
+     "text": "ขอบคุณมากครับ",
+     "adult": true,
+     "childText": "ขอบคุณครับ\nพี่ไรเดอ",
+     "upright": true,
+     "w": 0.9,
+     "rotY": 50,
+     "rotX": -25
+    }
+   ],
+   "motionBlur": "off",
+   "shadow": {
+    "focus": [
+     9,
+     0,
+     0
+    ],
+    "extent": 24
+   }
+  }
+ ]
+}

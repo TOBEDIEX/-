@@ -40,7 +40,16 @@ const textTexture = (w: number, h: number, draw: (g: CanvasRenderingContext2D) =
 /** A small family sedan. `color`, `fog` (0..1: the windows misted from inside), `doorOpen` (0..1, the driver's door on the
  *  car's right, which is -X), `lights` (headlights on). Seats are at y 1.6: a seated actor uses `y: -0.4` and the `sit` clip;
  *  the driver's seat is at local x -1.2, z 0.3. */
-vfx.add("car", (p) => placed(p, (g) => {
+vfx.add("car", (p) => {
+  const v = carProp(p);
+  const door = v.object.children[0].userData.door as THREE.Group | undefined;
+  if (door && p.doorF1 !== undefined) {
+    const a = p.doorFrom ?? 0, b = p.doorTo ?? 1, f0 = p.doorF0 ?? 0, f1 = p.doorF1;
+    v.update = (f) => { const u = Math.min(1, Math.max(0, (f - f0) / Math.max(1, f1 - f0))); const e = u * u * (3 - 2 * u); door.rotation.y = THREE.MathUtils.degToRad(70 * (a + (b - a) * e)); };
+  }
+  return v;
+});
+const carProp = (p: Record<string, any>) => placed(p, (g) => {
   const body = std(p.color ?? "#8c9196", { roughness: 0.35, metalness: 0.35 }), dark = std("#1c1c1e"), trim = std("#2a2a2c", { roughness: 0.5 });
   const fog = Math.max(0, Math.min(1, p.fog ?? 0));
   const glass = new THREE.MeshStandardMaterial({ color: new THREE.Color("#1e2632").lerp(new THREE.Color("#d6dade"), fog), roughness: 0.15 + fog * 0.75, metalness: 0.2 * (1 - fog), transparent: true, opacity: 0.4 + fog * 0.5, depthWrite: false });
@@ -70,18 +79,20 @@ vfx.add("car", (p) => placed(p, (g) => {
   box(g, [0.25, 1.4, 2.6], [-2.3, 1.75, -1.8], body);             // right rear door
   box(g, [0.25, 1.4, 5.2], [2.3, 1.75, -0.5], body);              // left doors
   // the driver's door: hinged at its front edge
+  for (const sx of [-1, 1]) { box(g, [0.5, 0.12, 0.12], [sx * 2.55, 2.9, 1.95], body); box(g, [0.18, 0.45, 0.7], [sx * 2.85, 2.95, 1.95], body); }  // side mirrors
   const hinge = new THREE.Group(); hinge.position.set(-2.3, 0, 2.05); g.add(hinge);
   box(hinge, [0.25, 1.4, 2.5], [0, 1.75, -1.25], body);
   box(hinge, [0.2, 0.1, 0.5], [-0.15, 2.1, -1.9], trim);          // handle
   pane(2.4, 2.6, [0, 3.7, -1.25], -Math.PI / 2, hinge);
   hinge.rotation.y = THREE.MathUtils.degToRad(70 * (p.doorOpen ?? 0));
+  g.userData.door = hinge;
   // inside: two front seats, a bench, a dashboard
   const seat = std("#3a3430");
   for (const x of [-1.2, 1.2]) { box(g, [1.6, 0.5, 1.6], [x, 1.35, 0.3], seat); box(g, [1.6, 2.2, 0.4], [x, 2.6, -0.6], seat); }
   box(g, [4.2, 0.5, 1.6], [0, 1.35, -2.3], seat); box(g, [4.2, 2.0, 0.4], [0, 2.5, -3.0], seat);
   box(g, [4.2, 0.9, 0.8], [0, 2.4, 1.9], std("#2a2624"));        // dashboard
   cyl(g, 0.55, 0.12, [-1.2, 2.8, 1.45], std("#1a1a1a"), [Math.PI / 2.6, 0, 0]);  // steering wheel
-}));
+});
 
 /** A step-through scooter with a delivery box on the rack. `color` (body), `boxColor`, `light` (headlight on).
  *  The rider sits at local z -0.3 with feet on the ground plane (`y: 0`) and the `ride` clip. */
@@ -145,6 +156,10 @@ vfx.add("note", (p) => placed(p, (g) => {
     lines.forEach((l, i) => {
       c.save(); c.translate(130, 200 + i * 150); c.rotate(p.adult ? 0 : (i % 2 ? 0.02 : -0.025)); c.fillText(l, 0, 0); c.restore();
     });
+    if (p.childText) {                                                 // a child's line added underneath
+      c.fillStyle = p.childInk ?? "#c0262d"; c.font = "92px Sriracha, sans-serif";
+      String(p.childText).split("\n").forEach((l, i) => { c.save(); c.translate(150, 200 + (lines.length + i) * 150 + 20); c.rotate(-0.03); c.fillText(l, 0, 0); c.restore(); });
+    }
   });
   const w = p.w ?? 1.4, m = new THREE.Mesh(new THREE.PlaneGeometry(w, (w * H) / W), std("#ffffff", { map: tex, roughness: 0.9, side: THREE.DoubleSide }));
   if (!p.upright) m.rotation.x = -Math.PI / 2;
@@ -159,6 +174,18 @@ vfx.add("phone", (p) => placed(p, (g) => {
     c.fillStyle = "#f3f4f6"; c.fillRect(0, 0, W, H);
     c.fillStyle = "#111"; c.font = "600 30px Kanit"; c.textAlign = "left"; c.fillText(p.time ?? "03:00", 36, 52);
     c.textAlign = "right"; c.fillText("▮▮▮ 18%", W - 36, 52);
+    if (p.mode === "clock") {                                         // lock screen: the time, big
+      c.fillStyle = "#0e1424"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "#fff"; c.textAlign = "center"; c.font = "600 190px Kanit"; c.fillText(p.time ?? "03:10", W / 2, 420);
+      c.font = "400 40px Kanit"; c.fillStyle = "#b8c0d0"; c.fillText(p.date ?? "วันอังคาร", W / 2, 500);
+      return;
+    }
+    if (p.mode === "empty") {                                          // no orders tonight
+      c.fillStyle = "#9aa0a8"; c.fillRect(0, 80, W, 150);
+      c.fillStyle = "#fff"; c.textAlign = "left"; c.font = "800 58px Kanit"; c.fillText(p.header ?? "ไม่มีออเดอร์", 40, 175);
+      c.fillStyle = "#9aa0a8"; c.textAlign = "center"; c.font = "400 40px Kanit"; c.fillText("รอออเดอร์ใหม่...", W / 2, 560);
+      return;
+    }
     c.fillStyle = accent; c.fillRect(0, 80, W, 150);
     c.fillStyle = "#fff"; c.textAlign = "left"; c.font = "800 58px Kanit"; c.fillText(p.header ?? "ออเดอร์ใหม่!", 40, 175);
     const card = (y: number, h: number) => { c.fillStyle = "#fff"; c.beginPath(); c.roundRect(28, y, W - 56, h, 26); c.fill(); };
@@ -217,4 +244,11 @@ vfx.add("bowl", (p) => placed(p, (g) => {
   cyl(g, 0.44, 0.04, [0, 0.43, 0], std("#efe2c4"));
   box(g, [0.18, 0.04, 0.18], [0.1, 0.46, 0.05], std("#f2c040"));
   for (let i = 0; i < 6; i++) box(g, [0.06, 0.03, 0.06], [Math.cos(i) * 0.25, 0.46, Math.sin(i * 1.7) * 0.25], std("#4a9a3a"));
+}));
+
+/** A few one-baht coins lying in a row (a tip): `count`. */
+vfx.add("coins", (p) => placed(p, (g) => {
+  const coin = std("#c8ccd2", { metalness: 0.85, roughness: 0.3 });
+  const n = p.count ?? 5;
+  for (let i = 0; i < n; i++) cyl(g, 0.22, 0.05, [(i - (n - 1) / 2) * 0.5, 0.025 + (i % 2) * 0.01, (i % 2) * 0.12], coin, [0, 0, 0], 20);
 }));

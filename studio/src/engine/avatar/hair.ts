@@ -31,7 +31,7 @@ export const buildHair = (style: HairStyle, color: string) => {
       const dome = new THREE.SphereGeometry(0.71, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.5);
       add(grp, dome, smooth, [0, 0.8, -0.05], [-0.3, 0, -0.14], [1, 0.86, 1.03]);
       add(grp, new THREE.SphereGeometry(0.3, 10, 6), smooth, [0.22, 1.0, 0.34], [0, 0, -0.3], [1.25, 0.5, 1]); // the swept fringe bulge
-      for (const sx of [-1, 1]) add(grp, spike, smooth, [sx * 0.59, 0.72, 0.1], [Math.PI, 0, 0], [0.3, 0.6, 0.8]);
+      for (const sx of [-1, 1]) add(grp, spike, smooth, [sx * 0.6, 0.78, -0.08], [Math.PI, 0, 0], [0.22, 0.32, 0.5]);
       break;
     }
     case "bob": // H02: shoulder-length straight bob with a straight fringe
