@@ -1,0 +1,817 @@
+{
+ "canvas": [
+  1200,
+  1800
+ ],
+ "bones": [
+  {
+   "name": "root",
+   "head": [
+    610,
+    1668
+   ],
+   "tail": [
+    610,
+    1568
+   ],
+   "parent": null
+  },
+  {
+   "name": "hips",
+   "head": [
+    600,
+    930
+   ],
+   "tail": [
+    598,
+    800
+   ],
+   "parent": "root"
+  },
+  {
+   "name": "spine",
+   "head": [
+    598,
+    800
+   ],
+   "tail": [
+    602,
+    650
+   ],
+   "parent": "hips"
+  },
+  {
+   "name": "chest",
+   "head": [
+    602,
+    650
+   ],
+   "tail": [
+    612,
+    545
+   ],
+   "parent": "spine"
+  },
+  {
+   "name": "neck",
+   "head": [
+    612,
+    545
+   ],
+   "tail": [
+    628,
+    470
+   ],
+   "parent": "chest"
+  },
+  {
+   "name": "head",
+   "head": [
+    628,
+    470
+   ],
+   "tail": [
+    628,
+    190
+   ],
+   "parent": "neck"
+  },
+  {
+   "name": "brow_n",
+   "head": [
+    640,
+    285
+   ],
+   "tail": [
+    640,
+    255
+   ],
+   "parent": "head"
+  },
+  {
+   "name": "brow_f",
+   "head": [
+    742,
+    285
+   ],
+   "tail": [
+    742,
+    255
+   ],
+   "parent": "head"
+  },
+  {
+   "name": "eye_look",
+   "head": [
+    690,
+    320
+   ],
+   "tail": [
+    690,
+    300
+   ],
+   "parent": "head"
+  },
+  {
+   "name": "jaw",
+   "head": [
+    735,
+    432
+   ],
+   "tail": [
+    735,
+    470
+   ],
+   "parent": "head"
+  },
+  {
+   "name": "earring",
+   "head": [
+    512,
+    372
+   ],
+   "tail": [
+    512,
+    440
+   ],
+   "parent": "head"
+  },
+  {
+   "name": "upperarm_n",
+   "head": [
+    482,
+    590
+   ],
+   "tail": [
+    450,
+    812
+   ],
+   "parent": "chest"
+  },
+  {
+   "name": "forearm_n",
+   "head": [
+    450,
+    812
+   ],
+   "tail": [
+    444,
+    1005
+   ],
+   "parent": "upperarm_n"
+  },
+  {
+   "name": "hand_n",
+   "head": [
+    444,
+    1005
+   ],
+   "tail": [
+    444,
+    1085
+   ],
+   "parent": "forearm_n"
+  },
+  {
+   "name": "trident",
+   "head": [
+    444,
+    1048
+   ],
+   "tail": [
+    444,
+    760
+   ],
+   "parent": "hand_n"
+  },
+  {
+   "name": "upperarm_f",
+   "head": [
+    735,
+    590
+   ],
+   "tail": [
+    772,
+    800
+   ],
+   "parent": "chest"
+  },
+  {
+   "name": "forearm_f",
+   "head": [
+    772,
+    800
+   ],
+   "tail": [
+    786,
+    985
+   ],
+   "parent": "upperarm_f"
+  },
+  {
+   "name": "hand_f",
+   "head": [
+    786,
+    985
+   ],
+   "tail": [
+    796,
+    1070
+   ],
+   "parent": "forearm_f"
+  },
+  {
+   "name": "thigh_n",
+   "head": [
+    548,
+    965
+   ],
+   "tail": [
+    512,
+    1232
+   ],
+   "parent": "hips"
+  },
+  {
+   "name": "shin_n",
+   "head": [
+    512,
+    1232
+   ],
+   "tail": [
+    500,
+    1530
+   ],
+   "parent": "thigh_n"
+  },
+  {
+   "name": "foot_n",
+   "head": [
+    500,
+    1530
+   ],
+   "tail": [
+    590,
+    1650
+   ],
+   "parent": "shin_n"
+  },
+  {
+   "name": "thigh_f",
+   "head": [
+    664,
+    965
+   ],
+   "tail": [
+    704,
+    1222
+   ],
+   "parent": "hips"
+  },
+  {
+   "name": "shin_f",
+   "head": [
+    704,
+    1222
+   ],
+   "tail": [
+    724,
+    1515
+   ],
+   "parent": "thigh_f"
+  },
+  {
+   "name": "foot_f",
+   "head": [
+    724,
+    1515
+   ],
+   "tail": [
+    808,
+    1630
+   ],
+   "parent": "shin_f"
+  },
+  {
+   "name": "sash_1",
+   "head": [
+    610,
+    925
+   ],
+   "tail": [
+    610,
+    1035
+   ],
+   "parent": "hips"
+  },
+  {
+   "name": "sash_2",
+   "head": [
+    610,
+    1035
+   ],
+   "tail": [
+    612,
+    1150
+   ],
+   "parent": "sash_1"
+  },
+  {
+   "name": "tail_1",
+   "head": [
+    520,
+    950
+   ],
+   "tail": [
+    430,
+    1010
+   ],
+   "parent": "hips"
+  },
+  {
+   "name": "tail_2",
+   "head": [
+    430,
+    1010
+   ],
+   "tail": [
+    330,
+    1000
+   ],
+   "parent": "tail_1"
+  },
+  {
+   "name": "tail_3",
+   "head": [
+    330,
+    1000
+   ],
+   "tail": [
+    262,
+    920
+   ],
+   "parent": "tail_2"
+  },
+  {
+   "name": "tail_4",
+   "head": [
+    262,
+    920
+   ],
+   "tail": [
+    240,
+    810
+   ],
+   "parent": "tail_3"
+  },
+  {
+   "name": "tail_5",
+   "head": [
+    240,
+    810
+   ],
+   "tail": [
+    262,
+    700
+   ],
+   "parent": "tail_4"
+  },
+  {
+   "name": "tail_6",
+   "head": [
+    262,
+    700
+   ],
+   "tail": [
+    318,
+    625
+   ],
+   "parent": "tail_5"
+  },
+  {
+   "name": "tail_7",
+   "head": [
+    318,
+    625
+   ],
+   "tail": [
+    372,
+    600
+   ],
+   "parent": "tail_6"
+  },
+  {
+   "name": "star_1",
+   "head": [
+    745,
+    450
+   ],
+   "tail": [
+    745,
+    420
+   ],
+   "parent": "head"
+  },
+  {
+   "name": "star_2",
+   "head": [
+    745,
+    450
+   ],
+   "tail": [
+    745,
+    420
+   ],
+   "parent": "head"
+  },
+  {
+   "name": "star_3",
+   "head": [
+    745,
+    450
+   ],
+   "tail": [
+    745,
+    420
+   ],
+   "parent": "head"
+  },
+  {
+   "name": "star_4",
+   "head": [
+    745,
+    450
+   ],
+   "tail": [
+    745,
+    420
+   ],
+   "parent": "head"
+  }
+ ],
+ "parts": [
+  {
+   "name": "tail",
+   "bones": [
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "tail_5",
+    "tail_6",
+    "tail_7"
+   ],
+   "z": 0,
+   "switch": null
+  },
+  {
+   "name": "head_back",
+   "bones": [
+    "head"
+   ],
+   "z": 1,
+   "switch": null
+  },
+  {
+   "name": "upperarm_f",
+   "bones": [
+    "upperarm_f"
+   ],
+   "z": 2,
+   "switch": null
+  },
+  {
+   "name": "forearm_f",
+   "bones": [
+    "forearm_f"
+   ],
+   "z": 3,
+   "switch": null
+  },
+  {
+   "name": "hand_f",
+   "bones": [
+    "hand_f"
+   ],
+   "z": 4,
+   "switch": null
+  },
+  {
+   "name": "foot_f",
+   "bones": [
+    "foot_f"
+   ],
+   "z": 5,
+   "switch": null
+  },
+  {
+   "name": "shin_f",
+   "bones": [
+    "shin_f"
+   ],
+   "z": 6,
+   "switch": null
+  },
+  {
+   "name": "thigh_f",
+   "bones": [
+    "thigh_f"
+   ],
+   "z": 7,
+   "switch": null
+  },
+  {
+   "name": "neck",
+   "bones": [
+    "neck"
+   ],
+   "z": 8,
+   "switch": null
+  },
+  {
+   "name": "torso",
+   "bones": [
+    "hips",
+    "spine",
+    "chest"
+   ],
+   "z": 9,
+   "switch": null
+  },
+  {
+   "name": "foot_n",
+   "bones": [
+    "foot_n"
+   ],
+   "z": 10,
+   "switch": null
+  },
+  {
+   "name": "shin_n",
+   "bones": [
+    "shin_n"
+   ],
+   "z": 11,
+   "switch": null
+  },
+  {
+   "name": "thigh_n",
+   "bones": [
+    "thigh_n"
+   ],
+   "z": 12,
+   "switch": null
+  },
+  {
+   "name": "hipwrap",
+   "bones": [
+    "hips"
+   ],
+   "z": 13,
+   "switch": null
+  },
+  {
+   "name": "sash",
+   "bones": [
+    "sash_1",
+    "sash_2"
+   ],
+   "z": 14,
+   "switch": null
+  },
+  {
+   "name": "collar",
+   "bones": [
+    "chest"
+   ],
+   "z": 15,
+   "switch": null
+  },
+  {
+   "name": "head",
+   "bones": [
+    "head"
+   ],
+   "z": 16,
+   "switch": null
+  },
+  {
+   "name": "eyes_open",
+   "bones": [
+    "head"
+   ],
+   "z": 17,
+   "switch": [
+    "eyes",
+    0
+   ]
+  },
+  {
+   "name": "irises",
+   "bones": [
+    "eye_look"
+   ],
+   "z": 18,
+   "switch": [
+    "eyes",
+    0
+   ]
+  },
+  {
+   "name": "eyes_half",
+   "bones": [
+    "head"
+   ],
+   "z": 19,
+   "switch": [
+    "eyes",
+    1
+   ]
+  },
+  {
+   "name": "eyes_closed",
+   "bones": [
+    "head"
+   ],
+   "z": 20,
+   "switch": [
+    "eyes",
+    2
+   ]
+  },
+  {
+   "name": "brow_n",
+   "bones": [
+    "brow_n"
+   ],
+   "z": 21,
+   "switch": null
+  },
+  {
+   "name": "brow_f",
+   "bones": [
+    "brow_f"
+   ],
+   "z": 22,
+   "switch": null
+  },
+  {
+   "name": "mouth_0",
+   "bones": [
+    "jaw"
+   ],
+   "z": 23,
+   "switch": [
+    "mouth",
+    0
+   ]
+  },
+  {
+   "name": "mouth_1",
+   "bones": [
+    "jaw"
+   ],
+   "z": 24,
+   "switch": [
+    "mouth",
+    1
+   ]
+  },
+  {
+   "name": "mouth_2",
+   "bones": [
+    "jaw"
+   ],
+   "z": 25,
+   "switch": [
+    "mouth",
+    2
+   ]
+  },
+  {
+   "name": "mouth_3",
+   "bones": [
+    "jaw"
+   ],
+   "z": 26,
+   "switch": [
+    "mouth",
+    3
+   ]
+  },
+  {
+   "name": "mouth_4",
+   "bones": [
+    "jaw"
+   ],
+   "z": 27,
+   "switch": [
+    "mouth",
+    4
+   ]
+  },
+  {
+   "name": "mouth_5",
+   "bones": [
+    "jaw"
+   ],
+   "z": 28,
+   "switch": [
+    "mouth",
+    5
+   ]
+  },
+  {
+   "name": "diadem",
+   "bones": [
+    "head"
+   ],
+   "z": 29,
+   "switch": null
+  },
+  {
+   "name": "earring",
+   "bones": [
+    "earring"
+   ],
+   "z": 30,
+   "switch": null
+  },
+  {
+   "name": "upperarm_n",
+   "bones": [
+    "upperarm_n"
+   ],
+   "z": 31,
+   "switch": null
+  },
+  {
+   "name": "forearm_n",
+   "bones": [
+    "forearm_n"
+   ],
+   "z": 32,
+   "switch": null
+  },
+  {
+   "name": "trident",
+   "bones": [
+    "trident"
+   ],
+   "z": 33,
+   "switch": null
+  },
+  {
+   "name": "hand_n",
+   "bones": [
+    "hand_n"
+   ],
+   "z": 34,
+   "switch": null
+  },
+  {
+   "name": "star_1",
+   "bones": [
+    "star_1"
+   ],
+   "z": 35,
+   "switch": [
+    "stars",
+    null
+   ]
+  },
+  {
+   "name": "star_2",
+   "bones": [
+    "star_2"
+   ],
+   "z": 36,
+   "switch": [
+    "stars",
+    null
+   ]
+  },
+  {
+   "name": "star_3",
+   "bones": [
+    "star_3"
+   ],
+   "z": 37,
+   "switch": [
+    "stars",
+    null
+   ]
+  },
+  {
+   "name": "star_4",
+   "bones": [
+    "star_4"
+   ],
+   "z": 38,
+   "switch": [
+    "stars",
+    null
+   ]
+  }
+ ]
+}
