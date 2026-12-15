@@ -93,6 +93,11 @@ for pb in arm.pose.bones:
     pb.lock_location[2] = True
     pb.lock_scale[2] = True
 
+# 0 = fully lit by scene lights, 1 = flat painted colours (unlit)
+arm["shading_flat"] = 0.12
+arm.id_properties_ui("shading_flat").update(min=0.0, max=1.0,
+    description="0 = lit by scene lights, 1 = flat painted colours")
+
 # control properties on the root bone
 root = arm.pose.bones["root"]
 for prop, val, mn, mx, desc in (
@@ -129,29 +134,62 @@ def seg_dist(p, a, b):
 
 
 def make_material(name):
+    """Lit cut-out material: painted colour + generated normal map react to scene
+    lights; `shading_flat` on the rig object mixes towards the flat painted look."""
     img = bpy.data.images.load(os.path.join(ROOT, "textures", name + ".png"))
     img.filepath = f"//textures/{name}.png"
     img.alpha_mode = "STRAIGHT"
+    nimg = bpy.data.images.load(os.path.join(ROOT, "textures", "normal", name + ".png"))
+    nimg.filepath = f"//textures/normal/{name}.png"
+    nimg.colorspace_settings.name = "Non-Color"
     mat = bpy.data.materials.new("M_" + name)
-    mat.surface_render_method = "BLENDED"
+    # DITHERED writes depth, so the cut-out layers sort correctly against
+    # other transparent effects (fire, smoke) in EEVEE
+    mat.surface_render_method = "DITHERED"
     mat.use_backface_culling = False
+    mat.use_transparent_shadow = True
     nt = mat.node_tree
     nt.nodes.clear()
-    out = nt.nodes.new("ShaderNodeOutputMaterial")
-    tex = nt.nodes.new("ShaderNodeTexImage")
-    tex.image = img
-    tex.interpolation = "Cubic"
-    tex.extension = "CLIP"
-    em = nt.nodes.new("ShaderNodeEmission")
-    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
-    mix = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(tex.outputs["Color"], em.inputs["Color"])
-    nt.links.new(tex.outputs["Alpha"], mix.inputs["Fac"])
-    nt.links.new(tr.outputs[0], mix.inputs[1])
-    nt.links.new(em.outputs[0], mix.inputs[2])
-    nt.links.new(mix.outputs[0], out.inputs["Surface"])
-    for i, n in enumerate((tex, em, tr, mix, out)):
-        n.location = (i * 220 - 400, 0)
+    N = nt.nodes.new
+    out = N("ShaderNodeOutputMaterial")
+    tex = N("ShaderNodeTexImage"); tex.image = img
+    tex.interpolation = "Cubic"; tex.extension = "CLIP"
+    ntex = N("ShaderNodeTexImage"); ntex.image = nimg
+    ntex.interpolation = "Linear"; ntex.extension = "CLIP"
+    nmap = N("ShaderNodeNormalMap"); nmap.uv_map = "UVMap"
+    nmap.inputs["Strength"].default_value = 1.0
+    bsdf = N("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = 0.72
+    bsdf.inputs["Specular IOR Level"].default_value = 0.25
+    flat = N("ShaderNodeEmission")
+    flatv = N("ShaderNodeValue"); flatv.label = "shading_flat (driven)"
+    mixl = N("ShaderNodeMixShader")
+    tr = N("ShaderNodeBsdfTransparent")
+    mixa = N("ShaderNodeMixShader")
+    L = nt.links.new
+    L(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    L(ntex.outputs["Color"], nmap.inputs["Color"])
+    L(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+    L(tex.outputs["Color"], flat.inputs["Color"])
+    L(flatv.outputs[0], mixl.inputs["Fac"])
+    L(bsdf.outputs[0], mixl.inputs[1])
+    L(flat.outputs[0], mixl.inputs[2])
+    L(tex.outputs["Alpha"], mixa.inputs["Fac"])
+    L(tr.outputs[0], mixa.inputs[1])
+    L(mixl.outputs[0], mixa.inputs[2])
+    L(mixa.outputs[0], out.inputs["Surface"])
+    for n, (x, y) in {tex: (-900, 300), ntex: (-900, -50), nmap: (-600, -50), bsdf: (-350, 200),
+                      flat: (-350, -250), flatv: (-350, -400), mixl: (-50, 0), tr: (-50, 200),
+                      mixa: (200, 0), out: (420, 0)}.items():
+        n.location = (x, y)
+    fc = flatv.outputs[0].driver_add("default_value")
+    d = fc.driver
+    d.type = "AVERAGE"
+    v = d.variables.new()
+    v.type = "SINGLE_PROP"
+    v.targets[0].id_type = "OBJECT"
+    v.targets[0].id = arm
+    v.targets[0].data_path = '["shading_flat"]'
     return mat
 
 
@@ -178,6 +216,9 @@ for p in RIG["parts"]:
             faces.append((a, a + (nx + 1), a + (nx + 1) + 1, a + 1))
     me = bpy.data.meshes.new(name)
     me.from_pydata(verts, [], faces)
+    me.update()
+    if me.polygons[0].normal.y > 0:          # face the camera (-Y) for the normal map
+        me.flip_normals()
     uv = me.uv_layers.new(name="UVMap")
     for poly in me.polygons:
         for li in poly.loop_indices:
