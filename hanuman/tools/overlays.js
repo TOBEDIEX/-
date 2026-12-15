@@ -13,7 +13,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const CSS = `
 body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hidden;
      font-family:'Waree','Loma',sans-serif}
-.sub{position:absolute;left:0;right:0;bottom:62px;text-align:center;color:#fff;
+.sub{position:absolute;left:180px;right:180px;bottom:62px;text-align:center;color:#fff;
      font-size:54px;font-weight:700;letter-spacing:.5px;line-height:1.35;
      -webkit-text-stroke:9px #1b1424;paint-order:stroke fill;
      text-shadow:0 4px 10px rgba(0,0,0,.55)}

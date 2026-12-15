@@ -15,13 +15,23 @@ end_t = (meta["frame_end"] - 1) / 24
 shot_t = {s["shot"]: (s["frame"] - 1) / 24 for s in meta["shots"]}
 
 tmp = tempfile.mkdtemp()
+# no subtitles while a title card is on screen (the title already says it)
+blocked = [(o["t0"], o["t1"]) for o in meta.get("overlays", []) if o.get("kind") == "title"]
 spec, items = [], []          # items: (png, t0, t1, fade)
 for i, l in enumerate(T["lines"]):
     if l["start"] >= end_t:
         break
+    t0, t1 = l["start"], min(l["end"] + 0.25, end_t)
+    for b0, b1 in blocked:
+        if t0 < b0 < t1:
+            t1 = b0
+        elif b0 <= t0 < b1:
+            t0 = b1
+    if t1 - t0 < 0.3:
+        continue
     nm = f"sub_{i:03d}"
     spec.append({"name": nm, "kind": "sub", "text": l["text"]})
-    items.append((nm, l["start"], min(l["end"] + 0.25, end_t), 0.12))
+    items.append((nm, t0, t1, 0.12))
 for o in meta.get("overlays", []):
     spec.append({k: v for k, v in o.items() if k not in ("t0", "t1")})
     items.append((o["name"], o["t0"], o["t1"], 0.4))
@@ -34,6 +44,7 @@ lst = os.path.join(tmp, "frames.txt")
 with open(lst, "w") as f:
     for fn in files:
         f.write(f"file '{os.path.join(os.path.abspath(frames), fn)}'\nduration {1 / rfps:.6f}\n")
+    f.write(f"file '{os.path.join(os.path.abspath(frames), files[-1])}'\n")
 args = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst]
 for nm, *_ in items:
     args += ["-loop", "1", "-framerate", "24", "-i", os.path.join(tmp, nm + ".png")]

@@ -224,7 +224,7 @@ moonlight = L.link(bpy.data.objects.new("Moonlight", md), C_SET)
 moonlight.rotation_euler = (math.radians(58), 0, math.radians(200))
 
 # ------------------------------------------------------------------ fire
-flame_mats = [L.flame_material(f"M_Flame_{k}", strength=12, seed=k * 3.7, speed=1.4 + 0.25 * k)
+flame_mats = [L.flame_material(f"M_Flame_{k}", strength=3, seed=k * 3.7, speed=1.4 + 0.25 * k)
               for k in range(4)]
 smoke_mats = [L.smoke_material(f"M_Smoke_{k}", seed=k * 5.1, density=0.45) for k in range(3)]
 n_lights = 0

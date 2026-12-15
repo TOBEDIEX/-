@@ -263,68 +263,84 @@ def fcurves_of(idb):
 
 # ------------------------------------------------------------------ FX materials
 def flame_material(name="M_Flame", strength=14.0, seed=0.0, speed=1.6):
-    """animated procedural flame for cross-cards (emission + alpha)"""
+    """animated procedural flame for cross-cards (emission + alpha).
+    v2: domain-warped silhouette -> separate licking tongues instead of a clean cone"""
     m = bpy.data.materials.new(name)
     m.surface_render_method = "BLENDED"
     m.use_transparent_shadow = True
     nt = m.node_tree
     nt.nodes.clear()
     N, L = nt.nodes.new, nt.links.new
+
+    def op(kind, a, b=None, clamp=False):
+        n = N("ShaderNodeMath"); n.operation = kind; n.use_clamp = clamp
+        for i, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                L(v, n.inputs[i])
+        return n.outputs[0]
+
+    def noise4(vec, w, scale, detail, rough=0.55):
+        n = N("ShaderNodeTexNoise"); n.noise_dimensions = "4D"
+        n.inputs["Scale"].default_value = scale
+        n.inputs["Detail"].default_value = detail
+        n.inputs["Roughness"].default_value = rough
+        L(vec, n.inputs["Vector"]); L(w, n.inputs["W"])
+        return n.outputs["Fac"]
+
     out = N("ShaderNodeOutputMaterial")
     tc = N("ShaderNodeTexCoord")
-    sep = N("ShaderNodeSeparateXYZ")
-    L(tc.outputs["UV"], sep.inputs[0])
-    # rising coordinates: uv.y - time
+    sep = N("ShaderNodeSeparateXYZ"); L(tc.outputs["UV"], sep.inputs[0])
+    X, Y = sep.outputs["X"], sep.outputs["Y"]
     t = N("ShaderNodeValue"); t.label = "time"
     driver(t.outputs[0], "default_value", f"frame/24*{speed}+{seed}")
-    sub = N("ShaderNodeMath"); sub.operation = "SUBTRACT"
-    L(sep.outputs["Y"], sub.inputs[0]); L(t.outputs[0], sub.inputs[1])
-    comb = N("ShaderNodeCombineXYZ")
-    L(sep.outputs["X"], comb.inputs["X"]); L(sub.outputs[0], comb.inputs["Y"])
-    noise = N("ShaderNodeTexNoise"); noise.noise_dimensions = "4D"
-    noise.inputs["Scale"].default_value = 3.2
-    noise.inputs["Detail"].default_value = 6
-    noise.inputs["Roughness"].default_value = 0.6
-    L(comb.outputs[0], noise.inputs["Vector"]); L(t.outputs[0], noise.inputs["W"])
-    # shape: narrow towards the top, soft sides
-    gx = N("ShaderNodeMath"); gx.operation = "SUBTRACT"; gx.inputs[1].default_value = 0.5
-    L(sep.outputs["X"], gx.inputs[0])
-    ax = N("ShaderNodeMath"); ax.operation = "ABSOLUTE"; L(gx.outputs[0], ax.inputs[0])
-    width = N("ShaderNodeMapRange")       # allowed half-width shrinks with height
-    L(sep.outputs["Y"], width.inputs["Value"])
-    width.inputs["To Min"].default_value = 0.42
-    width.inputs["To Max"].default_value = 0.04
-    side = N("ShaderNodeMath"); side.operation = "DIVIDE"
-    L(ax.outputs[0], side.inputs[0]); L(width.outputs[0], side.inputs[1])
-    shape = N("ShaderNodeMath"); shape.operation = "SUBTRACT"; shape.inputs[0].default_value = 1.0
-    L(side.outputs[0], shape.inputs[1])
-    hfade = N("ShaderNodeMapRange")
-    L(sep.outputs["Y"], hfade.inputs["Value"])
-    hfade.inputs["From Min"].default_value = 0.0
-    hfade.inputs["From Max"].default_value = 1.0
-    hfade.inputs["To Min"].default_value = 1.0
-    hfade.inputs["To Max"].default_value = 0.0
-    mul = N("ShaderNodeMath"); mul.operation = "MULTIPLY"
-    L(shape.outputs[0], mul.inputs[0]); L(noise.outputs["Fac"], mul.inputs[1])
-    mul2 = N("ShaderNodeMath"); mul2.operation = "MULTIPLY"
-    L(mul.outputs[0], mul2.inputs[0]); L(hfade.outputs[0], mul2.inputs[1])
-    mul3 = N("ShaderNodeMath"); mul3.operation = "MULTIPLY"; mul3.inputs[1].default_value = 2.6
-    L(mul2.outputs[0], mul3.inputs[0])
-    ramp = N("ShaderNodeValToRGB")
-    L(mul3.outputs[0], ramp.inputs["Fac"])
+    T = t.outputs[0]
+    # scrolling coords, stretched vertically so features read as tongues
+    c1 = N("ShaderNodeCombineXYZ")
+    L(op("MULTIPLY", X, 1.0), c1.inputs["X"])
+    L(op("SUBTRACT", op("MULTIPLY", Y, 0.55), T), c1.inputs["Y"])
+    c1.inputs["Z"].default_value = seed
+    # low-freq warp of x, growing with height (base stays planted)
+    warp = op("SUBTRACT", noise4(c1.outputs[0], op("MULTIPLY", T, 0.35), 2.6, 2), 0.5)
+    hgain = op("ADD", op("MULTIPLY", Y, 0.95), 0.06)
+    xw = op("ADD", X, op("MULTIPLY", warp, hgain))
+    # round-shouldered silhouette: half-width = 0.46*(1-y)^0.75
+    half = op("MULTIPLY", op("POWER", op("SUBTRACT", 1.0, Y, clamp=True), 0.75), 0.46)
+    dx = op("ABSOLUTE", op("SUBTRACT", xw, 0.5))
+    body = op("SUBTRACT", 1.0, op("DIVIDE", dx, op("MAXIMUM", half, 0.001)), clamp=True)
+    # tongues: vertical streak noise splits the top into several licks
+    c2 = N("ShaderNodeCombineXYZ")
+    L(op("MULTIPLY", xw, 5.2), c2.inputs["X"])
+    L(op("SUBTRACT", op("MULTIPLY", Y, 1.1), op("MULTIPLY", T, 1.25)), c2.inputs["Y"])
+    c2.inputs["Z"].default_value = seed * 1.7
+    tongue = noise4(c2.outputs[0], T, 1.6, 4, 0.5)
+    tg = op("MULTIPLY", op("SUBTRACT", op("ADD", tongue, 0.12), op("MULTIPLY", Y, 0.78)), 2.6, clamp=True)
+    # fine turbulence
+    fine = noise4(c1.outputs[0], T, 5.5, 6, 0.6)
+    # combine; vertical fade keeps the base dense, top ragged
+    vfade = op("MULTIPLY", op("SUBTRACT", 1.0, op("POWER", Y, 1.4), clamp=True),
+               op("MULTIPLY", Y, 14.0, clamp=True))          # soft base, no hard edge
+    dens = op("MULTIPLY", op("MULTIPLY", body, tg), op("ADD", op("MULTIPLY", fine, 1.1), 0.35))
+    dens = op("MULTIPLY", op("MULTIPLY", dens, vfade), 1.3)
+    ramp = N("ShaderNodeValToRGB"); L(dens, ramp.inputs["Fac"])
     cr = ramp.color_ramp
-    cr.elements[0].position, cr.elements[0].color = 0.22, (0.0, 0.0, 0.0, 0.0)
-    cr.elements[1].position, cr.elements[1].color = 1.0, (1.0, 0.92, 0.55, 1)
-    e = cr.elements.new(0.38); e.color = (0.55, 0.06, 0.0, 0.7)
-    e = cr.elements.new(0.6); e.color = (1.0, 0.32, 0.02, 1)
-    e = cr.elements.new(0.8); e.color = (1.0, 0.62, 0.12, 1)
+    cr.elements[0].position, cr.elements[0].color = 0.18, (0.0, 0.0, 0.0, 0.0)
+    cr.elements[1].position, cr.elements[1].color = 1.0, (1.0, 0.78, 0.36, 1)
+    e = cr.elements.new(0.30); e.color = (0.5, 0.03, 0.0, 0.55)
+    e = cr.elements.new(0.50); e.color = (1.0, 0.22, 0.0, 1)
+    e = cr.elements.new(0.76); e.color = (1.0, 0.36, 0.02, 1)
+    # additive: fire only adds light, never darkens what is behind it
+    sc = N("ShaderNodeVectorMath"); sc.operation = "SCALE"
+    L(ramp.outputs["Color"], sc.inputs[0]); L(ramp.outputs["Alpha"], sc.inputs["Scale"])
     em = N("ShaderNodeEmission"); em.inputs["Strength"].default_value = strength
-    L(ramp.outputs["Color"], em.inputs["Color"])
+    L(sc.outputs[0], em.inputs["Color"])
     tr = N("ShaderNodeBsdfTransparent")
-    mix = N("ShaderNodeMixShader")
-    L(ramp.outputs["Alpha"], mix.inputs["Fac"])
-    L(tr.outputs[0], mix.inputs[1]); L(em.outputs[0], mix.inputs[2])
-    L(mix.outputs[0], out.inputs["Surface"])
+    add = N("ShaderNodeAddShader")
+    L(tr.outputs[0], add.inputs[0]); L(em.outputs[0], add.inputs[1])
+    L(add.outputs[0], out.inputs["Surface"])
     return m
 
 
