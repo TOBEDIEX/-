@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
-const [charPng, outDir] = process.argv.slice(2);
+let [charPng, outDir, layerStyle] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
 const CHAR = 'data:image/png;base64,' + fs.readFileSync(charPng).toString('base64');
 const W = 1920, H = 1080, WALL = 900;
@@ -106,6 +106,15 @@ const S = {
     fireO: '#f08a4a', fireI: '#ffe08a', glow: 'rgba(255,170,90,.4)', smoke: 'rgba(90,80,110,.35)',
     layer: 'url(#wash)', char: 'saturate(.92)', grain: .3, curl: 0, paperBg: true,
   },
+  'wc_src': {
+    label: 'watercolour source',
+    sky: [['0', '#2c3a78'], ['.5', '#5b4f9a'], ['.8', '#d0705a'], ['1', '#f2a860']],
+    stars: '#fff', moon: '#fbe7b0', far: '#7a74b0',
+    body: '#6a5fa8', roof: '#b0466a', trim: '#e8b347', win: '#ffd36a', spire: '#7a6cb4',
+    hbody: '#6f6298', hroof: '#b8526e', wall: '#8a7aa6', wallTop: '#a493bd',
+    fireO: '#f2602a', fireI: '#ffcf3a', glow: 'rgba(255,140,60,.75)', smoke: 'rgba(70,60,110,.6)',
+    stroke: '#241a3a', sw: 3, char: 'none', grain: 0, curl: .15,
+  },
   '5_talung_bright': {
     label: '5 · หนังตะลุง แบบสว่าง',
     screen: true,
@@ -118,7 +127,7 @@ const S = {
   },
 };
 
-function svgFor(k) {
+function svgFor(k, only) {
   const s = S[k];
   const st = s.stroke ? ` stroke="${s.stroke}" stroke-width="${s.sw}" stroke-linejoin="round"` : '';
   const g = (P, cls) => {
@@ -177,6 +186,9 @@ function svgFor(k) {
       <line x1="${HX + 605 * HS}" y1="${HY + 700 * HS}" x2="${HX + 605 * HS}" y2="${H + 20}"/></g>` : '';
   const frame = s.screen ? `<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#2b1609" stroke-width="44"/>` : '';
   const grain = s.grain ? `<rect width="${W}" height="${H}" filter="url(#grain)" opacity="${s.grain}" style="mix-blend-mode:multiply"/>` : '';
+  const PIECES = {
+    sky: `<rect width="${W}" height="${H}" fill="url(#sky)"/>`,
+    moon, far: g(WEST, 'far'), smoke, east: g(EAST), glow: glows, main: g(MAIN), houses, fires, wall };
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <defs>
  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">${(s.sky || []).map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>
@@ -199,7 +211,7 @@ function svgFor(k) {
    <feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G" result="dd"/>
    <feGaussianBlur in="dd" stdDeviation="1.2"/></filter>
 </defs>
-${bg}${moon}
+${only ? PIECES[only] : `${bg}${moon}
 <g opacity="${s.screen ? 1 : .9}" ${s.screen ? 'filter="url(#blurFar)"' : ''}>${g(WEST, 'far')}</g>
 ${smoke}
 <g${L}>${g(EAST)}</g>
@@ -207,16 +219,23 @@ ${smoke}
 <g${L}>${houses}</g>
 <g${L}>${fires}</g>
 <g${L}>${wall}</g>
-${rods}
-<image href="${CHAR}" x="${HX}" y="${HY}" width="${1200 * HS}" height="${1800 * HS}" style="filter:${s.char}"/>
-${grain}${frame}
+${rods}`}
+${only ? '' : `<image href="${CHAR}" x="${HX}" y="${HY}" width="${1200 * HS}" height="${1800 * HS}" style="filter:${s.char}"/>
+${grain}${frame}`}
 </svg>`;
 }
 
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: W, height: H } });
-  for (const k of Object.keys(S)) {
+  if (layerStyle) {
+    for (const nm of ['sky', 'moon', 'far', 'smoke', 'east', 'glow', 'main', 'houses', 'fires', 'wall']) {
+      await page.setContent(`<html><body style="margin:0;background:transparent">${svgFor(layerStyle, nm)}</body></html>`);
+      await page.screenshot({ path: path.join(outDir, nm + '.png'), omitBackground: true });
+    }
+    await browser.close(); console.log('layers done'); return;
+  }
+  for (const k of Object.keys(S).filter(k => k !== 'wc_src')) {
     await page.setContent(`<html><body style="margin:0">${svgFor(k)}</body></html>`);
     await page.screenshot({ path: path.join(outDir, k + '.png') });
     process.stdout.write(k + ' ');
