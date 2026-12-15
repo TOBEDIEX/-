@@ -1,0 +1,221 @@
+{
+ "sea": {
+  "layers": [
+   {
+    "name": "sky",
+    "depth": 90,
+    "mode": "base",
+    "variants": 1,
+    "opaque": 1.0
+   },
+   {
+    "name": "moon",
+    "depth": 89,
+    "mode": "lift",
+    "variants": 1,
+    "opaque": 0.9
+   },
+   {
+    "name": "glow",
+    "depth": 50,
+    "mode": "lift",
+    "variants": 1,
+    "opaque": 0.9
+   },
+   {
+    "name": "island",
+    "depth": 49,
+    "mode": "glaze",
+    "variants": 1,
+    "opaque": 0.0
+   },
+   {
+    "name": "fire",
+    "depth": 48.9,
+    "mode": "lift",
+    "variants": 3,
+    "opaque": 0.9
+   },
+   {
+    "name": "smoke",
+    "depth": 45,
+    "mode": "glaze",
+    "variants": 1,
+    "opaque": 0.0
+   },
+   {
+    "name": "sea",
+    "depth": 30,
+    "mode": "over",
+    "variants": 1,
+    "opaque": 0.55
+   },
+   {
+    "name": "glint",
+    "depth": 29.9,
+    "mode": "lift",
+    "variants": 1,
+    "opaque": 0.9
+   },
+   {
+    "name": "rocks",
+    "depth": 9,
+    "mode": "over",
+    "variants": 1,
+    "opaque": 0.55
+   }
+  ],
+  "ridge": null,
+  "size": [
+   2208,
+   1242
+  ]
+ },
+ "city": {
+  "layers": [
+   {
+    "name": "sky",
+    "depth": 90,
+    "mode": "base",
+    "variants": 1,
+    "opaque": 1.0
+   },
+   {
+    "name": "moon",
+    "depth": 89,
+    "mode": "lift",
+    "variants": 1,
+    "opaque": 0.9
+   },
+   {
+    "name": "smoke",
+    "depth": 60,
+    "mode": "glaze",
+    "variants": 1,
+    "opaque": 0.0
+   },
+   {
+    "name": "glow",
+    "depth": 46,
+    "mode": "lift",
+    "variants": 1,
+    "opaque": 0.9
+   },
+   {
+    "name": "far",
+    "depth": 45,
+    "mode": "glaze",
+    "variants": 1,
+    "opaque": 0.0
+   },
+   {
+    "name": "fire_far",
+    "depth": 44.9,
+    "mode": "lift",
+    "variants": 3,
+    "opaque": 0.9
+   },
+   {
+    "name": "mid",
+    "depth": 25,
+    "mode": "over",
+    "variants": 1,
+    "opaque": 0.55
+   },
+   {
+    "name": "fire_mid",
+    "depth": 24.9,
+    "mode": "lift",
+    "variants": 3,
+    "opaque": 0.9
+   },
+   {
+    "name": "front",
+    "depth": 12,
+    "mode": "over",
+    "variants": 1,
+    "opaque": 0.55
+   },
+   {
+    "name": "fire_front",
+    "depth": 11.9,
+    "mode": "lift",
+    "variants": 3,
+    "opaque": 0.9
+   }
+  ],
+  "ridge": null,
+  "size": [
+   2208,
+   1242
+  ]
+ },
+ "roof": {
+  "layers": [
+   {
+    "name": "sky",
+    "depth": 90,
+    "mode": "base",
+    "variants": 1,
+    "opaque": 1.0
+   },
+   {
+    "name": "moon",
+    "depth": 89,
+    "mode": "lift",
+    "variants": 1,
+    "opaque": 0.9
+   },
+   {
+    "name": "smoke",
+    "depth": 60,
+    "mode": "glaze",
+    "variants": 1,
+    "opaque": 0.0
+   },
+   {
+    "name": "glow",
+    "depth": 41,
+    "mode": "lift",
+    "variants": 1,
+    "opaque": 0.9
+   },
+   {
+    "name": "far",
+    "depth": 40,
+    "mode": "glaze",
+    "variants": 1,
+    "opaque": 0.0
+   },
+   {
+    "name": "fire_far",
+    "depth": 39.9,
+    "mode": "lift",
+    "variants": 3,
+    "opaque": 0.9
+   },
+   {
+    "name": "roof",
+    "depth": 10,
+    "mode": "over",
+    "variants": 1,
+    "opaque": 0.55
+   },
+   {
+    "name": "fire_roof",
+    "depth": 9.9,
+    "mode": "lift",
+    "variants": 3,
+    "opaque": 0.9
+   }
+  ],
+  "ridge": [
+   1100,
+   720
+  ],
+  "size": [
+   2208,
+   1242
+  ]
+ }
+}

@@ -12,14 +12,15 @@ from PIL import Image
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEX = os.path.normpath(os.path.join(HERE, "..", "textures"))
+VARIANT = os.environ.get("HANUMAN_VARIANT", "")      # "wc" -> watercolour textures
+TEX = os.path.normpath(os.path.join(HERE, "..", "textures_" + VARIANT if VARIANT else "textures"))
 OUT = os.path.join(TEX, "normal")
 os.makedirs(OUT, exist_ok=True)
 
 # bulge radius in pixels (textures are 3x canvas); flat parts get small radius
 RADIUS = {"default": 70, "trident": 14, "eyes_open": 10, "eyes_half": 8, "eyes_closed": 4,
           "irises": 10, "diadem": 18, "collar": 24, "earring": 12, "head_back": 18}
-DETAIL = 0.9          # strength of painted relief
+DETAIL = 0.35 if VARIANT == "wc" else 0.9   # painted relief (low for wc: grain is not relief)
 # broad dome height as a fraction of the part size (flat props get less)
 DOME = {"trident": 0.02, "eyes_open": 0.05, "eyes_half": 0.05, "eyes_closed": 0.0,
         "irises": 0.08, "collar": 0.10, "diadem": 0.06}

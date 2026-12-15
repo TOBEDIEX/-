@@ -1,0 +1,55 @@
+{
+ "shots": [
+  {
+   "shot": "001_sea_wide",
+   "frame": 1
+  },
+  {
+   "shot": "002_city_pan",
+   "frame": 97
+  },
+  {
+   "shot": "003_roof_wide",
+   "frame": 241
+  },
+  {
+   "shot": "004_ms_lit",
+   "frame": 351
+  },
+  {
+   "shot": "005_cu_face",
+   "frame": 498
+  },
+  {
+   "shot": "006_mcu_push",
+   "frame": 536
+  },
+  {
+   "shot": "007_title_sky",
+   "frame": 704
+  },
+  {
+   "shot": "008_city_wide",
+   "frame": 798
+  }
+ ],
+ "frame_end": 942,
+ "overlays": [
+  {
+   "name": "place_lanka",
+   "kind": "place",
+   "text": "กรุงลงกา",
+   "sub": "ยามค่ำคืน",
+   "t0": 6.3,
+   "t1": 9.9
+  },
+  {
+   "name": "title_main",
+   "kind": "title",
+   "text": "หนุมาน",
+   "sub": "ทหารเอกแห่งรามเกียรติ์",
+   "t0": 29.91,
+   "t1": 33.36
+  }
+ ]
+}

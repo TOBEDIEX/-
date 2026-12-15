@@ -12,7 +12,9 @@ from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 RIG = json.load(open(os.path.join(ROOT, "art", "rig.json")))
-PARTS = json.load(open(os.path.join(ROOT, "art", "parts.json")))
+VARIANT = os.environ.get("HANUMAN_VARIANT", "")      # "wc" -> watercolour textures + bbox
+TEXD = "textures_" + VARIANT if VARIANT else "textures"
+PARTS = json.load(open(os.path.join(ROOT, "art", f"parts_{VARIANT}.json" if VARIANT else "parts.json")))
 
 S = 0.001                     # 1 canvas unit = 1 mm  -> character ~1.5 m
 ORIGIN = (610, 1668)          # canvas point that becomes world origin (feet)
@@ -136,11 +138,11 @@ def seg_dist(p, a, b):
 def make_material(name):
     """Lit cut-out material: painted colour + generated normal map react to scene
     lights; `shading_flat` on the rig object mixes towards the flat painted look."""
-    img = bpy.data.images.load(os.path.join(ROOT, "textures", name + ".png"))
-    img.filepath = f"//textures/{name}.png"
+    img = bpy.data.images.load(os.path.join(ROOT, TEXD, name + ".png"))
+    img.filepath = f"//{TEXD}/{name}.png"
     img.alpha_mode = "STRAIGHT"
-    nimg = bpy.data.images.load(os.path.join(ROOT, "textures", "normal", name + ".png"))
-    nimg.filepath = f"//textures/normal/{name}.png"
+    nimg = bpy.data.images.load(os.path.join(ROOT, TEXD, "normal", name + ".png"))
+    nimg.filepath = f"//{TEXD}/normal/{name}.png"
     nimg.colorspace_settings.name = "Non-Color"
     mat = bpy.data.materials.new("M_" + name)
     # DITHERED writes depth, so the cut-out layers sort correctly against
@@ -537,7 +539,7 @@ scene.frame_start, scene.frame_end = 1, 48
 bpy.ops.object.mode_set(mode="OBJECT")
 
 if __name__ == "__main__":
-    out = os.path.join(ROOT, "hanuman_rig.blend")
+    out = os.path.join(ROOT, f"hanuman_rig_{VARIANT}.blend" if VARIANT else "hanuman_rig.blend")
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True, relative_remap=True)
     for img in bpy.data.images:
         img.pack()
