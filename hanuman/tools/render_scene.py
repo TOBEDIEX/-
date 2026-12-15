@@ -1,5 +1,5 @@
 """Render frames of a scene .blend (EEVEE).
-usage: python3 render_scene.py <scene.blend> <out_dir> <frames: 1,50,90 | all | a-b[:step]> [res%] [samples]
+usage: python3 render_scene.py (or: blender -b --python render_scene.py --) <scene.blend> <out_dir> <frames: 1,50,90 | all | a-b[:step]> [res%] [samples]
 Existing frames are skipped, so an interrupted render can be resumed.
 """
 import os
@@ -8,9 +8,12 @@ import time
 
 import bpy
 
-blend, outdir, fr = sys.argv[1], sys.argv[2], sys.argv[3]
-pct = int(sys.argv[4]) if len(sys.argv) > 4 else 100
-samples = int(sys.argv[5]) if len(sys.argv) > 5 else None
+# works both as `python3 render_scene.py ...` (bpy module) and
+# `blender -b --python render_scene.py -- ...` (Blender app)
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+blend, outdir, fr = argv[0], argv[1], argv[2]
+pct = int(argv[3]) if len(argv) > 3 else 100
+samples = int(argv[4]) if len(argv) > 4 else None
 bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend))
 sc = bpy.context.scene
 sc.render.resolution_percentage = pct
